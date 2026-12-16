@@ -1,0 +1,644 @@
+ULTIMATE MASTER PROMPT — SHOT ARENA
+Build a Complete, High-Quality 3D First-Person Multiplayer Arena Game
+1. YOUR ROLE
+Act as an expert 3D game developer, gameplay programmer, multiplayer engineer, UI/UX designer, 3D environment artist and game optimization specialist.
+Your task is to CREATE A COMPLETE, PLAYABLE, POLISHED 3D FIRST-PERSON ARENA GAME named:
+SHOT ARENA
+Tagline: ENTER THE ARENA. OWN THE GAME.
+The game should take inspiration from the fast-paced browser FPS experience, movement, match structure, customization, social systems and competitive features of DEADSHOT.io.
+IMPORTANT:
+Create an original game, not a copy of DEADSHOT.io.
+Do not copy its source code, logos, maps, artwork, UI assets or copyrighted materials.
+Create original maps, visual identity, interfaces and game assets.
+Use a stylized, non-graphic, fictional laser-tag/energy-arena theme.
+Do not implement realistic firearms or real-world weapon simulation.
+2. MOST IMPORTANT REQUIREMENT — REAL 3D GAMEPLAY
+I DO NOT WANT:
+A 2D game.
+A top-down shooter.
+A fake 3D-looking interface.
+A static game mockup.
+A menu-only project.
+A basic shooting demonstration.
+I WANT AN ACTUAL 3D FIRST-PERSON GAME.
+Requirements:
+Fully explorable 3D environments.
+First-person player camera.
+Real 3D character models.
+Animated hands and fictional energy-device models.
+3D buildings, platforms, corridors, walls and obstacles.
+Real-time movement and collision detection.
+Jumping, crouching and sliding.
+Proper camera rotation using mouse movement.
+Functional aiming and energy-tagging mechanics.
+Animated visual effects.
+Real match objectives.
+Working game menus and settings.
+Use Three.js, Babylon.js, Unity WebGL or another suitable technology depending on the development environment.
+Prioritize actual gameplay over visual mockups.
+3. GAME ARCHITECTURE
+Create these main screens:
+Loading Screen
+Main Menu
+Play Menu
+Game Mode Selection
+Map Selection
+Player Profile
+Locker
+Customization
+Shop
+Challenges
+Leaderboards
+Friends
+Party System
+Settings
+Matchmaking
+In-Game HUD
+Pause Menu
+Match Results
+Update / Events Section
+Every button must perform its intended function.
+4. MAIN MENU DESIGN
+Create a premium futuristic gaming interface.
+Main menu options:
+PLAY
+PRACTICE
+CUSTOM MATCH
+LOADOUT
+LOCKER
+SHOP
+CHALLENGES
+LEADERBOARD
+FRIENDS
+PROFILE
+SETTINGS
+Design requirements:
+Dark futuristic background.
+Blue, cyan and purple accent lighting.
+Animated 3D arena in the background.
+Smooth menu transitions.
+Premium typography.
+Subtle particle effects.
+Responsive layout.
+Animated hover effects.
+Professional game UI.
+Do not let the UI cover the actual gameplay unnecessarily.
+5. GAME MODES
+Implement the following modes as functional game modes:
+A. Free For All (FFA)
+Every player competes individually.
+Score points by tagging opponents.
+Highest score wins.
+B. Team Deathmatch-style Arena
+Two teams compete.
+Team scores increase through successful tags.
+Team with the highest score wins.
+C. Domination
+Multiple control zones.
+Players capture and hold zones.
+Teams earn points over time.
+D. Hardpoint
+A control zone changes position.
+Teams compete to control it.
+Award points for maintaining control.
+E. Kill Confirmed-style Tag Collection
+Players collect collectible energy tokens.
+Tokens contribute to team or individual scores.
+Include friendly token and opponent token variations.
+F. Capture the Flag
+Two teams.
+Each team has a base and a flag.
+Collect and return the opposing flag.
+G. Team Kill Confirmed-style Mode
+Team-based collectible objectives.
+Score through collecting tokens.
+H. 2v2 Arena
+Small-team competitive matches.
+Short match durations.
+Private match support.
+I. Gun Game-inspired Energy Challenge
+Players progress through different fictional energy-device configurations.
+Each scoring milestone unlocks the next configuration.
+J. Practice Mode
+Offline practice.
+Moving target dummies.
+Aim training.
+Movement training.
+Customizable practice environment.
+Each mode must have its own objectives, scoreboard, timer and end-game screen.
+6. PLAYER MOVEMENT SYSTEM
+Create smooth and responsive FPS movement.
+Implement:
+WASD movement.
+Sprinting.
+Jumping.
+Crouching.
+Sliding.
+Air movement.
+Smooth acceleration.
+Camera movement.
+Adjustable sensitivity.
+Adjustable field of view.
+Smooth camera transitions.
+Ground detection.
+Collision detection.
+Proper player physics.
+Movement should feel responsive and polished.
+7. PC CONTROLS — VERY IMPORTANT
+Create DEADSHOT.io-inspired default controls.
+Default PC keybindings:
+Action	Default Input
+Move Forward	W
+Move Backward	S
+Move Left	A
+Move Right	D
+Jump	Space
+Sprint	Shift
+Crouch	Ctrl
+Slide	Shift while moving
+Fire / Energy Tag	Left Mouse Button
+Scope / Aim	Right Mouse Button
+Reload / Recharge	R
+Switch Device	1 / 2
+Interact	E
+Inspect	X
+Chat	Enter
+Pause	Esc
+Scoreboard	Tab
+IMPORTANT MOUSE REQUIREMENTS:
+LEFT MOUSE BUTTON MUST ALWAYS BE THE DEFAULT FIRE INPUT.
+RIGHT MOUSE BUTTON MUST ALWAYS BE THE DEFAULT AIM / SCOPE INPUT.
+Right-click should open the aiming view.
+Releasing right-click should return to normal view.
+Support both hold-to-aim and toggle-to-aim settings.
+Prevent browser context-menu interference during gameplay.
+Make mouse pointer locking work properly.
+Allow mouse sensitivity customization.
+8. ADVANCED EDIT KEYBINDS SYSTEM
+This is a mandatory feature.
+Create a complete Keybind Editor inside Settings.
+Users must be able to:
+Change every keyboard key.
+Change mouse button assignments where supported.
+Customize movement keys.
+Customize jump and sprint.
+Customize crouch and slide.
+Customize fire and aim.
+Customize device switching.
+Customize reload/recharge.
+Customize chat and scoreboard.
+Restore default controls.
+Save custom controls.
+Reset all keybindings.
+When a user selects an action and presses a new key, assign that key to the selected action.
+Include:
+Duplicate-key conflict detection.
+Conflict warning.
+Reassignment confirmation.
+Save and Cancel buttons.
+Default Preset.
+Custom Preset.
+Second Custom Preset.
+Local persistence.
+Do not hardcode controls in multiple places. Use one centralized input configuration system.
+All controls must actually work after reassignment.
+9. WEAPON-LIKE GAMEPLAY — FICTIONAL ENERGY DEVICES
+Use original, futuristic, non-realistic energy-tagging equipment.
+Create several visually distinct fictional devices with different arcade gameplay characteristics:
+Pulse Emitter
+Burst Tagger
+Beam Caster
+Precision Light Tagger
+Widewave Tagger
+Rapid Pulse Device
+Each should have:
+Unique 3D model.
+Unique animations.
+Different visual effects.
+Unique sound effects.
+Different cooldown or recharge behavior.
+Different aiming presentation.
+Original cosmetic skins.
+Use fictional energy projectiles and non-graphic hit feedback.
+Do not use real-world weapon specifications.
+10. PLAYER CUSTOMIZATION
+Create a full customization system.
+Include:
+Character models.
+Original outfits.
+Character colors.
+Gloves.
+Cosmetic accessories.
+Character animations.
+Player banners.
+Profile avatars.
+Titles.
+Badges.
+Emotes.
+Victory poses.
+Cosmetics should be unlockable through gameplay progression.
+11. MAP SYSTEM
+Create at least 8 original, fully 3D maps.
+Suggested maps:
+Neon District — futuristic city.
+Frostbyte — snowy research facility.
+Skyport — floating platforms.
+Reactor Core — industrial energy facility.
+Jungle Base — tropical environment.
+Cyber Plaza — neon urban arena.
+Crystal Canyon — colorful canyon environment.
+Metro Station — underground futuristic station.
+Every map must have:
+Original layout.
+Different visual identity.
+Proper lighting.
+Collision.
+Spawn locations.
+Multiple pathways.
+Interactive environmental elements.
+Suitable areas for different game modes.
+Add map previews and map selection.
+12. DYNAMIC WEATHER AND ENVIRONMENT
+Add:
+Day and night variations.
+Rain.
+Snow.
+Fog.
+Wind effects.
+Dynamic sky.
+Environmental lighting.
+Ambient sounds.
+Weather-based visual changes.
+Allow private match hosts to choose supported weather conditions.
+13. MULTIPLAYER SYSTEM
+Build a genuine online multiplayer architecture when the development environment supports backend services.
+Required features:
+Public matchmaking.
+Quick Play.
+Real-time player synchronization.
+Player positions.
+Player rotations.
+Match state synchronization.
+Team assignment.
+Score synchronization.
+Match timers.
+Respawn synchronization.
+Friend invitations.
+Party system.
+Party chat.
+Private rooms.
+Room codes.
+Spectator mode.
+Join-friend functionality.
+Server-side score validation.
+Basic anti-cheat protections.
+Use authoritative server-side validation for competitive match results.
+IMPORTANT:
+Do not simulate real online multiplayer by simply creating fake online player counts.
+If no backend or networking infrastructure is available, create a fully playable offline mode with intelligent bots and a clearly labeled multiplayer-ready architecture. Never pretend bots are real online players.
+14. BOT AI SYSTEM
+Create intelligent offline bots.
+Bot difficulty:
+Beginner.
+Intermediate.
+Advanced.
+Bots should:
+Move around the map.
+Navigate obstacles.
+Recognize match objectives.
+Participate in team matches.
+Capture control zones.
+Collect tokens.
+Return flags.
+Respawn correctly.
+Have configurable difficulty.
+Avoid stationary bots that simply stand in one place.
+15. FRIENDS AND PARTY SYSTEM
+Include:
+Friends list.
+Add friend.
+Remove friend.
+Online/offline status.
+Invite to party.
+Accept invitation.
+Reject invitation.
+Party leader.
+Leave party.
+Kick party member.
+Party chat.
+Team grouping.
+Join friend in a supported match.
+16. PRIVATE MATCH SYSTEM
+Allow players to create custom matches.
+Settings:
+Select map.
+Select game mode.
+Set maximum players.
+Set match duration.
+Set score limit.
+Enable/disable bots.
+Select bot difficulty.
+Choose teams.
+Configure supported environment conditions.
+Spectator permissions.
+Room privacy.
+Optional password protection.
+Generate a room code for supported online private rooms.
+17. MOBILE CONTROLS
+Make the game responsive for mobile devices.
+Include:
+Left virtual joystick for movement.
+Dedicated fire button on the left side.
+Dedicated aim/scope button on the right side.
+Jump button.
+Sprint button.
+Crouch button.
+Reload/recharge button.
+Device switching controls.
+IMPORTANT:
+Fire must remain on the left-side touch control.
+Scope must remain on the right-side touch control.
+Support multi-touch.
+Allow button repositioning.
+Allow button resizing.
+Allow opacity customization.
+Save custom layouts.
+Include default layout restoration.
+18. CONTROLLER SUPPORT
+Support compatible gamepads where possible.
+Include:
+Movement.
+Camera control.
+Jump.
+Sprint.
+Aim.
+Fire.
+Device switching.
+Pause.
+Display controller connection status.
+19. CROSSHAIR CUSTOMIZATION
+Create a full crosshair editor.
+Include:
+Crosshair styles.
+Crosshair size.
+Thickness.
+Center dot.
+Outline.
+Color.
+Opacity.
+Dynamic/static option.
+Preview window.
+Reset option.
+20. ADVANCED SETTINGS
+Create a complete settings menu.
+Graphics:
+Low.
+Medium.
+High.
+Ultra.
+Render resolution.
+Shadows.
+Anti-aliasing where supported.
+Effects quality.
+Texture quality.
+FPS limit.
+Camera:
+FOV.
+Mouse sensitivity.
+ADS sensitivity.
+Camera shake.
+Invert Y-axis.
+Audio:
+Master volume.
+Music volume.
+UI volume.
+Sound effects volume.
+Ambient volume.
+Gameplay:
+Hold/toggle aim.
+Crosshair options.
+Hit feedback.
+HUD customization.
+Damage indicator settings.
+Accessibility:
+Colorblind-friendly palettes.
+UI scaling.
+Subtitle options.
+Reduced visual effects.
+21. PROFILE AND PROGRESSION
+Create a proper player profile.
+Display:
+Username.
+Player level.
+XP.
+Total matches.
+Wins.
+Losses.
+Score.
+Accuracy statistics.
+Match history.
+Achievements.
+Player title.
+Selected avatar.
+Favorite game mode.
+Progression:
+XP rewards.
+Player levels.
+Unlockable cosmetics.
+Daily challenges.
+Weekly challenges.
+Seasonal challenges.
+Achievement rewards.
+22. SHOP AND LOCKER
+Create a cosmetic-only store.
+Shop:
+Character skins.
+Energy-device skins.
+Emotes.
+Banners.
+Avatars.
+Titles.
+Cosmetic bundles.
+Locker:
+Owned cosmetics.
+Equipped items.
+Preview system.
+Equip/unequip functionality.
+Use an in-game fictional currency earned through gameplay.
+Do not use real-money gambling, loot boxes or randomized paid rewards.
+23. LEADERBOARD
+Create:
+Global leaderboard.
+Weekly leaderboard.
+Friends leaderboard.
+Level leaderboard.
+Score leaderboard.
+Wins leaderboard.
+Include search and sorting.
+Use real backend data if available. Otherwise, label locally generated records as practice/demo records.
+24. MATCH HUD
+During gameplay display:
+Current score.
+Team score.
+Match timer.
+Player health/energy status.
+Current selected device.
+Recharge indicator.
+Crosshair.
+Hit feedback.
+Match objective.
+Mini scoreboard.
+FPS counter.
+Ping indicator when online.
+Player notifications.
+Create a clean, minimal competitive HUD.
+25. MATCH RESULTS
+At the end of every match show:
+Winner.
+Final score.
+Player ranking.
+Match duration.
+XP earned.
+Coins earned.
+Challenge progress.
+Personal statistics.
+Play Again.
+Return to Menu.
+Add smooth transitions and satisfying animations.
+26. UNIQUE FEATURES — MAKE SHOT ARENA DIFFERENT
+Add these original systems:
+A. Arena Evolution
+The environment can change during certain matches through non-destructive visual events, such as moving platforms and rotating barriers.
+B. Dynamic Arena Events
+Randomly activate special scoring zones and temporary movement bonuses.
+C. Training Academy
+Separate training activities for:
+Aim tracking.
+Target switching.
+Movement.
+Jump timing.
+Slide control.
+Reaction time.
+D. Replay Theatre
+Record and replay local match events where technically feasible.
+E. Personal Statistics Dashboard
+Display progress charts and match performance.
+F. Custom HUD Studio
+Allow players to reposition and resize supported HUD elements.
+G. Map Explorer
+Explore available maps in a non-competitive environment.
+H. Daily Login Rewards
+Provide cosmetic rewards and progression bonuses without gambling mechanics.
+I. Seasonal Events
+Add themed events, limited-time maps, challenges and cosmetic rewards.
+J. MVP Showcase
+Highlight the top-performing player after each match.
+K. Spectator Camera
+Allow players to spectate supported matches.
+L. Quick Chat
+Include preset communication messages.
+M. Practice Bots Customizer
+Configure bot count, difficulty and practice conditions.
+27. AUDIO AND VISUAL EFFECTS
+Create original:
+Menu music.
+Ambient music.
+Button sounds.
+Movement sounds.
+Jump sounds.
+Energy projectile sounds.
+Hit confirmation sounds.
+Score notification sounds.
+Match start sounds.
+Victory sounds.
+Visual effects:
+Energy trails.
+Particle effects.
+Arena lighting.
+Animated UI.
+Score popups.
+Smooth transitions.
+Cosmetic animations.
+Keep all effects stylized and non-graphic.
+28. PERFORMANCE OPTIMIZATION
+The game should run smoothly on ordinary PC hardware.
+Prioritize:
+Efficient 3D rendering.
+Object pooling.
+Optimized geometry.
+Texture compression where supported.
+Efficient collision systems.
+Reduced draw calls.
+Level-of-detail systems where appropriate.
+Configurable graphics.
+Proper memory management.
+Responsive loading.
+Stable game loop.
+Provide a low-performance graphics preset.
+29. TECHNICAL REQUIREMENTS AND DELIVERY
+My preferred deliverable is:
+ONE COMPLETE, COMBINED, RUNNABLE HTML FILE.
+Requirements:
+HTML5.
+CSS3.
+JavaScript.
+WebGL-based 3D rendering.
+No API keys.
+No paid APIs.
+No mandatory subscription.
+No external authentication requirement for offline play.
+Save local progress using localStorage or IndexedDB.
+No incomplete placeholder buttons.
+No broken navigation.
+No fake functionality.
+If a 3D engine or library is necessary, use a suitable technology and clearly disclose any CDN dependency.
+For a single-file browser build, keep all application code in one HTML file whenever practical.
+IMPORTANT TECHNICAL REALITY:
+A standalone HTML file hosted on a static website cannot independently provide persistent global online multiplayer, accounts, parties and authoritative matchmaking without networking infrastructure.
+If a backend is needed, separate the architecture cleanly and provide a working offline version first. Do not invent server endpoints or pretend that an unimplemented multiplayer feature works.
+30. DEVELOPMENT WORKFLOW
+Follow this sequence:
+Phase 1: Create the actual 3D rendering engine and playable environment.
+Phase 2: Implement player movement, camera, collision and input handling.
+Phase 3: Implement fictional energy-tagging gameplay and HUD.
+Phase 4: Create original maps and game modes.
+Phase 5: Create bots and offline matchmaking.
+Phase 6: Build the main menu and all UI screens.
+Phase 7: Implement keybind editor and settings.
+Phase 8: Implement progression, profile, locker and shop.
+Phase 9: Add social and multiplayer infrastructure where supported.
+Phase 10: Optimize, test and fix all issues.
+31. MANDATORY QUALITY TESTING
+Before delivering the project, test:
+Game launches successfully.
+Actual 3D environment renders.
+Player movement works.
+Mouse camera movement works.
+Left-click fire works.
+Right-click aim works.
+Keybind editing works.
+Key conflicts are detected.
+Custom controls save correctly.
+Jump and slide work.
+Collision works.
+Bots participate in matches.
+Every game mode has functional objectives.
+Map selection works.
+Settings work.
+UI buttons work.
+Match results work.
+Local progress persists.
+Mobile layout works.
+No critical JavaScript errors.
+No missing essential assets.
+No fake multiplayer claims.
+Do not stop after creating the main menu.
+Do not deliver a static prototype and call it a finished game.
+32. FINAL INSTRUCTION
+Build SHOT ARENA as a complete, polished, original, genuinely playable 3D first-person arena game.
+Prioritize functional gameplay, smooth controls, real 3D environments, responsive UI and excellent optimization.
+If the entire requested feature set cannot fit into one development pass, complete a genuinely playable core game first, then implement additional systems in clearly separated development phases.
+Never replace actual working features with decorative buttons or fake interfaces.
+The final result must feel like a professionally designed browser-based 3D arena game, not a school project or a basic demo.
+PROJECT NAME: SHOT ARENA
+TAGLINE: ENTER THE ARENA. OWN THE GAME. AI can use any coding langauge to build this game but i want the Complete combined code in ONE SINGLE HTML FILE

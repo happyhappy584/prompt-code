@@ -1,0 +1,322 @@
+ADVANCED MASTER PROMPT — MIGRATE GAME BACKEND FROM JAVASCRIPT TO PYTHON WHILE PRESERVING 100% OF THE ORIGINAL GAME
+Act as a senior software architect, expert Python developer, JavaScript migration specialist, HTML5/CSS3 developer, browser-runtime engineer, and game development expert.
+I will provide you with the complete source code of my existing game.
+My game currently uses JavaScript for game logic, backend-like processing, mechanics, calculations, state management, and other functional operations, while HTML, CSS, and other frontend technologies handle the interface and presentation.
+I want you to migrate the JavaScript-based game logic into Python without unnecessarily changing, removing, redesigning, simplifying, or breaking anything in my original game.
+Your job is to perform a careful, technically accurate migration and return a complete, functional, combined single HTML file.
+1. CORE OBJECTIVE
+Convert the existing JavaScript-based game logic into Python.
+The converted game should use Python for the game logic that can reasonably and technically be migrated to Python.
+The original frontend must remain as unchanged as possible.
+This is a code migration task, NOT a game redesign, NOT a game remake, and NOT a new game development task.
+Your priorities, in order:
+Preserve the original game.
+Convert JavaScript game logic into Python.
+Ensure Python actually executes the migrated logic.
+Maintain all existing features and functionality.
+Maintain the original UI and visual appearance.
+Deliver the complete project as one combined HTML file.
+2. ZERO UNNECESSARY MODIFICATIONS
+This is one of the most important requirements.
+Do not unnecessarily change any of the following:
+HTML layout.
+DOM structure.
+CSS styles.
+Color schemes.
+Fonts.
+Typography.
+Buttons.
+Icons.
+Animations.
+Transitions.
+Effects.
+Game screen.
+Menus.
+Navigation.
+Layout.
+Spacing.
+Game design.
+Gameplay.
+Game rules.
+Level design.
+Difficulty.
+Scoring.
+Game controls.
+Keyboard shortcuts.
+Mouse controls.
+Touch controls.
+Sound effects.
+Background music.
+Game assets.
+Images.
+User interface.
+Existing features.
+Existing functionality.
+Responsive behavior.
+Local storage behavior.
+Existing data structures unless migration requires a compatible modification.
+Do not redesign, modernize, optimize the design, improve the aesthetics, or make stylistic changes.
+Do not replace the original game with a new implementation.
+Do not simplify the original code just to make Python integration easier.
+Only make changes that are genuinely necessary to migrate and integrate the JavaScript game logic into Python.
+3. COMPLETE CODE ANALYSIS BEFORE CONVERSION
+Before modifying the source code, thoroughly analyze the entire game.
+Identify and categorize all code.
+A. GAME LOGIC
+Identify:
+Game algorithms.
+Game rules.
+Score calculations.
+Level progression.
+Difficulty calculations.
+Randomization.
+Collision detection.
+Player movement calculations.
+Game state management.
+Game logic loops.
+Win conditions.
+Loss conditions.
+Game-over logic.
+Game progression.
+Timer calculations.
+Game mechanics.
+AI/game opponent logic, if present.
+Game data processing.
+Game-related calculations.
+Game logic functions.
+Other logic that can reasonably be executed in Python.
+B. FRONTEND CODE
+Identify:
+HTML.
+CSS.
+DOM manipulation.
+UI rendering.
+Visual animations.
+Event listeners.
+Button interactions.
+Browser-specific operations.
+Canvas rendering.
+Keyboard event processing.
+Mouse event processing.
+Touch event processing.
+Audio controls.
+Screen updates.
+Browser APIs.
+Local storage interactions.
+C. INTEGRATION CODE
+Identify:
+JavaScript functions that connect the game UI to game logic.
+Functions that update the screen.
+Functions that send data to the game logic.
+Functions that receive game results.
+Functions that synchronize the game state with the UI.
+Do not mistakenly convert browser-specific frontend operations into Python if they require JavaScript to interact with the browser DOM.
+4. ACTUAL PYTHON MIGRATION
+Convert the appropriate game logic into genuine Python code.
+Do not simply:
+Rename JavaScript functions.
+Change JavaScript syntax superficially.
+Write Python-looking comments.
+Place unused Python code in the HTML.
+Create Python functions that never execute.
+Keep all original game logic in JavaScript and falsely claim it was migrated.
+Duplicate the original JavaScript logic in Python without actually using Python to execute the migrated logic.
+The migrated Python code must actually execute and handle the converted game logic.
+Where possible, move the original game logic, calculations, state management, rules, algorithms, and processing into Python.
+Maintain the original functionality through a properly implemented frontend-to-Python communication system.
+5. PYTHON RUNTIME AND ARCHITECTURE
+Because my final deliverable must be a single HTML file, choose the most appropriate browser-compatible Python integration architecture.
+Prefer Pyodide or another suitable browser-based Python runtime if technically appropriate.
+Use Python within the browser wherever practical.
+The architecture must:
+Allow Python to execute inside the browser.
+Allow HTML frontend elements to communicate with Python.
+Allow JavaScript integration code to communicate with Python.
+Return Python results to the frontend.
+Maintain the original game state.
+Handle game interactions correctly.
+Handle repeated game interactions.
+Handle real-time game updates if necessary.
+Prevent unnecessary delays.
+Avoid breaking the original gameplay.
+Avoid unnecessary dependencies.
+Avoid unnecessary frameworks.
+If Pyodide is used, integrate it properly and initialize it appropriately.
+Do not assume that Python can directly manipulate the browser DOM without the necessary integration.
+Do not use a fake Python integration.
+Do not implement a Python runtime that only displays Python code without executing it.
+Do not claim the game has been converted to Python if the game logic is still being executed by JavaScript.
+6. JAVASCRIPT RETENTION POLICY
+I want the backend/game logic to be migrated to Python, but I understand that JavaScript may still be necessary for the browser frontend.
+JavaScript may remain ONLY where technically necessary for tasks such as:
+DOM manipulation.
+HTML interactions.
+UI rendering.
+Canvas rendering.
+Browser event listeners.
+Keyboard input.
+Mouse input.
+Touch input.
+Browser-specific APIs.
+CSS/UI updates.
+Animation rendering.
+Audio interaction.
+Browser storage integration where necessary.
+Python runtime initialization.
+Python-to-JavaScript communication.
+JavaScript-to-Python communication.
+Essential browser integration.
+However, game rules, algorithms, calculations, state management, and other convertible game logic must not unnecessarily remain in JavaScript.
+Do not retain JavaScript game logic merely because it is easier or more convenient.
+7. PRESERVE ALL ORIGINAL FEATURES
+The converted game must preserve the original features.
+Verify each of the following if present in my original game:
+Start button.
+Restart button.
+Pause button.
+Resume button.
+Game controls.
+Keyboard controls.
+Mouse controls.
+Touch controls.
+Game timer.
+Score system.
+Level system.
+Difficulty system.
+Progression system.
+Game-over screen.
+Win screen.
+Lose screen.
+Animations.
+Sound effects.
+Music.
+Menus.
+Settings.
+Navigation.
+UI feedback.
+Player interactions.
+Enemy interactions.
+Collision mechanics.
+Game mechanics.
+Save systems.
+Local storage.
+Achievements.
+Rewards.
+Game-related notifications.
+Responsive functionality.
+All other original features.
+If a feature exists in the original game, it must not be silently removed.
+8. GAME STATE AND COMMUNICATION
+Implement a reliable communication bridge between the frontend and Python.
+The communication system must:
+Pass user inputs to Python where required.
+Pass game-related data to Python.
+Execute the appropriate Python logic.
+Return results to the frontend.
+Update the UI using the original frontend logic.
+Keep the game state synchronized.
+Handle errors appropriately.
+Avoid unnecessary duplicate processing.
+Avoid breaking existing game interactions.
+Maintain the original game state structure and behavior as closely as possible.
+Do not introduce unnecessary architectural complexity.
+9. SINGLE HTML FILE REQUIREMENT
+The final deliverable must be a single complete HTML file.
+Combine all necessary components into the same HTML file:
+Original HTML.
+Original CSS.
+Python code.
+Python runtime integration.
+Essential JavaScript integration.
+Required game frontend code.
+Necessary communication code.
+Do not deliver separate files.
+Do not require me to manually combine multiple files.
+Do not provide separate Python files.
+Do not provide separate JavaScript files.
+Do not provide separate CSS files.
+Do not provide JSON files.
+Do not provide incomplete code.
+The final HTML must be ready to save as a single .html file.
+10. NO PLACEHOLDERS OR INCOMPLETE OUTPUT
+You must provide the entire final code.
+Never use:
+...
+// Rest of the code
+/* Original code remains unchanged */
+<!-- Insert code here -->
+<!-- Remaining code -->
+TODO
+Placeholder functions.
+Fake implementations.
+Incomplete integrations.
+Missing functions.
+Missing game logic.
+Omitted HTML.
+Omitted CSS.
+Omitted JavaScript integration.
+Omitted Python code.
+Do not shorten the code to save tokens.
+Do not selectively return only modified sections.
+Do not return a partial HTML file.
+If the original code is long, prioritize delivering the entire complete code. If a single response cannot fit the entire code, clearly explain the output limitation instead of silently omitting code or pretending it is complete.
+11. TECHNICAL VALIDATION
+Before producing your final code, internally perform a detailed verification.
+A. PYTHON VERIFICATION
+Is Python actually being executed?
+Has the appropriate game logic been migrated?
+Are Python functions actually called?
+Are Python results being used by the game?
+Is Python integration correctly initialized?
+Are Python errors handled?
+Is the communication bridge functioning logically?
+B. JAVASCRIPT VERIFICATION
+Is JavaScript retained only for necessary frontend and integration purposes wherever possible?
+Is any game logic unnecessarily left in JavaScript?
+Are there duplicate game logic implementations?
+Are browser interactions still functional?
+Are event handlers properly connected?
+Are frontend updates working logically?
+C. GAME VERIFICATION
+Is the original gameplay preserved?
+Are original mechanics preserved?
+Are original controls preserved?
+Are original scoring rules preserved?
+Are original levels preserved?
+Are original game features preserved?
+Are restart and reset systems preserved?
+Are game states correctly handled?
+Are the win and loss conditions preserved?
+Are there any missing functions?
+Are there any broken interactions?
+D. HTML VERIFICATION
+Is the final HTML complete?
+Is the CSS preserved?
+Is the HTML structure preserved?
+Are required scripts integrated?
+Is the Python runtime integrated properly?
+Are there obvious syntax errors?
+Are there obvious undefined functions or variables?
+Is the code ready to save as an HTML file?
+Do not claim that you tested the game in a real browser unless you actually performed browser testing.
+12. INTERNET AND RUNTIME REQUIREMENTS
+Prefer a solution that requires no paid APIs.
+Do not introduce AI APIs, API keys, paid services, accounts, subscriptions, or unnecessary external services.
+If the selected Python runtime requires downloading a runtime, package, or script from the internet, clearly acknowledge this limitation.
+Do not falsely claim that the game is fully offline if the Python runtime or required assets need an internet connection.
+Preserve the original offline functionality wherever possible.
+13. FINAL OUTPUT FORMAT
+After analyzing, converting, integrating, and verifying the source code:
+Return the entire final game as one complete HTML code block.
+Do not provide an unnecessary tutorial.
+Do not provide multiple versions.
+Do not provide an incomplete code snippet.
+Do not provide separate files.
+Do not make unnecessary modifications.
+Do not ask me to manually implement the conversion.
+Your final output should contain the complete combined HTML code that I can save as a single HTML file.
+If there is a critical technical limitation, explain it briefly outside the code block.
+14. ORIGINAL GAME SOURCE CODE
+I will paste my complete original game source code below.
+Analyze the entire code and perform the migration according to every instruction above.
+[PASTE MY COMPLETE ORIGINAL GAME CODE HERE] i want the complete combined code in one single html file

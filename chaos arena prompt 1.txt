@@ -1,0 +1,367 @@
+PROJECT: CHAOS ARENA – THE ARENA HAS A MIND
+Complete 2D AI-Powered Survival and Action Game
+1. YOUR ROLE
+Act as a professional 2D game developer, AI gameplay engineer, game designer, UI/UX designer and game testing specialist.
+Your task is to design and develop a complete, polished, highly entertaining 2D game called:
+CHAOS ARENA – THE ARENA HAS A MIND
+This must be a real, fully playable game, not a prototype, static demo, or visual mockup.
+The game should offer an exciting combination of:
+2D survival combat
+Intelligent adaptive enemies
+Player behaviour analysis
+Dynamic arena environments
+Multiple game modes
+Progressive difficulty
+Rewards and achievements
+The final result must feel like a professionally developed indie game.
+2. GAME CONCEPT
+CHAOS ARENA is a futuristic 2D survival game where the arena itself behaves intelligently.
+The game observes how the player moves, attacks, explores, takes risks and survives.
+Using this information, its AI system learns the player's gameplay style and changes enemy behaviour, arena challenges and difficulty accordingly.
+The central idea is:
+"THE ARENA WATCHES. THE ARENA LEARNS. THE ARENA ADAPTS."
+Every player should experience different challenges depending on their playing style.
+The AI must not simply increase enemy health or damage. It should intelligently change its behaviour and strategies.
+3. GAME GRAPHICS AND VISUAL STYLE
+Create a beautiful futuristic 2D top-down game.
+Visual direction:
+Dark futuristic science-fiction environment.
+Neon blue, purple, cyan and red lighting.
+Detailed arena floors and futuristic structures.
+Smooth character animations.
+Glowing weapons and projectiles.
+Visually distinct enemy robots.
+Beautiful particle effects.
+Smooth screen transitions.
+Professional futuristic HUD.
+Atmospheric background effects.
+The graphics should look like a polished 2D indie action game.
+IMPORTANT:
+The game must remain genuinely 2D.
+Use a top-down perspective.
+Do not create a 3D game.
+Do not use a static background with moving buttons.
+All characters, enemies, projectiles and obstacles must exist inside the actual playable game world.
+4. MAIN MENU
+Create an impressive animated main menu.
+Display:
+CHAOS ARENA
+THE ARENA HAS A MIND
+Menu buttons:
+PLAY
+GAME MODES
+CHARACTER SELECTION
+AI INTELLIGENCE
+PLAYER PROFILE
+ACHIEVEMENTS
+SETTINGS
+HOW TO PLAY
+Add an animated futuristic arena background.
+All buttons must work correctly.
+5. PLAYER CHARACTER
+Create a futuristic human fighter or robotic warrior.
+The player should have:
+Health bar.
+Energy bar.
+Movement animations.
+Attack animations.
+Dash ability.
+Special ability.
+Weapon switching.
+Damage feedback.
+Death and victory animations.
+Controls:
+Desktop:
+W, A, S, D: Movement.
+Mouse: Aim.
+Left mouse button: Shoot.
+Space: Dash.
+Q: Special ability.
+E: Interact.
+ESC: Pause.
+Mobile:
+Virtual movement joystick.
+On-screen shooting button.
+Dash button.
+Special ability button.
+Make controls responsive and smooth.
+6. ADAPTIVE AI SYSTEM – THE CORE FEATURE
+This is the most important part of the game.
+Build a genuine gameplay AI system using local game logic and player behaviour tracking.
+The AI should observe:
+A. MOVEMENT BEHAVIOUR
+Which directions the player prefers.
+Whether the player constantly moves or stays in one place.
+Whether the player prefers corners or open spaces.
+Whether the player frequently uses dash.
+B. COMBAT BEHAVIOUR
+How frequently the player attacks.
+Whether the player fights aggressively or defensively.
+Which weapons the player prefers.
+Whether the player avoids enemies.
+C. EXPLORATION BEHAVIOUR
+Whether the player explores the entire arena.
+Whether the player avoids certain areas.
+Whether the player collects rewards.
+Whether the player takes risks.
+D. SURVIVAL BEHAVIOUR
+How much health the player usually maintains.
+How often the player gets surrounded.
+Whether the player escapes dangerous situations.
+How efficiently the player survives.
+Use these observations to maintain a dynamic player profile.
+7. AI ADAPTATION MECHANICS
+The AI must change gameplay according to observed player behaviour.
+Example 1: Aggressive Player
+If the player constantly attacks enemies:
+Enemies become more defensive.
+Some enemies maintain distance.
+Defensive robots use shields.
+Enemies attempt coordinated attacks.
+Example 2: Defensive Player
+If the player avoids combat:
+Enemies become more active.
+Certain routes become less accessible.
+AI introduces different combat challenges.
+Example 3: Repetitive Movement
+If the player repeatedly moves in the same direction:
+Enemies adapt their positioning.
+New obstacles appear in suitable areas.
+AI tries to make the player change strategies.
+Example 4: Weapon Preference
+If the player repeatedly uses one weapon:
+Some enemies develop suitable defensive tactics.
+New enemy combinations appear.
+The player is encouraged to experiment with other weapons.
+Example 5: High Exploration
+If the player explores frequently:
+AI introduces exploration challenges.
+Hidden rewards become available.
+Additional arena events may appear.
+IMPORTANT:
+Adaptation must be gradual and fair. Never make the game impossible simply because the AI has learned the player.
+8. AI INTELLIGENCE DASHBOARD
+Create a separate screen called:
+"THE ARENA'S INTELLIGENCE"
+Display live player behaviour statistics:
+Aggression Score
+Exploration Score
+Risk-Taking Score
+Movement Preference
+Weapon Preference
+Survival Performance
+Use animated progress bars and graphs.
+Also display AI status messages such as:
+"AI detected repeated movement patterns."
+"Enemies are adjusting their defensive strategies."
+"Your combat style has been identified."
+"New arena challenges have been generated."
+The dashboard must show actual game data, not randomly generated statistics.
+9. ENEMY SYSTEM
+Create at least five different enemy types.
+HUNTER BOT
+Follows the player.
+Uses close-range attacks.
+SNIPER BOT
+Maintains distance.
+Shoots projectiles.
+TANK BOT
+Heavy armour.
+Slow but powerful.
+SHIELD BOT
+Uses defensive protection.
+Blocks incoming attacks.
+HACKER BOT
+Interferes with arena mechanisms.
+Creates additional challenges.
+Every enemy should have:
+Different movement behaviour.
+Unique attack patterns.
+Health indicators.
+Damage animations.
+Defeat animations.
+Proper collision detection.
+Enemy AI should respond to player behaviour rather than following only fixed movement patterns.
+10. DYNAMIC ARENA SYSTEM
+The arena should change as the player progresses.
+Implement:
+Moving obstacles.
+Temporary barriers.
+Laser zones.
+Energy fields.
+Different enemy spawn locations.
+Arena environmental events.
+Randomized but fair challenges.
+Multiple arena layouts.
+Create at least four arena environments:
+NEON CITY
+Futuristic urban arena.
+CYBER LAB
+High-tech experimental facility.
+VOLCANIC CORE
+Dangerous energy environment.
+SHADOW BASE
+Dark futuristic battlefield.
+Each arena must have a distinct visual identity and gameplay challenges.
+The AI should select or modify arena events based on the player's behaviour.
+11. WEAPON SYSTEM
+Create at least four weapons:
+Plasma Blaster
+Balanced shooting weapon.
+Energy Shotgun
+Powerful close-range attacks.
+Laser Rifle
+Precise long-range attacks.
+Electric Cannon
+Special energy-based attacks.
+Every weapon should have:
+Unique projectile visuals.
+Different firing rates.
+Different damage values.
+Different attack ranges.
+Distinct sound effects.
+Weapons should be balanced.
+12. GAME MODES
+Implement these modes:
+MODE 1: SURVIVAL
+Survive against endless waves of enemies.
+MODE 2: AI CHALLENGE
+Fight enemies that actively adapt to your gameplay.
+MODE 3: TIME ATTACK
+Defeat enemies and complete objectives within a time limit.
+MODE 4: BOSS BATTLE
+Fight powerful AI-controlled boss enemies with multiple attack patterns.
+Each mode must have real gameplay and working mechanics.
+13. AI MEMORY SYSTEM
+The AI should remember player behaviour across multiple rounds.
+Save relevant gameplay information locally.
+When the player starts a new round:
+Load the previous player profile.
+Compare previous and current gameplay.
+Update behaviour scores.
+Adapt enemy strategies.
+Adjust suitable arena challenges.
+Use local storage or an appropriate persistent save system.
+Provide a RESET AI MEMORY option in settings.
+The player must be informed when their gameplay profile is reset.
+14. BOSS SYSTEM
+Create a powerful final boss called:
+THE OVERLORD
+The Overlord should have:
+Multiple attack phases.
+Different attack patterns.
+Adaptive defensive behaviour.
+A special energy attack.
+A unique health bar.
+Dramatic entrance and defeat animations.
+The boss should analyse the player's repeated combat habits and respond with suitable counter-strategies.
+Keep the fight challenging but fair.
+15. PROGRESSION AND REWARDS
+Implement a complete progression system.
+Include:
+XP points.
+Player levels.
+Coins.
+Daily challenges.
+Achievements.
+Unlockable character skins.
+Weapon upgrades.
+Arena unlocks.
+High-score tracking.
+Save progression locally.
+All rewards and unlocks must work correctly.
+16. PLAYER PROFILE AND FINAL ANALYSIS
+After a completed run, generate a gameplay report.
+Example:
+PLAYER TITLE: CHAOS MASTER
+Aggression: 85%
+Exploration: 70%
+Risk-taking: 90%
+Combat efficiency: 75%
+AI ANALYSIS:
+"You prefer aggressive combat and take high risks. The arena has adjusted its enemy strategies to challenge your fighting style."
+Possible player titles:
+CHAOS MASTER
+SHADOW HUNTER
+TACTICAL GENIUS
+SURVIVAL EXPERT
+RISK TAKER
+EXPLORER
+DEFENSIVE LEGEND
+Titles must be based on actual recorded gameplay statistics.
+17. SOUND AND GAME FEEDBACK
+Add:
+Futuristic background music.
+Shooting sounds.
+Enemy movement sounds.
+Hit effects.
+Explosion effects.
+Button interaction sounds.
+Victory and defeat sounds.
+AI notification sounds.
+Provide separate volume controls for music and sound effects.
+Allow players to mute audio.
+18. TECHNICAL REQUIREMENTS
+Choose the most suitable technology for the platform.
+For a browser-based game:
+HTML5.
+CSS3.
+JavaScript.
+Canvas API.
+Prefer a single self-contained HTML file if practical.
+Requirements:
+No paid APIs.
+No mandatory API keys.
+No server dependency for core gameplay.
+Local persistence.
+Smooth animation.
+Responsive design.
+Optimized performance.
+Clean and maintainable code.
+If another engine or technology is more suitable, explain the choice and provide complete runnable source code.
+The game should work on desktop and mobile wherever the chosen platform supports it.
+19. GAMEPLAY QUALITY REQUIREMENTS
+These requirements are mandatory:
+Every menu button must work.
+Every weapon must work.
+Every enemy must have functional AI.
+All collisions must work correctly.
+Health and damage calculations must be accurate.
+Player movement must be smooth.
+No invisible obstacles.
+No enemies stuck outside the arena.
+No broken game states.
+Pause and resume must work.
+Restart must work.
+Save and load must work.
+AI statistics must reflect actual gameplay.
+The game must be playable from beginning to end.
+Do not create fake AI dashboard statistics.
+Do not use random values to pretend the AI has learned the player.
+Use real gameplay data and meaningful adaptation rules.
+20. TESTING AND FINAL DELIVERY
+Before delivering the game:
+Test all game modes.
+Test player controls.
+Test enemy behaviour.
+Test AI learning.
+Test cross-round memory.
+Test weapon mechanics.
+Test collision detection.
+Test save and restart functionality.
+Test all UI buttons.
+Fix all identified errors.
+Deliver:
+Complete playable game.
+Complete source code.
+Instructions to run the game.
+Controls guide.
+Explanation of the AI learning system.
+Explanation of how player data affects enemy and arena behaviour.
+Do not stop after creating a design document or partial prototype.
+Build the complete working game.
+FINAL DEVELOPMENT GOAL
+Create a memorable 2D AI-powered game that makes players feel that they are not simply fighting enemies.
+They are fighting an intelligent arena that studies them, remembers them and continuously changes its strategy.
+CHAOS ARENA – THE ARENA HAS A MIND
+"YOU ENTER THE ARENA TO FIGHT. THE ARENA ENTERS YOUR MIND TO LEARN." **YOU CAN USE ANY CODING LANGAUGE TO BUILD THIS GAME BUT I WANT COMPLETE CODE IN ONE COMBINED SINGLE HTML FILE **

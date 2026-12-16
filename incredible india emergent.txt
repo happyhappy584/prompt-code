@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Incredible India Journey — Explore. Discover. Experience.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="htt...ap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#ff9a3c;--saffron-deep:#e07622;--ink:#0f1226;--ink-2:#171a35;--ink-3:#22264a;
+  --cream:#f7ecd2;--cream-2:#e9d9b0;--gold:#f2c14e;--gold-deep:#b78a2e;
+  --green:#2f8f5d;--green-deep:#1e6a44;--rose:#e05b7b;--sky:#5db7de;--violet:#8a6cf0;
+  --danger:#e34b4b;--shadow:0 10px 30px rgba(0,0,0,.35);--radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font-family:'Space Grotesk',sans-serif;user-select:none}
+body{background:radial-gradient(1200px 700px at 15% -10%,#2a1f4a 0%,transparent 60%),radial-gradient(900px 600px at 110% 10%,#3a1c3f 0%,transparent 55%),radial-gradient(700px 500px at 50% 110%,#1a3244 0%,transparent 60%),#0b0f1a;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:800;letter-spacing:-.02em;margin:0}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(242,193,78,.3);border-radius:8px}
+.screen{position:fixed;inset:0;display:none;overflow:auto;padding:24px;padding-bottom:120px}
+.screen.active{display:block;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#hud{position:fixed;top:12px;left:12px;right:12px;z-index:50;padding:10px 14px;border-radius:16px;background:rgba(15,18,38,.72);backdrop-filter:blur(16px);border:1px solid rgba(242,193,78,.18);display:none;align-items:center;gap:14px;flex-wrap:wrap}
+#hud.active{display:flex}
+.hud-chip{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:6px 10px;background:rgba(255,255,255,.05);border-radius:10px}
+.hud-chip .ico{font-size:18px;line-height:1}
+.hud-rank{background:linear-gradient(135deg,#3a2857,#221a3a);border:1px solid rgba(242,193,78,.35);color:var(--gold)}
+.hud-btn{margin-left:auto;padding:6px 12px;border-radius:10px;background:rgba(242,193,78,.15);border:1px solid rgba(242,193,78,.3);color:var(--gold);font-weight:600;font-size:12px;cursor:pointer;transition:all .2s}
+.hud-btn:hover{background:rgba(242,193,78,.25);transform:translateY(-1px)}
+.hud-btn+.hud-btn{margin-left:6px}
+#screen-boot{display:none;place-items:center;padding:20px}
+#screen-boot.active{display:grid}
+.boot-card{max-width:640px;width:100%;padding:40px 32px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(242,193,78,.25);border-radius:28px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.boot-card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0deg,rgba(242,193,78,.08) 60deg,transparent 120deg);animation:spin 20s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot-card>*{position:relative;z-index:1}
+.emblem{font-size:72px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+.title{font-size:clamp(30px,5.5vw,52px);background:linear-gradient(135deg,#ff9a3c 0%,#f2c14e 40%,#2f8f5d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+.tag{color:var(--cream-2);opacity:.85;margin-top:10px;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.boot-btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 22px;border-radius:14px;font-weight:700;letter-spacing:.02em;transition:all .2s;font-size:15px;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));color:#26140a;box-shadow:0 6px 20px rgba(224,118,34,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(224,118,34,.55)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid rgba(242,193,78,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-danger{background:rgba(227,75,75,.15);color:#ff9494;border:1px solid rgba(227,75,75,.35)}
+#screen-character .wrap{max-width:960px;margin:40px auto}
+.section-title{font-size:clamp(24px,3.5vw,36px);color:var(--gold);margin-bottom:6px}
+.section-sub{color:var(--cream-2);opacity:.75;margin-bottom:24px}
+.char-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+@media(max-width:640px){.char-grid{grid-template-columns:1fr}}
+.char-card{padding:22px;border-radius:20px;cursor:pointer;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:2px solid rgba(255,255,255,.08);transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.char-card:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.4)}
+.char-card.selected{border-color:var(--gold);background:linear-gradient(180deg,rgba(242,193,78,.15),rgba(255,154,60,.05));box-shadow:0 12px 30px rgba(242,193,78,.15)}
+.avatar-preview{width:140px;height:180px;position:relative}
+.name-row{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.2);padding:12px 16px;border-radius:14px;margin-bottom:20px}
+.name-row input{flex:1;background:transparent;border:none;color:var(--cream);font-size:16px;font-family:inherit;outline:none}
+.name-row input::placeholder{color:rgba(247,236,210,.4)}
+#screen-map .wrap{max-width:1200px;margin:80px auto 0}
+.map-hero{text-align:center;margin-bottom:20px}
+.map-hero h2{font-size:clamp(28px,4vw,44px);background:linear-gradient(135deg,#ff9a3c,#f2c14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.map-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.region-chip{padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .2s}
+.region-chip.active{background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));color:#26140a;border-color:transparent}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.state-card{padding:16px;border-radius:16px;position:relative;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,var(--card-a,#2a2350),var(--card-b,#1a1a3a));border:1px solid rgba(255,255,255,.08);transition:all .25s;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+.state-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 40px rgba(0,0,0,.4);border-color:rgba(242,193,78,.4)}
+.state-card.completed::after{content:"⭐";position:absolute;top:8px;right:10px;font-size:20px}
+.sc-emoji{font-size:38px;line-height:1}
+.sc-name{font-family:'Fraunces',serif;font-size:18px;font-weight:800;margin-top:8px}
+.sc-cap{font-size:11px;opacity:.7;letter-spacing:.05em;text-transform:uppercase}
+.sc-progress{margin-top:8px;height:5px;background:rgba(0,0,0,.35);border-radius:5px;overflow:hidden}
+.sc-progress>div{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:5px;transition:width .4s}
+.sc-stars{position:absolute;bottom:12px;right:12px;font-size:11px;color:var(--gold);font-weight:700}
+#screen-state .wrap{max-width:1100px;margin:80px auto 0}
+.state-header{padding:26px;border-radius:22px;margin-bottom:20px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--st-a,#3a2b5b),var(--st-b,#1a1e40));border:1px solid rgba(242,193,78,.2)}
+.state-header h1{font-size:clamp(30px,5vw,44px);color:var(--cream)}
+.sh-cap{opacity:.7;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:6px}
+.sh-desc{margin-top:10px;color:var(--cream-2);line-height:1.5;max-width:720px}
+.sh-emoji{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:88px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 14px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.tab.active{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#2a1a06;border-color:transparent}
+.mission-list{display:grid;gap:12px}
+.mission-card{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;gap:14px;align-items:center;cursor:pointer;transition:all .2s}
+.mission-card:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
+.mission-card.done{opacity:.6}.mission-card.done .m-title{text-decoration:line-through}
+.mission-card.locked{opacity:.5;cursor:not-allowed}
+.m-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(242,193,78,.15);flex-shrink:0}
+.m-title{font-weight:700;font-size:15px}.m-sub{font-size:12px;opacity:.7;margin-top:2px}
+.m-reward{margin-left:auto;font-size:12px;color:var(--gold);font-weight:700;text-align:right;flex-shrink:0}
+.lock-badge{display:inline-block;padding:3px 8px;background:rgba(227,75,75,.3);color:#ff9494;border-radius:6px;font-size:10px;font-weight:700;margin-top:4px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.info-pill{padding:12px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:13px}
+.info-pill .lbl{font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.dialog{position:fixed;inset:0;background:rgba(5,7,15,.72);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.dialog.active{display:flex;animation:fadeIn .3s}
+.dialog-box{max-width:520px;width:100%;padding:28px;border-radius:22px;background:linear-gradient(180deg,#22264a,#14172d);border:1px solid rgba(242,193,78,.3);box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.dialog-box h3{color:var(--gold);font-size:24px;margin-bottom:8px}
+.dialog-box p{color:var(--cream-2);line-height:1.55}
+#screen-quiz .wrap{max-width:720px;margin:80px auto 0}
+.quiz-prog{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.qp-bar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.qp-bar>div{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));transition:width .4s}
+.qp-text{font-weight:700;color:var(--gold);font-size:14px}
+.q-card{padding:26px;border-radius:20px;background:linear-gradient(180deg,#2a2450,#191933);border:1px solid rgba(242,193,78,.2)}
+.q-diff{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.diff-easy{background:rgba(47,143,93,.2);color:#7de0ac}
+.diff-medium{background:rgba(242,193,78,.2);color:var(--gold)}
+.diff-hard{background:rgba(255,154,60,.2);color:#ffb974}
+.diff-expert{background:rgba(224,91,123,.2);color:#ff9bb5}
+.q-text{font-family:'Fraunces',serif;font-size:22px;font-weight:600;line-height:1.35;margin-bottom:20px}
+.q-opts{display:grid;gap:10px}
+.q-opt{padding:14px 18px;background:rgba(255,255,255,.04);border-radius:12px;border:1.5px solid rgba(255,255,255,.08);text-align:left;transition:all .2s;font-size:15px;color:var(--cream);cursor:pointer;font-family:inherit}
+.q-opt:hover:not(:disabled){background:rgba(242,193,78,.1);border-color:rgba(242,193,78,.4)}
+.q-opt:disabled{cursor:not-allowed}
+.q-opt.correct{background:rgba(47,143,93,.25);border-color:#4bc78a;color:#c3ffd9}
+.q-opt.wrong{background:rgba(227,75,75,.25);border-color:#ff7a7a;color:#ffc7c7}
+.q-feedback{margin-top:16px;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);font-size:14px;line-height:1.5}
+#screen-minigame .wrap{max-width:820px;margin:80px auto 0}
+.mg-header{text-align:center;margin-bottom:16px}
+.mg-header h2{font-size:28px;color:var(--gold)}
+.mg-stage{position:relative;width:100%;aspect-ratio:16/10;max-height:70vh;border-radius:20px;overflow:hidden;background:#0a0d1a;border:1px solid rgba(242,193,78,.25);box-shadow:var(--shadow)}
+.mg-stage canvas{width:100%;height:100%;display:block}
+.mg-instr{margin-top:14px;padding:12px 16px;background:rgba(255,255,255,.04);border-radius:12px;font-size:13px;color:var(--cream-2);text-align:center}
+.mg-score{position:absolute;top:12px;left:14px;padding:6px 12px;background:rgba(0,0,0,.55);border-radius:10px;font-weight:700;font-size:14px;color:var(--gold);z-index:5}
+.mg-timer{position:absolute;top:12px;right:14px;padding:6px 12px;background:rgba(0,0,0,.55);border-radius:10px;font-weight:700;font-size:14px;color:var(--cream);z-index:5}
+.mg-locked{position:absolute;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;border-radius:20px;backdrop-filter:blur(4px);z-index:10}
+.mg-locked-content{text-align:center;color:var(--cream)}
+.mg-locked-content h3{color:var(--gold);font-size:24px;margin-bottom:12px}
+.mg-locked-content p{font-size:14px;opacity:.85;line-height:1.5}
+#screen-encyclopedia .wrap,#screen-shop .wrap,#screen-profile .wrap{max-width:1100px;margin:80px auto 0}
+.enc-tabs,.shop-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.enc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.enc-item{padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);text-align:center;position:relative}
+.enc-item.locked{opacity:.32;filter:grayscale(1)}
+.ei-emoji{font-size:34px}.ei-name{font-size:13px;font-weight:600;margin-top:6px}
+.ei-tag{font-size:10px;opacity:.6;margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.shop-item{padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);text-align:center;position:relative}
+.shop-item.owned{border-color:var(--green)}
+.shop-item.equipped{border-color:var(--gold);box-shadow:0 8px 30px rgba(242,193,78,.2)}
+.si-emoji{font-size:44px;margin-bottom:6px}.si-name{font-weight:700;font-size:14px}
+.si-price{color:var(--gold);font-weight:700;font-size:13px;margin-top:6px}
+.si-btn{margin-top:10px;padding:8px 12px;width:100%;border-radius:10px;font-size:12px;font-weight:700}
+.si-btn.buy{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#2a1a06}
+.si-btn.buy:disabled{opacity:.4;cursor:not-allowed}
+.si-btn.equip{background:rgba(47,143,93,.25);color:#7de0ac;border:1px solid rgba(47,143,93,.5)}
+.si-btn.equipped{background:rgba(242,193,78,.2);color:var(--gold);border:1px solid rgba(242,193,78,.5)}
+.profile-hero{padding:26px;border-radius:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#3b2b5c,#1a2040);border:1px solid rgba(242,193,78,.25);margin-bottom:20px}
+.profile-hero .avatar-preview{width:120px;height:150px;flex-shrink:0}
+.ph-info h2{font-size:28px;color:var(--cream)}
+.ph-rank{font-size:14px;color:var(--gold);margin-top:4px;font-weight:600}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{padding:14px;background:rgba(255,255,255,.05);border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.stat-val{font-family:'Fraunces',serif;font-size:26px;font-weight:800;color:var(--gold)}
+.stat-lbl{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.badge{padding:14px 6px;text-align:center;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.badge.earned{background:linear-gradient(180deg,rgba(242,193,78,.15),rgba(255,154,60,.08));border-color:rgba(242,193,78,.4)}
+.b-emoji{font-size:32px;filter:grayscale(1) opacity(.4)}.badge.earned .b-emoji{filter:none}
+.b-name{font-size:11px;margin-top:4px;font-weight:700}
+#toast-wrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.toast{padding:12px 20px;background:linear-gradient(135deg,#2a2450,#141828);border:1px solid rgba(242,193,78,.4);border-radius:14px;font-weight:600;box-shadow:var(--shadow);animation:slideIn .3s;color:var(--cream);font-size:14px;display:flex;gap:8px;align-items:center;pointer-events:auto}
+.toast.reward{border-color:var(--gold);color:var(--gold)}
+.toast.bad{border-color:#ff6b6b;color:#ff9a9a}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.avatar-svg{width:100%;height:100%}
+.confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:400}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+</style>
+</head>
+<body>
+
+<div id="hud">
+  <div class="hud-chip hud-rank"><span class="ico">👑</span><span id="hud-rank-text">Beginner</span></div>
+  <div class="hud-chip"><span class="ico">⭐</span><span id="hud-stars">0</span></div>
+  <div class="hud-chip"><span class="ico">🪙</span><span id="hud-coins">0</span></div>
+  <div class="hud-chip"><span class="ico">📖</span><span id="hud-enc">0%</span></div>
+  <div class="spacer"></div>
+  <button class="hud-btn" onclick="Game.show('map')">🗺 Map</button>
+  <button class="hud-btn" onclick="Game.show('encyclopedia')">📖 Book</button>
+  <button class="hud-btn" onclick="Game.show('shop')">🛍 Shop</button>
+  <button class="hud-btn" onclick="Game.show('profile')">👤 Me</button>
+</div>
+
+<div id="screen-boot" class="screen active">
+  <div class="boot-card">
+    <div class="emblem">🇮🇳</div>
+    <h1 class="title">Incredible India Journey</h1>
+    <p class="tag">Explore · Discover · Experience</p>
+    <p style="margin-top:22px;color:var(--cream-2);line-height:1.55;font-size:15px;">
+      Welcome, young explorer. The <b style="color:var(--gold)">Indian Heritage Explorer Society</b> has chosen you for a great mission —
+      travel across every state and union territory of India, uncover its monuments, foods, festivals and stories,
+      and complete the great Cultural Encyclopedia.
+    </p>
+    <div class="boot-btns">
+      <button class="btn btn-primary" onclick="Game.startNewJourney()">Begin New Journey</button>
+      <button class="btn btn-ghost" id="continue-btn" onclick="Game.continueJourney()" style="display:none">Continue Journey</button>
+    </div>
+    <div style="margin-top:18px;font-size:11px;opacity:.5;letter-spacing:.1em">v1.0 · A tribute to India</div>
+  </div>
+</div>
+
+<div id="screen-character" class="screen">
+  <div class="wrap">
+    <h2 class="section-title">Create Your Explorer</h2>
+    <p class="section-sub">Choose who will travel across Incredible India.</p>
+    <div class="char-grid">
+      <div class="char-card" data-gender="boy" onclick="Game.selectGender('boy')">
+        <div class="avatar-preview" id="preview-boy"></div>
+        <h3 style="font-size:20px;color:var(--gold)">Aarav</h3>
+        <p style="font-size:13px;opacity:.75;margin:0">A curious young traveller with a heart full of stories.</p>
+      </div>
+      <div class="char-card" data-gender="girl" onclick="Game.selectGender('girl')">
+        <div class="avatar-preview" id="preview-girl"></div>
+        <h3 style="font-size:20px;color:var(--gold)">Anaya</h3>
+        <p style="font-size:13px;opacity:.75;margin:0">A brave explorer who loves discovering hidden wonders.</p>
+      </div>
+    </div>
+    <div class="name-row">
+      <span style="font-size:20px">✏️</span>
+      <input id="explorer-name" type="text" placeholder="Give your explorer a name…" maxlength="20" />
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" onclick="Game.show('boot')">← Back</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" onclick="Game.confirmCharacter()">Set Off →</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-map" class="screen">
+  <div class="wrap">
+    <div class="map-hero">
+      <p style="letter-spacing:.2em;text-transform:uppercase;font-size:12px;opacity:.6">The Great Map of</p>
+      <h2>Incredible India</h2>
+      <p style="opacity:.75;font-size:14px;margin-top:4px">Tap any state or union territory to begin exploring.</p>
+    </div>
+    <div class="map-filters" id="region-filters"></div>
+    <div class="state-grid" id="state-grid"></div>
+  </div>
+</div>
+
+<div id="screen-state" class="screen">
+  <div class="wrap">
+    <div class="state-header" id="state-header"></div>
+    <div class="tabs">
+      <div class="tab active" data-tab="missions" onclick="StateScreen.setTab('missions')">🎯 Missions</div>
+      <div class="tab" data-tab="info" onclick="StateScreen.setTab('info')">📜 About</div>
+      <div class="tab" data-tab="quiz" onclick="StateScreen.setTab('quiz')">🧠 Quiz</div>
+      <div class="tab" data-tab="minigame" onclick="StateScreen.setTab('minigame')">🎮 Mini-Game</div>
+    </div>
+    <div id="state-body"></div>
+    <div style="margin-top:24px"><button class="btn btn-ghost" onclick="Game.show('map')">← Back to Map</button></div>
+  </div>
+</div>
+
+<div id="screen-quiz" class="screen">
+  <div class="wrap">
+    <div class="quiz-prog">
+      <div class="qp-text" id="qp-text">Q 1/5</div>
+      <div class="qp-bar"><div id="qp-bar" style="width:0"></div></div>
+      <div class="qp-text" id="qp-score">⭐ 0</div>
+    </div>
+    <div class="q-card">
+      <div class="q-diff" id="q-diff">Easy</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-opts" id="q-opts"></div>
+      <div class="q-feedback" id="q-feedback" style="display:none"></div>
+    </div>
+    <div style="margin-top:18px" class="row">
+      <button class="btn btn-ghost" onclick="Quiz.exit()">Exit Quiz</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" id="q-next-btn" style="display:none" onclick="Quiz.next()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-minigame" class="screen">
+  <div class="wrap">
+    <div class="mg-header">
+      <p style="opacity:.6;letter-spacing:.2em;text-transform:uppercase;font-size:11px" id="mg-state-name">State</p>
+      <h2 id="mg-title">Mini Game</h2>
+    </div>
+    <div class="mg-stage">
+      <div class="mg-score" id="mg-score">Score: 0</div>
+      <div class="mg-timer" id="mg-timer">⏱ 30</div>
+      <canvas id="mg-canvas"></canvas>
+    </div>
+    <p class="mg-instr" id="mg-instr">Tap or click to interact.</p>
+    <div style="margin-top:16px" class="row">
+      <button class="btn btn-ghost" onclick="MiniGame.exit()">Exit</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" onclick="MiniGame.restart()">↻ Restart</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-encyclopedia" class="screen">
+  <div class="wrap">
+    <h2 class="section-title">Cultural Encyclopedia</h2>
+    <p class="section-sub" id="enc-progress-text">Collect every treasure of India to complete your book.</p>
+    <div class="enc-tabs" id="enc-tabs"></div>
+    <div class="enc-list" id="enc-list"></div>
+  </div>
+</div>
+
+<div id="screen-shop" class="screen">
+  <div class="wrap">
+    <h2 class="section-title">Explorer's Bazaar</h2>
+    <p class="section-sub">Spend your coins on dresses, caps, backpacks and shoes.</p>
+    <div class="shop-cats" id="shop-cats"></div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+</div>
+
+<div id="screen-profile" class="screen">
+  <div class="wrap">
+    <div class="profile-hero" id="profile-hero"></div>
+    <h3 style="color:var(--gold);margin-bottom:10px">Journey Stats</h3>
+    <div class="stats-grid" id="stats-grid"></div>
+    <h3 style="color:var(--gold);margin:20px 0 10px">Badges</h3>
+    <div class="badges-grid" id="badges-grid"></div>
+    <div style="margin-top:26px" class="row">
+      <button class="btn btn-danger" onclick="Game.resetProgress()">Reset Journey</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="dialog">
+  <div class="dialog-box">
+    <h3 id="dlg-title"></h3>
+    <p id="dlg-body"></p>
+    <div style="margin-top:20px" class="row">
+      <button class="btn btn-ghost" onclick="closeDialog()">Close</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" id="dlg-ok"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+
+<script>
+const REGIONS=['All','North','South','East','West','Central','Northeast','Union Territory'];
+
+const STATES=[
+{code:'PB',name:'Punjab',cap:'Chandigarh',region:'North',emoji:'🌾',ca:'#f4a259',cb:'#8b4513',tagline:'Land of five rivers, home of Bhangra & Golden Temple.',monuments:['Golden Temple','Jallianwala Bagh','Wagah Border','Qila Mubarak','Anandpur Sahib'],foods:['Sarson da Saag','Makki di Roti','Chole Bhature','Amritsari Kulcha','Lassi'],festivals:['Baisakhi','Lohri','Hola Mohalla'],dances:['Bhangra','Giddha'],languages:['Punjabi'],rivers:['Sutlej','Beas','Ravi'],animals:['Blackbuck'],people:['Bhagat Singh','Milkha Singh','Guru Nanak Dev'],minigame:'rhythm'},
+{code:'HR',name:'Haryana',cap:'Chandigarh',region:'North',emoji:'🐄',ca:'#f2c14e',cb:'#8a6d1f',tagline:"Cradle of the Bhagavad Gita and India's milk basket.",monuments:['Kurukshetra','Sultanpur Bird Sanctuary','Sheikh Chilli Tomb','Panipat Battlefield','Pinjore Gardens'],foods:['Bajra Khichdi','Kadhi Pakora','Bathua Raita','Malpua','Ghevar'],festivals:['Teej','Baisakhi','Gita Jayanti'],dances:['Ghoomar','Chhathi','Phag'],languages:['Haryanvi','Hindi'],rivers:['Yamuna','Ghaggar'],animals:['Blackbuck'],people:['Kapil Dev','Sushil Kumar','Sakshi Malik'],minigame:'rhythm'},
+{code:'HP',name:'Himachal Pradesh',cap:'Shimla',region:'North',emoji:'🏔',ca:'#5db7de',cb:'#1e3a5f',tagline:'Snow-crowned peaks, apple orchards and monasteries.',monuments:['Hidimba Devi Temple','Christ Church Shimla','Key Monastery','Kangra Fort','Naggar Castle'],foods:['Dham','Sidu','Chha Gosht','Babru','Aktori'],festivals:['Kullu Dussehra','Losar','Minjar Mela'],dances:['Nati','Chham'],languages:['Hindi','Pahari'],rivers:['Beas','Sutlej','Chenab'],animals:['Snow Leopard','Himalayan Monal'],people:['Anand Sharma','Preity Zinta'],minigame:'trek'},
+{code:'UK',name:'Uttarakhand',cap:'Dehradun',region:'North',emoji:'🕉',ca:'#7cbf7c',cb:'#2f5c2f',tagline:'Devbhoomi — the Land of the Gods.',monuments:['Kedarnath Temple','Badrinath','Har Ki Pauri','Valley of Flowers','Rishikesh'],foods:['Kafuli','Bhang ki Chutney','Aloo ke Gutke','Bal Mithai','Singori'],festivals:['Kumbh Mela','Basant Panchami','Nanda Devi Raj Jat'],dances:['Chholiya','Barada Nati'],languages:['Hindi','Garhwali','Kumaoni'],rivers:['Ganga','Yamuna','Alaknanda'],animals:['Bengal Tiger','Himalayan Musk Deer'],people:['Chandra Singh Garhwali','Bachendri Pal'],minigame:'trek'},
+{code:'UP',name:'Uttar Pradesh',cap:'Lucknow',region:'North',emoji:'🕌',ca:'#e8a87c',cb:'#7a3f1f',tagline:'Cradle of the Taj — where the Ganga meets history.',monuments:['Taj Mahal','Agra Fort','Fatehpur Sikri','Bara Imambara','Varanasi Ghats'],foods:['Lucknowi Biryani','Tunday Kebab','Petha','Baati Chokha','Malaiyo'],festivals:['Diwali','Kumbh Mela','Ram Navami','Holi at Barsana'],dances:['Kathak','Raslila'],languages:['Hindi','Urdu','Awadhi','Bhojpuri'],rivers:['Ganga','Yamuna','Gomti'],animals:['Swamp Deer','Ganges River Dolphin'],people:['Amitabh Bachchan','Kalpana Chawla','Munshi Premchand'],minigame:'puzzle'},
+{code:'DL',name:'Delhi',cap:'New Delhi',region:'North',emoji:'🏛',ca:'#c94f4f',cb:'#6a1c1c',tagline:'Seven cities layered into one glorious capital.',monuments:['Red Fort','India Gate','Qutub Minar',"Humayun's Tomb",'Lotus Temple'],foods:['Chole Bhature','Butter Chicken','Paranthe','Chaat','Nihari'],festivals:['Republic Day','Diwali','Qutub Festival'],dances:['Kathak','Bhangra'],languages:['Hindi','English','Urdu','Punjabi'],rivers:['Yamuna'],animals:['House Sparrow'],people:['Kiran Bedi','Sushma Swaraj'],minigame:'puzzle'},
+{code:'RJ',name:'Rajasthan',cap:'Jaipur',region:'North',emoji:'🐪',ca:'#e07622',cb:'#7a2f0d',tagline:'Palaces, camels and the golden Thar desert.',monuments:['Hawa Mahal','Amber Fort','Mehrangarh','Jaisalmer Fort','City Palace'],foods:['Dal Baati Churma','Ker Sangri','Gatte ki Sabzi','Ghewar','Laal Maas'],festivals:['Pushkar Fair','Teej','Desert Festival'],dances:['Ghoomar','Kalbelia','Kathputli'],languages:['Rajasthani','Hindi'],rivers:['Chambal','Banas','Luni'],animals:['Camel','Great Indian Bustard'],people:['Maharana Pratap','Padmini','Rani Padmavati'],minigame:'desert'},
+{code:'JK',name:'Jammu & Kashmir',cap:'Srinagar',region:'North',emoji:'🌷',ca:'#a67cf0',cb:'#4b2f7a',tagline:'Paradise on earth — valleys, gardens and shikaras.',monuments:['Dal Lake','Shalimar Bagh','Vaishno Devi','Nishat Bagh','Hazratbal'],foods:['Rogan Josh','Yakhni','Modur Pulav','Kahwa','Gushtaba'],festivals:['Tulip Festival','Shivratri','Eid'],dances:['Rouf','Dumhal'],languages:['Kashmiri','Urdu','Dogri'],rivers:['Jhelum','Chenab'],animals:['Hangul Deer','Kashmir Stag'],people:['Sheikh Abdullah'],minigame:'trek'},
+{code:'GJ',name:'Gujarat',cap:'Gandhinagar',region:'West',emoji:'🪁',ca:'#f2a541',cb:'#7c4a12',tagline:'Land of Gandhi, Garba and the great Rann.',monuments:['Statue of Unity','Somnath Temple','Rani ki Vav','Sabarmati Ashram','Dwarka'],foods:['Dhokla','Thepla','Fafda','Undhiyu','Khandvi'],festivals:['Navratri','Uttarayan','Rann Utsav'],dances:['Garba','Dandiya Raas'],languages:['Gujarati'],rivers:['Narmada','Tapi','Sabarmati'],animals:['Asiatic Lion','Wild Ass'],people:['Mahatma Gandhi','Sardar Patel','Dhirubhai Ambani'],minigame:'kite'},
+{code:'MH',name:'Maharashtra',cap:'Mumbai',region:'West',emoji:'🎭',ca:'#e34b4b',cb:'#6a1f1f',tagline:'From Sahyadri forts to Bollywood dreams.',monuments:['Gateway of India','Ajanta Caves','Ellora Caves','Elephanta','Shivneri Fort'],foods:['Vada Pav','Pav Bhaji','Puran Poli','Misal Pav','Modak'],festivals:['Ganesh Chaturthi','Gudi Padwa','Diwali'],dances:['Lavani','Koli','Tamasha'],languages:['Marathi'],rivers:['Godavari','Krishna','Bhima'],animals:['Indian Giant Squirrel'],people:['Shivaji Maharaj','Sachin Tendulkar','Lata Mangeshkar'],minigame:'rhythm'},
+{code:'GA',name:'Goa',cap:'Panaji',region:'West',emoji:'🏖',ca:'#5db7de',cb:'#1c5670',tagline:'Sun-kissed beaches, feni and Portuguese charm.',monuments:['Basilica of Bom Jesus','Se Cathedral','Aguada Fort','Dudhsagar Falls','Chapora Fort'],foods:['Fish Curry Rice','Bebinca','Vindaloo','Xacuti','Sorpotel'],festivals:['Carnival','Shigmo','Sao Joao'],dances:['Dekhni','Fugdi','Corridinho'],languages:['Konkani','Portuguese'],rivers:['Mandovi','Zuari'],animals:['Gaur','Malabar Giant Squirrel'],people:['Bruno Coutinho'],minigame:'beach'},
+{code:'MP',name:'Madhya Pradesh',cap:'Bhopal',region:'Central',emoji:'🐅',ca:'#8fbf7c',cb:'#2f5c2f',tagline:'The heart of India — tigers, temples and stone carvings.',monuments:['Khajuraho Temples','Sanchi Stupa','Gwalior Fort','Bhimbetka','Bandhavgarh'],foods:['Poha','Bhutte Ka Kees','Dal Bafla','Jalebi','Bhopali Gosht'],festivals:['Khajuraho Dance Festival','Tansen Samaroh','Lokrang'],dances:['Matki','Gaur','Bharia'],languages:['Hindi'],rivers:['Narmada','Chambal','Tapi'],animals:['Bengal Tiger','Barasingha'],people:['Rani Lakshmi Bai','Kishore Kumar','Lata Mangeshkar'],minigame:'puzzle'},
+{code:'CG',name:'Chhattisgarh',cap:'Raipur',region:'Central',emoji:'🌿',ca:'#7cbf9c',cb:'#2f5c47',tagline:'Forests, waterfalls and the ancient tribal heartland.',monuments:['Chitrakote Falls','Bhoramdeo Temple','Kanger Valley','Sirpur','Barnawapara'],foods:['Chila','Farra','Muthiya','Aamat','Dubki Kadhi'],festivals:['Bastar Dussehra','Hareli','Pola'],dances:['Panthi','Raut Nacha','Karma'],languages:['Chhattisgarhi','Hindi'],rivers:['Mahanadi','Indravati'],animals:['Wild Buffalo','Hill Myna'],people:['Vijay Bhatia'],minigame:'trek'},
+{code:'WB',name:'West Bengal',cap:'Kolkata',region:'East',emoji:'🐟',ca:'#e05b7b',cb:'#7a1f39',tagline:'Land of Rabindra Sangeet, Rossogolla and Durga.',monuments:['Victoria Memorial','Howrah Bridge','Sundarbans','Belur Math','Dakshineswar'],foods:['Rossogolla','Shorshe Ilish','Mishti Doi','Kathi Roll','Sandesh'],festivals:['Durga Puja','Poila Boishakh','Kali Puja'],dances:['Chhau','Gambhira','Kirtan'],languages:['Bengali'],rivers:['Ganga','Hooghly','Teesta'],animals:['Bengal Tiger','Ganges River Dolphin'],people:['Rabindranath Tagore','Netaji Subhas Bose','Satyajit Ray'],minigame:'decoration'},
+{code:'OD',name:'Odisha',cap:'Bhubaneswar',region:'East',emoji:'🛕',ca:'#f2c14e',cb:'#8a6d1f',tagline:'Sun temples, Jagannath rath and endless coastlines.',monuments:['Konark Sun Temple','Jagannath Puri','Lingaraj Temple','Udayagiri Caves','Chilika Lake'],foods:['Dalma','Chhena Poda','Machha Ghanta','Pakhala','Rasabali'],festivals:['Rath Yatra','Raja Parba','Konark Dance Festival'],dances:['Odissi','Ghumura','Ranappa'],languages:['Odia'],rivers:['Mahanadi','Brahmani'],animals:['Olive Ridley Turtle','Irrawaddy Dolphin'],people:['Biju Patnaik','Pyari Mohan Acharya'],minigame:'decoration'},
+{code:'BR',name:'Bihar',cap:'Patna',region:'East',emoji:'📚',ca:'#7c9cf0',cb:'#2f3f7a',tagline:"Cradle of Buddhism, Jainism and Nalanda's wisdom.",monuments:['Mahabodhi Temple','Nalanda Ruins','Vikramshila','Vaishali','Golghar'],foods:['Litti Chokha','Sattu Paratha','Kadhi Badi','Thekua','Malpua'],festivals:['Chhath Puja','Sonepur Mela','Buddha Jayanti'],dances:['Jat-Jatin','Bidesia','Jhumeri'],languages:['Hindi','Bhojpuri','Maithili'],rivers:['Ganga','Kosi','Gandak'],animals:['Gharial'],people:['Chanakya','Aryabhata','Rajendra Prasad'],minigame:'puzzle'},
+{code:'JH',name:'Jharkhand',cap:'Ranchi',region:'East',emoji:'⛰',ca:'#a8815c',cb:'#4a2f14',tagline:'Forests, waterfalls and the pulse of tribal India.',monuments:['Baidyanath Dham','Betla National Park','Hundru Falls','Parasnath Hill','Netarhat'],foods:['Litti Chokha','Pittha','Dhuska','Rugra','Handia'],festivals:['Sarhul','Karma','Tusu'],dances:['Chhau','Paika','Jhumar'],languages:['Hindi','Santali','Nagpuri'],rivers:['Subarnarekha','Damodar'],animals:['Asian Elephant','Sloth Bear'],people:['Birsa Munda','MS Dhoni'],minigame:'trek'},
+{code:'TN',name:'Tamil Nadu',cap:'Chennai',region:'South',emoji:'🛕',ca:'#c94f4f',cb:'#5a1919',tagline:'Dravidian temples, Bharatanatyam and filter coffee.',monuments:['Meenakshi Temple','Brihadeshwara','Mahabalipuram','Rameswaram','Thanjavur Palace'],foods:['Dosa','Idli','Sambar','Chettinad Chicken','Pongal'],festivals:['Pongal','Onam','Thaipusam'],dances:['Bharatanatyam','Karagattam','Kummi'],languages:['Tamil'],rivers:['Kaveri','Vaigai','Palar'],animals:['Nilgiri Tahr','Indian Wolf'],people:['A P J Abdul Kalam','C V Raman','Rajinikanth'],minigame:'puzzle'},
+{code:'KL',name:'Kerala',cap:'Thiruvananthapuram',region:'South',emoji:'🌴',ca:'#2f8f5d',cb:'#1e5a3c',tagline:"God's own country — backwaters, spices and Kathakali.",monuments:['Padmanabhaswamy','Fort Kochi','Bekal Fort','Munnar Tea Estate','Alappuzha Backwaters'],foods:['Appam Stew','Puttu','Kerala Sadya','Karimeen','Payasam'],festivals:['Onam','Vishu','Thrissur Pooram'],dances:['Kathakali','Mohiniyattam','Theyyam'],languages:['Malayalam'],rivers:['Periyar','Bharathapuzha'],animals:['Indian Elephant','Nilgiri Langur'],people:['Sri Narayana Guru','Mohanlal','K R Narayanan'],minigame:'boat'},
+{code:'KA',name:'Karnataka',cap:'Bengaluru',region:'South',emoji:'🐘',ca:'#f4a259',cb:'#7a4319',tagline:'From Hampi ruins to Silicon Valley of India.',monuments:['Mysore Palace','Hampi','Gol Gumbaz','Chennakesava','Belur & Halebidu'],foods:['Bisi Bele Bath','Mysore Pak','Ragi Mudde','Neer Dosa','Coorg Chicken'],festivals:['Mysore Dasara','Ugadi','Hampi Utsav'],dances:['Yakshagana','Dollu Kunitha'],languages:['Kannada'],rivers:['Kaveri','Tungabhadra','Krishna'],animals:['Indian Elephant','Slender Loris'],people:['Kempegowda','Tipu Sultan','Rahul Dravid'],minigame:'puzzle'},
+{code:'AP',name:'Andhra Pradesh',cap:'Amaravati',region:'South',emoji:'🌶',ca:'#e34b4b',cb:'#6a1c1c',tagline:'Spicy biryanis, ancient stupas and coastal beauty.',monuments:['Tirupati Balaji','Amaravati Stupa','Lepakshi Temple','Borra Caves','Undavalli Caves'],foods:['Hyderabadi Biryani','Gongura Pachadi','Pesarattu','Pulihora','Bobbatlu'],festivals:['Ugadi','Sankranti','Brahmotsavam'],dances:['Kuchipudi','Butta Bommalu'],languages:['Telugu'],rivers:['Godavari','Krishna','Penna'],animals:['Golden Gecko'],people:['N T Rama Rao','Sri Krishnadevaraya'],minigame:'rhythm'},
+{code:'TG',name:'Telangana',cap:'Hyderabad',region:'South',emoji:'💎',ca:'#8a6cf0',cb:'#3a2b7a',tagline:'City of Nizams, pearls and biryani.',monuments:['Charminar','Golconda Fort','Ramoji Film City','Warangal Fort','Thousand Pillar Temple'],foods:['Hyderabadi Biryani','Haleem','Mirchi ka Salan','Double Ka Meetha','Sarva Pindi'],festivals:['Bathukamma','Bonalu','Sammakka Saralamma Jatara'],dances:['Perini Sivatandavam','Lambadi'],languages:['Telugu','Urdu'],rivers:['Krishna','Godavari','Musi'],animals:['Indian Roller'],people:['Sarojini Naidu','P V Narasimha Rao'],minigame:'puzzle'},
+{code:'AS',name:'Assam',cap:'Dispur',region:'Northeast',emoji:'🍃',ca:'#2f8f5d',cb:'#154a2f',tagline:'Tea gardens, one-horned rhinos and Brahmaputra breeze.',monuments:['Kaziranga','Kamakhya Temple','Sivasagar','Majuli Island','Umananda'],foods:['Masor Tenga','Pitha','Khar','Aloo Pitika','Payas'],festivals:['Bihu','Ambubachi','Baishagu'],dances:['Bihu','Sattriya'],languages:['Assamese'],rivers:['Brahmaputra','Barak'],animals:['One-horned Rhino','Hoolock Gibbon'],people:['Bhupen Hazarika','Lachit Borphukan'],minigame:'tea'},
+{code:'SK',name:'Sikkim',cap:'Gangtok',region:'Northeast',emoji:'🏔',ca:'#5db7de',cb:'#1c4066',tagline:'Home to Kanchenjunga and Buddhist monasteries.',monuments:['Rumtek Monastery','Nathula Pass','Tsomgo Lake','Pemayangtse','Yumthang Valley'],foods:['Momos','Thukpa','Phagshapa','Sha Phaley','Gundruk'],festivals:['Losar','Saga Dawa','Pang Lhabsol'],dances:['Maruni','Singhi Chham'],languages:['Nepali','Sikkimese','Lepcha'],rivers:['Teesta','Rangeet'],animals:['Red Panda','Snow Leopard'],people:['Pawan Chamling','Bhaichung Bhutia'],minigame:'trek'},
+{code:'AR',name:'Arunachal Pradesh',cap:'Itanagar',region:'Northeast',emoji:'🌄',ca:'#7cbf9c',cb:'#2c5c47',tagline:'Land of the dawn-lit mountains.',monuments:['Tawang Monastery','Sela Pass','Namdapha','Ziro Valley','Bhismaknagar'],foods:['Thukpa','Zan','Pika Pila','Apong','Chura Sabji'],festivals:['Losar','Mopin','Solung'],dances:['Bardo Chham','Ponung'],languages:['English','Nyishi','Adi'],rivers:['Siang','Lohit','Subansiri'],animals:['Mithun','Red Panda'],people:['Dorjee Khandu'],minigame:'trek'},
+{code:'NL',name:'Nagaland',cap:'Kohima',region:'Northeast',emoji:'🪶',ca:'#e07622',cb:'#7a2f0d',tagline:'Land of festivals and the majestic Hornbill.',monuments:['Kohima War Cemetery','Dzukou Valley','Kachari Ruins','Shilloi Lake','Kisama'],foods:['Smoked Pork','Bamboo Shoot','Akhuni','Zutho','Galho'],festivals:['Hornbill Festival','Sekrenyi','Moatsu'],dances:['Chang Lo','Zeliang'],languages:['English','Ao','Angami'],rivers:['Doyang','Dhansiri'],animals:["Blyth's Tragopan",'Mithun'],people:['Neiphiu Rio'],minigame:'rhythm'},
+{code:'MN',name:'Manipur',cap:'Imphal',region:'Northeast',emoji:'🪷',ca:'#e05b7b',cb:'#6a1f39',tagline:'The jewelled land of Loktak and Manipuri dance.',monuments:['Loktak Lake','Kangla Fort','Ima Keithel','Shirui Peak','Sendra Island'],foods:['Eromba','Chak-Hao Kheer','Iromba','Kangshoi','Singju'],festivals:['Yaoshang','Ningol Chakouba','Lai Haraoba'],dances:['Manipuri Raas','Thang-Ta','Pung Cholom'],languages:['Meitei','English'],rivers:['Barak','Imphal'],animals:['Sangai Deer'],people:['Mary Kom','Irom Sharmila'],minigame:'rhythm'},
+{code:'MZ',name:'Mizoram',cap:'Aizawl',region:'Northeast',emoji:'🎋',ca:'#7c9cf0',cb:'#2f3f7a',tagline:'The songbird of the northeast, in the bamboo hills.',monuments:['Reiek Peak','Vantawng Falls','Phawngpui','Tam Dil',"Solomon's Temple"],foods:['Bai','Bamboo Shoot Fry','Misa Mach Poora','Vawksa Rep','Koat Pitha'],festivals:['Chapchar Kut','Mim Kut','Pawl Kut'],dances:['Cheraw','Khuallam'],languages:['Mizo','English'],rivers:['Tlawng','Chhimtuipui'],animals:['Hoolock Gibbon'],people:['Zoramthanga'],minigame:'trek'},
+{code:'TR',name:'Tripura',cap:'Agartala',region:'Northeast',emoji:'🌳',ca:'#a67cf0',cb:'#4b2f7a',tagline:'Small state, mighty heritage of palaces and tribes.',monuments:['Ujjayanta Palace','Neermahal','Tripura Sundari','Unakoti','Sepahijala'],foods:['Mui Borok','Bangui Rice','Chakhwi','Wahan Mosdeng','Berma'],festivals:['Kharchi Puja','Garia Puja','Ker Puja'],dances:['Hojagiri','Garia'],languages:['Bengali','Kokborok'],rivers:['Gomati','Haora'],animals:["Phayre's Langur",'Clouded Leopard'],people:['Bir Bikram Kishore'],minigame:'rhythm'},
+{code:'ML',name:'Meghalaya',cap:'Shillong',region:'Northeast',emoji:'☔',ca:'#5db7de',cb:'#1c5670',tagline:'Abode of clouds — living root bridges and rain music.',monuments:['Living Root Bridges','Elephant Falls','Mawlynnong','Cherrapunji','Umiam Lake'],foods:['Jadoh','Dohneiiong','Tungrymbai','Pumaloi','Nakham Bitchi'],festivals:['Wangala','Shad Suk Mynsiem','Nongkrem'],dances:['Shad Suk Mynsiem','Wangala'],languages:['Khasi','Garo','English'],rivers:['Umiam','Simsang'],animals:['Clouded Leopard','Hoolock Gibbon'],people:['P A Sangma'],minigame:'trek'},
+{code:'AN',name:'Andaman and Nicobar Islands',cap:'Port Blair',region:'Union Territory',emoji:'🏝',ca:'#5db7de',cb:'#1a4f5f',tagline:'Pristine islands, coral reefs and tribal wonders.',monuments:['Cellular Jail','Radhanagar Beach','Ross Island','Barren Island','Chidiya Tapu'],foods:['Fish Curry','Coconut Rice','Chutney','Seafood Biryani','Tuna Steak'],festivals:['Netaji Subhas Jayanti','Island Tourism Festival'],dances:['Andamanese Folk'],languages:['Hindi','English','Bengali'],rivers:['No major rivers'],animals:['Andaman Wild Boar','Saltwater Crocodile'],people:['Vir Savarkar'],minigame:'boat'},
+{code:'CH',name:'Chandigarh',cap:'Chandigarh',region:'Union Territory',emoji:'🌳',ca:'#8a6cf0',cb:'#4b2f7a',tagline:'The City Beautiful — planned architecture and gardens.',monuments:['Rock Garden','Sukhna Lake','Hibiscus Garden','Punjab Assembly','Sector 17'],foods:['Chole Bhature','Momos','Chaat','Lassi','Tandoori'],festivals:['International Film Festival','Chandigarh Carnival'],dances:['Classical','Punjabi Folk'],languages:['Hindi','English','Punjabi'],rivers:['Sutlej'],animals:['Indian Peafowl'],people:['Pierre Jeanneret','Arjun Atwal'],minigame:'puzzle'},
+{code:'DN',name:'Dadra & Nagar Haveli and Daman & Diu',cap:'Silvassa',region:'Union Territory',emoji:'⛪',ca:'#e05b7b',cb:'#6a1f39',tagline:'Portuguese heritage meets tribal traditions.',monuments:['Church of Mother Mary','Daman Fort','Nani Daman','Diu Fort','Satav Wildlife Sanctuary'],foods:['Khichdi Fafda','Thepla','Khaman','Seafood Curry','Local Sweets'],festivals:['Navratri','Eid','Christmas'],dances:['Tribal Dances','Giddha'],languages:['Hindi','Gujarati','Marathi'],rivers:['Purna'],animals:['Nilgai','Sloth Bear'],people:['Dadabhai Naoroji'],minigame:'rhythm'},
+{code:'LD',name:'Ladakh',cap:'Leh',region:'Union Territory',emoji:'⛰',ca:'#a67cf0',cb:'#4b2f7a',tagline:'Land of high passes, monasteries and starry skies.',monuments:['Shey Palace','Thiksey Monastery','Pangong Lake','Nubra Valley','Magnetic Hill'],foods:['Momos','Thukpa','Chhurpe','Noodles','Butter Tea'],festivals:['Hemis Festival','Losar','Ladakh Festival'],dances:['Chham','Yak Dance'],languages:['Ladakhi','Urdu','Hindi'],rivers:['Indus','Shyok'],animals:['Snow Leopard','Bharal'],people:['Tsering Dorje'],minigame:'trek'},
+{code:'LK',name:'Lakshadweep',cap:'Kavaratti',region:'Union Territory',emoji:'🌊',ca:'#5db7de',cb:'#1a4f5f',tagline:'Coral atolls, lagoons and Kerala waters.',monuments:['Kavaratti Mosque','Juma Mosque','Agatti Airstrip','Minicoy Island Lighthouse'],foods:['Fish Curry','Coconut Rice','Biryani','Seafood','Coconut Sweets'],festivals:['Onam','Eid'],dances:['Traditional Dances'],languages:['Malayalam','English'],rivers:['No major rivers'],animals:['Sea Turtle','Manta Ray'],people:['Local Fishermen'],minigame:'boat'},
+{code:'PY',name:'Puducherry',cap:'Puducherry',region:'Union Territory',emoji:'🏛',ca:'#c94f4f',cb:'#6a1c1c',tagline:'French colonial charm meets Tamil culture.',monuments:['Arikamedu','Aurobindo Ashram','Sri Manakula Vinayagar Temple','Promenade','White Town'],foods:['French Toast','Biryani','Idli','Filter Coffee','Seafood'],festivals:['Bastille Day','Auroville Festival'],dances:['Bharatanatyam','French Cabaret'],languages:['Tamil','French','English'],rivers:['Ariankuppam'],animals:['Peacock'],people:['Aurobindo','Sri Aurobindo Mother'],minigame:'decoration'}
+];
+
+function buildQuestions(s){
+  const Q=[];const wrong=(pool,c,n)=>{const bag=[...new Set(pool.filter(x=>x&&x!==c))];for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}return bag.slice(0,n)};
+  const O=STATES.filter(x=>x.code!==s.code);
+  const oCaps=O.map(x=>x.cap),oFoods=O.flatMap(x=>x.foods),oFest=O.flatMap(x=>x.festivals),oMon=O.flatMap(x=>x.monuments),oDance=O.flatMap(x=>x.dances),oRiv=O.flatMap(x=>x.rivers),oLang=O.flatMap(x=>x.languages),oPpl=O.flatMap(x=>x.people);
+  Q.push({q:`What is the capital of ${s.name}?`,a:s.cap,w:wrong(oCaps,s.cap,3),d:'easy'});
+  Q.push({q:`${s.name} is located in which region of India?`,a:s.region,w:['North','South','East','West','Central','Northeast','Union Territory'].filter(r=>r!==s.region).slice(0,3),d:'easy'});
+  s.foods.slice(0,3).forEach(f=>Q.push({q:`Which of these dishes is famous in ${s.name}?`,a:f,w:wrong(oFoods,f,3),d:'easy'}));
+  s.monuments.slice(0,3).forEach(m=>Q.push({q:`Which iconic monument is found in ${s.name}?`,a:m,w:wrong(oMon,m,3),d:'medium'}));
+  s.festivals.forEach(f=>Q.push({q:`Which vibrant festival is celebrated in ${s.name}?`,a:f,w:wrong(oFest,f,3),d:'medium'}));
+  s.dances.forEach(d=>Q.push({q:`Which classical or folk dance form is native to ${s.name}?`,a:d,w:wrong(oDance,d,3),d:'hard'}));
+  s.rivers.forEach(r=>Q.push({q:`Which river flows through ${s.name}?`,a:r,w:wrong(oRiv,r,3),d:'medium'}));
+  s.languages.forEach(l=>Q.push({q:`Which language is widely spoken in ${s.name}?`,a:l,w:wrong(oLang,l,3),d:'easy'}));
+  s.people.forEach(p=>Q.push({q:`Which historical or famous personality is associated with ${s.name}?`,a:p,w:wrong(oPpl,p,3),d:'hard'}));
+  if(s.animals[0])Q.push({q:`Which animal is closely associated with ${s.name}?`,a:s.animals[0],w:wrong(['Peacock','Tiger','Elephant','Camel','Snow Leopard','Rhino','Lion','Dolphin','Deer'],s.animals[0],3),d:'medium'});
+  s.foods.slice(0,2).forEach(f=>Q.push({q:`In which state is "${f}" a signature dish?`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'expert'}));
+  Q.push({q:`In which state would you visit "${s.monuments[0]}"?`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'expert'});
+  if(s.dances[0])Q.push({q:`"${s.dances[0]}" is a dance form of which state?`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'expert'});
+  Q.push({q:`Which state is known as: "${s.tagline}"`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'hard'});
+  return Q;
+}
+
+function buildMissions(s){
+  const m=[];
+  s.monuments.slice(0,2).forEach(x=>m.push({id:`visit-${x}`,type:'visit',t:`Visit ${x}`,sub:'Add to your Encyclopedia',reward:{stars:2,coins:20},cat:'monument',item:x}));
+  s.foods.slice(0,2).forEach(x=>m.push({id:`taste-${x}`,type:'taste',t:`Taste ${x}`,sub:'A local delicacy',reward:{stars:1,coins:15},cat:'food',item:x}));
+  s.festivals.slice(0,1).forEach(x=>m.push({id:`join-${x}`,type:'festival',t:`Join ${x}`,sub:'Experience the festival',reward:{stars:2,coins:20},cat:'festival',item:x}));
+  s.dances.slice(0,1).forEach(x=>m.push({id:`learn-${x}`,type:'dance',t:`Learn ${x} Dance`,sub:'A signature dance form',reward:{stars:2,coins:20},cat:'dance',item:x}));
+  m.push({id:'minigame',type:'minigame',t:`Play the ${s.name} Mini-Game`,sub:'Test your skill',reward:{stars:3,coins:30}});
+  m.push({id:'quiz',type:'quiz',t:`Complete the ${s.name} Quiz`,sub:'5 random questions',reward:{stars:3,coins:30}});
+  return m;
+}
+
+const BADGES=[
+  {id:'first-step',name:'First Step',emoji:'👣',req:'Complete first mission'},
+  {id:'north-star',name:'North Star',emoji:'❄️',req:'Explore 3 Northern states'},
+  {id:'coastal',name:'Coastal Soul',emoji:'🌊',req:'Explore Kerala, Goa & Odisha'},
+  {id:'foodie',name:'True Foodie',emoji:'🍛',req:'Collect 20 foods'},
+  {id:'historian',name:'Historian',emoji:'📜',req:'Collect 15 monuments'},
+  {id:'polyglot',name:'Polyglot',emoji:'🗣',req:'Discover 10 languages'},
+  {id:'festive',name:'Festive Spirit',emoji:'🎉',req:'Join 10 festivals'},
+  {id:'dancer',name:'Master Dancer',emoji:'💃',req:'Learn 8 dances'},
+  {id:'rank5',name:'Heritage Master',emoji:'🥇',req:'Reach Heritage Master rank'},
+  {id:'quiz-ace',name:'Quiz Ace',emoji:'🧠',req:'Score 100% in any quiz'},
+  {id:'mini-master',name:'Mini Master',emoji:'🎮',req:'Win 10 mini-games'},
+  {id:'india-master',name:"India's Greatest",emoji:'👑',req:'Complete 100% of Encyclopedia'}
+];
+
+const RANKS=[
+  {name:'Beginner',min:0,emoji:'🌱'},
+  {name:'Traveller',min:20,emoji:'🥉'},
+  {name:'Explorer',min:60,emoji:'🥈'},
+  {name:'Heritage Master',min:140,emoji:'🥇'},
+  {name:"India's Greatest",min:260,emoji:'👑'}
+];
+
+const SHOP=[
+  {id:'dress-traveler',cat:'dress',name:'Traveller Kurta',emoji:'👘',price:0,default:true},
+  {id:'dress-punjab',cat:'dress',name:'Punjabi Suit',emoji:'🪭',price:60},
+  {id:'dress-rj',cat:'dress',name:'Rajasthani Attire',emoji:'👗',price:80},
+  {id:'dress-kerala',cat:'dress',name:'Kerala Mundu',emoji:'🩴',price:70},
+  {id:'dress-manipur',cat:'dress',name:'Manipuri Phanek',emoji:'🌸',price:90},
+  {id:'dress-royal',cat:'dress',name:'Royal Sherwani',emoji:'👑',price:150},
+  {id:'cap-basic',cat:'cap',name:'Explorer Hat',emoji:'🎩',price:0,default:true},
+  {id:'cap-turban',cat:'cap',name:'Rajputi Pagdi',emoji:'🧕',price:50},
+  {id:'cap-topi',cat:'cap',name:'Gandhi Topi',emoji:'🎓',price:40},
+  {id:'cap-kullu',cat:'cap',name:'Kullu Cap',emoji:'🧢',price:60},
+  {id:'cap-crown',cat:'cap',name:'Maharaja Crown',emoji:'👑',price:200},
+  {id:'bag-basic',cat:'backpack',name:'Canvas Backpack',emoji:'🎒',price:0,default:true},
+  {id:'bag-jute',cat:'backpack',name:'Jute Satchel',emoji:'👜',price:35},
+  {id:'bag-leather',cat:'backpack',name:'Leather Rucksack',emoji:'💼',price:80},
+  {id:'bag-explorer',cat:'backpack',name:'Trekker Pro',emoji:'🎒',price:120},
+  {id:'shoe-basic',cat:'shoes',name:'Comfy Sneakers',emoji:'👟',price:0,default:true},
+  {id:'shoe-kolhapuri',cat:'shoes',name:'Kolhapuri Chappal',emoji:'🩴',price:40},
+  {id:'shoe-boots',cat:'shoes',name:'Trek Boots',emoji:'🥾',price:90},
+  {id:'shoe-mojari',cat:'shoes',name:'Rajasthani Mojari',emoji:'👠',price:70}
+];
+
+const SAVE_KEY='iij_save_v1';
+const Game={
+  state:null,currentState:null,
+  defaultState(){const owned={};SHOP.filter(x=>x.default).forEach(x=>owned[x.id]=true);return{name:'',gender:'boy',stars:0,coins:20,badges:[],states:{},encyclopedia:{monuments:[],foods:[],festivals:[],dances:[],languages:[],rivers:[],animals:[],people:[]},owned,equipped:{dress:'dress-traveler',cap:'cap-basic',backpack:'bag-basic',shoes:'shoe-basic'},minigamesWon:0}},
+  save(){localStorage.setItem(SAVE_KEY,JSON.stringify(this.state))},
+  load(){try{const s=localStorage.getItem(SAVE_KEY);return s?JSON.parse(s):null}catch(e){return null}},
+  startNewJourney(){this.state=this.defaultState();this.save();this.show('character');renderCharPreviews()},
+  continueJourney(){this.state=this.load();if(!this.state){this.startNewJourney();return}this.show('map');this.refreshHud()},
+  selectGender(g){document.querySelectorAll('.char-card').forEach(c=>c.classList.remove('selected'));document.querySelector(`.char-card[data-gender="${g}"]`).classList.add('selected');this.state.gender=g;renderCharPreviews()},
+  confirmCharacter(){const n=document.getElementById('explorer-name').value.trim();if(!n){toast('Please give your explorer a name','bad');return}this.state.name=n;this.save();this.show('map');this.refreshHud();toast(`Welcome, ${n}! Your journey begins.`,'reward')},
+  resetProgress(){if(!confirm('Reset all journey progress?'))return;localStorage.removeItem(SAVE_KEY);this.state=null;document.getElementById('hud').classList.remove('active');this.show('boot');checkContinue()},
+  show(scr){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+scr).classList.add('active');if(scr!=='boot'&&scr!=='character'){document.getElementById('hud').classList.add('active');this.refreshHud()}if(scr==='map')renderMap();if(scr==='encyclopedia')renderEncyclopedia();if(scr==='shop')renderShop();if(scr==='profile')renderProfile();window.scrollTo(0,0)},
+  refreshHud(){if(!this.state)return;document.getElementById('hud-stars').textContent=this.state.stars;document.getElementById('hud-coins').textContent=this.state.coins;const have=Object.values(this.state.encyclopedia).reduce((a,b)=>a+b.length,0);const totalAll=STATES.reduce((a,s)=>a+s.monuments.length+s.foods.length+s.festivals.length+s.dances.length+s.languages.length+s.rivers.length+s.animals.length+s.people.length,0);document.getElementById('hud-enc').textContent=Math.min(100,Math.round(have/totalAll*100))+'%';document.getElementById('hud-rank-text').textContent=this.getRank().name},
+  getRank(){let r=RANKS[0];RANKS.forEach(x=>{if(this.state.stars>=x.min)r=x});return r},
+  addStars(n){this.state.stars+=n;this.checkBadges();this.save();this.refreshHud()},
+  addCoins(n){this.state.coins+=n;this.save();this.refreshHud()},
+  ensureStateData(code){if(!this.state.states[code])this.state.states[code]={missions:{},quizBest:0,mgBest:0,entered:true}},
+  collect(cat,item){if(!this.state.encyclopedia[cat].includes(item)){this.state.encyclopedia[cat].push(item);toast(`📖 Discovered: ${item}`,'reward');this.save();this.checkBadges()}},
+  checkBadges(){const b=this.state.badges,e=this.state.encyclopedia;const push=(id)=>{if(!b.includes(id)){b.push(id);const bd=BADGES.find(x=>x.id===id);toast(`🏅 Badge Earned: ${bd.name}!`,'reward')}};const done=Object.keys(this.state.states).filter(c=>Object.values(this.state.states[c].missions||{}).filter(Boolean).length>=4).length;if(done>=1)push('first-step');const N=['PB','HR','HP','UK','UP','DL','RJ','JK'];if(N.filter(c=>this.state.states[c]&&this.state.states[c].entered).length>=3)push('north-star');if(['KL','GA','OD'].every(c=>this.state.states[c]&&this.state.states[c].entered))push('coastal');if(e.foods.length>=20)push('foodie');if(e.monuments.length>=15)push('historian');if(e.languages.length>=10)push('polyglot');if(e.festivals.length>=10)push('festive');if(e.dances.length>=8)push('dancer');if(this.getRank().name==='Heritage Master'||this.getRank().name==="India's Greatest")push('rank5');if(this.state.minigamesWon>=10)push('mini-master');const totalAll=STATES.reduce((a,s)=>a+s.monuments.length+s.foods.length+s.festivals.length+s.dances.length+s.languages.length+s.rivers.length+s.animals.length+s.people.length,0);const have=Object.values(e).reduce((a,x)=>a+x.length,0);if(have/totalAll>=1)push('india-master')}
+};
+
+function renderCharPreviews(){document.getElementById('preview-boy').innerHTML=avatarSVG('boy',Game.state);document.getElementById('preview-girl').innerHTML=avatarSVG('girl',Game.state)}
+function avatarSVG(gender,st){st=st||{equipped:{dress:'dress-traveler',cap:'cap-basic',backpack:'bag-basic',shoes:'shoe-basic'}};const eq=st.equipped;const skin='#f2c39d',hair=gender==='girl'?'#2a1a12':'#1a0f08';const dc={'dress-traveler':'#e07622','dress-punjab':'#f2c14e','dress-rj':'#c94f4f','dress-kerala':'#f7ecd2','dress-manipur':'#e05b7b','dress-royal':'#8a6cf0'}[eq.dress]||'#e07622';const cap={'cap-basic':['🎩','#3a2b1e'],'cap-turban':['','#f2c14e'],'cap-topi':['','#f7ecd2'],'cap-kullu':['','#c94f4f'],'cap-crown':['👑','#f2c14e']}[eq.cap]||['🎩','#3a2b1e'];const bag={'bag-basic':'🎒','bag-jute':'👜','bag-leather':'💼','bag-explorer':'🎒'}[eq.backpack]||'🎒';const sc={'shoe-basic':'#5b5b5b','shoe-kolhapuri':'#8a5a2b','shoe-boots':'#3a2b1e','shoe-mojari':'#c94f4f'}[eq.shoes]||'#5b5b5b';
+return `<svg viewBox="0 0 140 180" class="avatar-svg" xmlns="http://www.w3.org/2000/svg"><ellipse cx="70" cy="170" rx="42" ry="6" fill="rgba(0,0,0,.35)"/><rect x="55" y="120" width="12" height="40" rx="4" fill="#4b6a8a"/><rect x="73" y="120" width="12" height="40" rx="4" fill="#4b6a8a"/><ellipse cx="61" cy="162" rx="10" ry="5" fill="${sc}"/><ellipse cx="79" cy="162" rx="10" ry="5" fill="${sc}"/><path d="M40 70 Q40 55 55 55 L85 55 Q100 55 100 70 L100 122 Q100 128 94 128 L46 128 Q40 128 40 122 Z" fill="${dc}"/><rect x="24" y="72" width="18" height="34" rx="6" fill="#3a2b1e" opacity=".85"/><text x="33" y="94" text-anchor="middle" font-size="14">${bag}</text><rect x="30" y="70" width="12" height="42" rx="6" fill="${dc}"/><rect x="98" y="70" width="12" height="42" rx="6" fill="${dc}"/><circle cx="36" cy="115" r="6" fill="${skin}"/><circle cx="104" cy="115" r="6" fill="${skin}"/><circle cx="70" cy="42" r="22" fill="${skin}"/>${gender==='girl'?`<path d="M48 42 Q46 22 70 20 Q94 22 92 42 L92 60 Q84 66 70 66 Q56 66 48 60 Z" fill="${hair}"/><circle cx="52" cy="60" r="5" fill="${hair}"/><circle cx="88" cy="60" r="5" fill="${hair}"/>`:`<path d="M50 30 Q52 18 70 18 Q88 18 90 30 L90 44 Q80 40 70 40 Q60 40 50 44 Z" fill="${hair}"/>`}<circle cx="62" cy="44" r="2.2" fill="#1a1a2a"/><circle cx="78" cy="44" r="2.2" fill="#1a1a2a"/><path d="M62 52 Q70 58 78 52" stroke="#7a3f2a" stroke-width="2" fill="none" stroke-linecap="round"/>${eq.cap==='cap-turban'?`<path d="M46 34 Q50 18 70 16 Q90 18 94 34 Q95 40 70 40 Q45 40 46 34 Z" fill="${cap[1]}"/><circle cx="70" cy="24" r="4" fill="#c94f4f"/>`:eq.cap==='cap-topi'?`<path d="M50 32 Q52 22 70 22 Q88 22 90 32 Q90 34 70 34 Q50 34 50 32 Z" fill="${cap[1]}"/>`:eq.cap==='cap-kullu'?`<path d="M48 34 L92 34 L88 22 L52 22 Z" fill="${cap[1]}"/><rect x="52" y="30" width="36" height="4" fill="#f2c14e"/>`:eq.cap==='cap-crown'?`<path d="M50 26 L58 12 L66 22 L70 8 L74 22 L82 12 L90 26 L90 32 L50 32 Z" fill="#f2c14e" stroke="#b78a2e" stroke-width="1"/><circle cx="70" cy="20" r="2" fill="#c94f4f"/>`:`<path d="M48 28 Q50 14 70 14 Q90 14 92 28 L92 34 L48 34 Z" fill="${cap[1]}"/><rect x="44" y="32" width="52" height="4" rx="2" fill="${cap[1]}"/>`}</svg>`;
+}
+
+let mapRegion='All';
+function renderMap(){
+  document.getElementById('region-filters').innerHTML=REGIONS.map(r=>`<div class="region-chip ${r===mapRegion?'active':''}" onclick="setRegion('${r}')">${r}</div>`).join('');
+  const shown=STATES.filter(s=>mapRegion==='All'||s.region===mapRegion);
+  document.getElementById('state-grid').innerHTML=shown.map(s=>{const st=Game.state.states[s.code];const done=st?Object.values(st.missions).filter(Boolean).length:0;const total=buildMissions(s).length;const pct=Math.round(done/total*100);return `<div class="state-card ${done>=total?'completed':''}" style="--card-a:${s.ca};--card-b:${s.cb}" onclick="Game.enterState('${s.code}')"><div><div class="sc-emoji">${s.emoji}</div><div class="sc-name">${s.name}</div><div class="sc-cap">${s.region} · ${s.cap}</div></div><div><div class="sc-progress"><div style="width:${pct}%"></div></div><div class="sc-stars">${done}/${total}</div></div></div>`}).join('');
+}
+function setRegion(r){mapRegion=r;renderMap()}
+Game.enterState=function(code){const s=STATES.find(x=>x.code===code);Game.currentState=s;Game.ensureStateData(code);Game.state.states[code].entered=true;Game.save();Game.show('state');StateScreen.render()};
+
+const StateScreen={
+  tab:'missions',
+  setTab(t){this.tab=t;document.querySelectorAll('#screen-state .tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));this.render()},
+  render(){const s=Game.currentState,st=Game.state.states[s.code];document.getElementById('state-header').innerHTML=`<div class="sh-emoji">${s.emoji}</div><div class="sh-cap">${s.region} · Capital ${s.cap}</div><h1>${s.name}</h1><p class="sh-desc">${s.tagline}</p>`;document.getElementById('state-header').style.setProperty('--st-a',s.ca);document.getElementById('state-header').style.setProperty('--st-b',s.cb);const body=document.getElementById('state-body');
+    if(this.tab==='missions'){const M=buildMissions(s);body.innerHTML=`<div class="mission-list">${M.map(m=>{const d=st.missions[m.id];const isMinigameLocked=m.type==='minigame'&&st.quizBest<5;return `<div class="mission-card ${d?'done':''}${isMinigameLocked?' locked':''}" onclick="StateScreen.runMission('${m.id}')" ${isMinigameLocked?'style="cursor:not-allowed"':''}><div class="m-icon">${{visit:'🏛',taste:'🍛',festival:'🎉',dance:'💃',quiz:'🧠',minigame:'🎮'}[m.type]}${isMinigameLocked?'<span style="position:absolute;top:-8px;right:-8px;font-size:16px">🔒</span>':''}</div><div><div class="m-title">${m.t}</div><div class="m-sub">${m.sub}</div>${isMinigameLocked?'<div class="lock-badge">Score 5/5 in Quiz to Unlock</div>':''}</div><div class="m-reward">${d?'<span style="color:#7de0ac">✓ Done</span>':'⭐ '+m.reward.stars+'<br>🪙 '+m.reward.coins}</div></div>`}).join('')}</div>`}
+    else if(this.tab==='info'){const p=(l,a)=>`<div class="info-pill"><div class="lbl">${l}</div><div>${a.join(', ')||'—'}</div></div>`;body.innerHTML=`<div class="info-grid">${p('Monuments',s.monuments)}${p('Foods',s.foods)}${p('Festivals',s.festivals)}${p('Dances',s.dances)}${p('Languages',s.languages)}${p('Rivers',s.rivers)}${p('Wildlife',s.animals)}${p('Famous People',s.people)}</div>`}
+    else if(this.tab==='quiz'){body.innerHTML=`<div class="q-card"><h3 style="color:var(--gold);margin-bottom:8px">The ${s.name} Quiz</h3><p style="color:var(--cream-2);margin-bottom:18px">5 random questions, adaptive difficulty. Best score: ⭐ ${st.quizBest}</p><button class="btn btn-primary" onclick="Quiz.start('${s.code}')">Start Quiz →</button></div>`}
+    else if(this.tab==='minigame'){const isUnlocked=st.quizBest>=5;body.innerHTML=`<div class="q-card"><h3 style="color:var(--gold);margin-bottom:8px">${MINIGAME_META[s.minigame].name}</h3><p style="color:var(--cream-2);margin-bottom:18px">${MINIGAME_META[s.minigame].desc}<br>Best score: ⭐ ${st.mgBest}</p>${isUnlocked?`<button class="btn btn-primary" onclick="MiniGame.start('${s.code}')">Play →</button>`:`<div style="padding:16px;background:rgba(227,75,75,.15);border:1px solid rgba(227,75,75,.35);border-radius:12px;color:#ff9494;text-align:center"><strong>🔒 Locked</strong><br><p style="margin:8px 0 0;font-size:13px;opacity:.85">Score 5/5 in the Quiz to unlock the Mini Game section.</p></div>`}</div>`}
+  },
+  runMission(id){const s=Game.currentState,st=Game.state.states[s.code];const M=buildMissions(s).find(x=>x.id===id);const isMinigameLocked=M.type==='minigame'&&st.quizBest<5;if(isMinigameLocked){toast('Score 5/5 in the Quiz to unlock!','bad');return}if(st.missions[id]){toast('Already done ✓');return}if(M.type==='minigame'){MiniGame.start(s.code);return}if(M.type==='quiz'){Quiz.start(s.code);return}
+    const I={visit:'🏛',taste:'🍛',festival:'🎉',dance:'💃'};const stories={visit:`You reach ${M.item} in ${s.name}. The stones whisper stories of a thousand years. You explore every corner and add it to your Encyclopedia.`,taste:`A local host serves you a warm plate of ${M.item}. Every bite tells the story of ${s.name}. Delicious!`,festival:`The streets of ${s.name} burst with colour during ${M.item}. Music, dance, sweets — you join in with pure joy.`,dance:`A graceful teacher shows you the movements of ${M.item}. You clap, sway and learn the rhythm of ${s.name}.`};
+    openDialog(`${I[M.type]} ${M.t}`,stories[M.type],'Continue',()=>{st.missions[id]=true;Game.collect(M.cat==='monument'?'monuments':M.cat==='food'?'foods':M.cat==='festival'?'festivals':'dances',M.item);if(M.type==='visit'){s.languages.forEach(l=>Game.collect('languages',l));s.rivers.slice(0,1).forEach(r=>Game.collect('rivers',r))}if(M.type==='festival')s.animals.slice(0,1).forEach(a=>Game.collect('animals',a));if(M.type==='dance')s.people.slice(0,1).forEach(p=>Game.collect('people',p));Game.addStars(M.reward.stars);Game.addCoins(M.reward.coins);toast(`+⭐${M.reward.stars} +🪙${M.reward.coins}`,'reward');closeDialog();StateScreen.render()});
+  }
+};
+
+const Quiz={
+  code:null,curr:0,correct:0,qs:[],
+  start(code){this.code=code;const s=STATES.find(x=>x.code===code);let all=buildQuestions(s);for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}const E=all.filter(q=>q.d==='easy'),M=all.filter(q=>q.d==='medium'),H=all.filter(q=>q.d==='hard'),X=all.filter(q=>q.d==='expert');this.qs=[E[0],E[1],M[0],H[0]||M[1],X[0]||H[1]||M[2]].filter(Boolean);this.curr=0;this.correct=0;Game.show('quiz');this.render()},
+  render(){const q=this.qs[this.curr];if(!q){this.finish();return}document.getElementById('qp-text').textContent=`Q ${this.curr+1}/${this.qs.length}`;document.getElementById('qp-bar').style.width=`${(this.curr/this.qs.length)*100}%`;document.getElementById('qp-score').textContent=`⭐ ${this.correct}`;const d=document.getElementById('q-diff');d.textContent=q.d.charAt(0).toUpperCase()+q.d.slice(1);d.className='q-diff diff-'+q.d;document.getElementById('q-text').textContent=q.q;const opts=[q.a,...q.w];for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="q-opt" onclick="Quiz.pick(this,'${o.replace(/'/g,"\\'")}','${q.a.replace(/'/g,"\\'")}')">${o}</button>`).join('');document.getElementById('q-feedback').style.display='none';document.getElementById('q-next-btn').style.display='none'},
+  pick(btn,c,cor){document.querySelectorAll('.q-opt').forEach(b=>{b.disabled=true;if(b.textContent===cor)b.classList.add('correct')});const r=c===cor;if(!r)btn.classList.add('wrong');const fb=document.getElementById('q-feedback');fb.style.display='block';fb.innerHTML=r?`<b style="color:#7de0ac">✓ Correct!</b> Great work.`:`<b style="color:#ff9a9a">✗ Not quite.</b> The right answer was <b>${cor}</b>.`;if(r)this.correct++;document.getElementById('q-next-btn').style.display='inline-block'},
+  next(){this.curr++;if(this.curr>=this.qs.length){this.finish();return}this.render()},
+  finish(){const s=STATES.find(x=>x.code===this.code),st=Game.state.states[this.code];const stars=this.correct,coins=this.correct*10;if(this.correct>st.quizBest)st.quizBest=this.correct;if(this.correct===this.qs.length&&!Game.state.badges.includes('quiz-ace')){Game.state.badges.push('quiz-ace');toast('🏅 Badge: Quiz Ace!','reward')}if(this.correct>=3)st.missions['quiz']=true;Game.addStars(stars);Game.addCoins(coins);Game.save();document.getElementById('screen-quiz').innerHTML=`<div class="wrap" style="text-align:center;padding-top:60px"><div class="q-card"><div style="font-size:64px">${this.correct===this.qs.length?'🏆':this.correct>=3?'🎉':'📘'}</div><h2 style="color:var(--gold);margin:10px 0">Quiz Complete</h2><p style="font-size:22px;font-family:'Fraunces',serif">You scored <b style="color:var(--gold)">${this.correct}/${this.qs.length}</b></p><p style="opacity:.8;margin-top:6px">+⭐${stars} · +🪙${coins}</p><div style="margin-top:22px" class="row"><button class="btn btn-ghost" onclick="location.reload()">Home</button><div class="spacer"></div><button class="btn btn-primary" onclick="Game.show('state');StateScreen.render();rebuildQuizScreen()">Back to ${s.name}</button></div></div></div>`},
+  exit(){Game.show('state');StateScreen.render();rebuildQuizScreen()}
+};
+function rebuildQuizScreen(){document.getElementById('screen-quiz').innerHTML=`<div class="wrap"><div class="quiz-prog"><div class="qp-text" id="qp-text">Q 1/5</div><div class="qp-bar"><div id="qp-bar" style="width:0"></div></div><div class="qp-text" id="qp-score">⭐ 0</div></div><div class="q-card"><div class="q-diff" id="q-diff">Easy</div><div class="q-text" id="q-text"></div><div class="q-opts" id="q-opts"></div><div class="q-feedback" id="q-feedback" style="display:none"></div></div><div style="margin-top:18px" class="row"><button class="btn btn-ghost" onclick="Quiz.exit()">Exit Quiz</button><div class="spacer"></div><button class="btn btn-primary" id="q-next-btn" style="display:none" onclick="Quiz.next()">Next →</button></div></div>`}
+
+const MINIGAME_META={rhythm:{name:'Rhythm Beats',desc:'Tap the beats when they touch the target line!'},desert:{name:'Desert Crossing',desc:'Guide your camel across the dunes, avoiding rocks.'},boat:{name:'Backwater Boat Race',desc:'Row through the backwaters — collect coins, dodge lotuses.'},kite:{name:'Kite Battle',desc:'Cut rival kites with your string. Sky is yours!'},puzzle:{name:'Heritage Puzzle',desc:'Match the pairs to restore the monument.'},tea:{name:'Tea Garden',desc:'Pluck the green leaves — avoid the red ones.'},beach:{name:'Beach Cleanup',desc:'Grab trash before the waves reach the shore.'},trek:{name:'Mountain Trek',desc:'Jump the rocks and cross the icy trail.'},decoration:{name:'Pandal Decoration',desc:'Place lights and flowers in the right spots.'}};
+
+const MiniGame={
+  code:null,engine:null,canvas:null,ctx:null,raf:null,active:false,score:0,time:30,timerInt:null,
+  start(code){this.code=code;const s=STATES.find(x=>x.code===code);const st=Game.state.states[code];if(st.quizBest<5){toast('Score 5/5 in the Quiz to unlock the Mini Game!','bad');return}document.getElementById('mg-state-name').textContent=s.name;document.getElementById('mg-title').textContent=MINIGAME_META[s.minigame].name;document.getElementById('mg-instr').textContent=MINIGAME_META[s.minigame].desc;Game.show('minigame');this.canvas=document.getElementById('mg-canvas');const r=this.canvas.getBoundingClientRect();this.canvas.width=r.width*2;this.canvas.height=r.height*2;this.ctx=this.canvas.getContext('2d');this.ctx.scale(2,2);this.score=0;this.time=30;this.active=true;document.getElementById('mg-score').textContent='Score: 0';document.getElementById('mg-timer').textContent='⏱ 30';if(this.timerInt)clearInterval(this.timerInt);this.timerInt=setInterval(()=>{if(!this.active)return;this.time--;document.getElementById('mg-timer').textContent='⏱ '+this.time;if(this.time<=0)this.end()},1000);this.engine=this.engines[s.minigame](this);this.loop()},
+  restart(){if(this.code)this.start(this.code)},
+  exit(){this.active=false;if(this.raf)cancelAnimationFrame(this.raf);if(this.timerInt)clearInterval(this.timerInt);Game.show('state');StateScreen.render()},
+  end(){this.active=false;if(this.raf)cancelAnimationFrame(this.raf);clearInterval(this.timerInt);const st=Game.state.states[this.code];const won=this.score>=30;if(this.score>st.mgBest)st.mgBest=this.score;if(won){Game.state.minigamesWon++;if(!st.missions.minigame)st.missions.minigame=true;const stars=Math.min(5,Math.floor(this.score/20)),coins=this.score;Game.addStars(stars);Game.addCoins(coins);Game.save();confetti();toast(`🏆 Great! +⭐${stars} +🪙${coins}`,'reward')}else{Game.save();toast(`Score ${this.score}. Try again to win!`,'bad')}const ctx=this.ctx;ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,0,this.canvas.width,this.canvas.height);ctx.fillStyle='#f2c14e';ctx.font="bold 32px Fraunces,serif";ctx.textAlign='center';ctx.fillText(won?'You Won!':'Game Over',this.canvas.width/4,this.canvas.height/4-10);ctx.fillStyle='#f7ecd2';ctx.font="18px Space Grotesk,sans-serif";ctx.fillText('Score: '+this.score,this.canvas.width/4,this.canvas.height/4+22)},
+  loop(){if(!this.active)return;if(this.engine&&this.engine.step)this.engine.step();this.raf=requestAnimationFrame(()=>this.loop())},
+  bump(n=1){this.score+=n;document.getElementById('mg-score').textContent='Score: '+this.score},
+  penalty(n=1){this.score=Math.max(0,this.score-n);document.getElementById('mg-score').textContent='Score: '+this.score},
+  engines:{
+    rhythm(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,lanes=4,lw=W/lanes,tY=H-60,beats=[],colors=['#ff9a3c','#f2c14e','#e05b7b','#5db7de'],hit=new Array(lanes).fill(0);let sp=0;const press=(ln)=>{let best=null,bd=999;beats.forEach(b=>{if(b.lane===ln&&!b.hit){const d=Math.abs(b.y-tY);if(d<bd){bd=d;best=b}}});if(best&&bd<40){best.hit=true;mg.bump(2);hit[ln]=1;setTimeout(()=>hit[ln]=0,120)}else mg.penalty(1)};const kd=(e)=>{const m={a:0,s:1,d:2,f:3};if(m[e.key.toLowerCase()]!==undefined)press(m[e.key.toLowerCase()])};mg.canvas.onclick=(e)=>{const r=mg.canvas.getBoundingClientRect();press(Math.floor((e.clientX-r.left)/(r.width/lanes)))};window.addEventListener('keydown',kd);return{step(){sp--;if(sp<=0){beats.push({lane:Math.floor(Math.random()*lanes),y:-20,hit:false});sp=32+Math.random()*20}beats.forEach(b=>{if(!b.hit)b.y+=3.2});for(let i=beats.length-1;i>=0;i--)if(beats[i].y>H+30){if(!beats[i].hit)mg.penalty(1);beats.splice(i,1)}ctx.fillStyle='#111530';ctx.fillRect(0,0,W,H);for(let i=0;i<lanes;i++){ctx.fillStyle=i%2===0?'rgba(255,255,255,.03)':'rgba(255,255,255,.06)';ctx.fillRect(i*lw,0,lw,H);ctx.strokeStyle='rgba(242,193,78,'+(hit[i]?'.8':'.25')+')';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(i*lw+8,tY);ctx.lineTo((i+1)*lw-8,tY);ctx.stroke()}beats.forEach(b=>{if(b.hit)return;ctx.fillStyle=colors[b.lane];ctx.beginPath();ctx.arc(b.lane*lw+lw/2,b.y,18,0,7);ctx.fill()});ctx.fillStyle='rgba(247,236,210,.6)';ctx.font='11px Space Grotesk';ctx.textAlign='center';['A','S','D','F'].forEach((k,i)=>ctx.fillText('['+k+']',i*lw+lw/2,H-12))}}},
+    desert(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,camel={x:60,y:H/2,vy:0},rocks=[],coins=[];let t=0;const kd=(e)=>{if(e.key==='ArrowUp'||e.key===' ')camel.vy=-4;if(e.key==='ArrowDown')camel.vy=4};mg.canvas.onclick=(e)=>{const r=mg.canvas.getBoundingClientRect();camel.vy=((e.clientY-r.top)<r.height/2?-4:4)};window.addEventListener('keydown',kd);return{step(){t++;camel.y+=camel.vy;camel.vy*=.92;camel.y=Math.max(30,Math.min(H-30,camel.y));if(t%40===0)rocks.push({x:W,y:30+Math.random()*(H-60),r:16+Math.random()*10});if(t%55===0)coins.push({x:W,y:30+Math.random()*(H-60),r:10});rocks.forEach(r=>r.x-=3.4);coins.forEach(c=>c.x-=3.4);for(let i=rocks.length-1;i>=0;i--){const r=rocks[i],dx=r.x-camel.x,dy=r.y-camel.y;if(dx*dx+dy*dy<(r.r+18)*(r.r+18)){mg.penalty(4);rocks.splice(i,1)}else if(r.x<-30)rocks.splice(i,1)}for(let i=coins.length-1;i>=0;i--){const c=coins[i],dx=c.x-camel.x,dy=c.y-camel.y;if(dx*dx+dy*dy<(c.r+18)*(c.r+18)){mg.bump(3);coins.splice(i,1)}else if(c.x<-30)coins.splice(i,1)}const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f4a259');g.addColorStop(1,'#c94f4f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#7a4319';ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=20)ctx.lineTo(x,H-30-Math.sin((x+t*2)/40)*10);ctx.lineTo(W,H);ctx.fill();ctx.fillStyle='#fff2c0';ctx.beginPath();ctx.arc(W-60,80,26,0,7);ctx.fill();rocks.forEach(r=>{ctx.fillStyle='#3a2b1e';ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,7);ctx.fill()});coins.forEach(c=>{ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fill()});ctx.fillStyle='#c68c53';ctx.beginPath();ctx.ellipse(camel.x,camel.y+6,26,14,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(camel.x+18,camel.y-6,10,0,7);ctx.fill();ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.arc(camel.x-4,camel.y-4,10,0,7);ctx.fill()}}},
+    boat(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,boat={x:W/2,y:H-70,vx:0},obs=[],coins=[];let t=0;const kd=(e)=>{if(e.key==='ArrowLeft')boat.vx=-4;if(e.key==='ArrowRight')boat.vx=4};mg.canvas.onclick=(e)=>{const r=mg.canvas.getBoundingClientRect();boat.vx=(e.clientX-r.left<r.width/2?-4:4)};window.addEventListener('keydown',kd);return{step(){t++;boat.x+=boat.vx;boat.vx*=.9;boat.x=Math.max(30,Math.min(W-30,boat.x));if(t%38===0)obs.push({x:30+Math.random()*(W-60),y:-30,r:22});if(t%50===0)coins.push({x:30+Math.random()*(W-60),y:-20,r:10});obs.forEach(o=>o.y+=3.2);coins.forEach(c=>c.y+=3.2);for(let i=obs.length-1;i>=0;i--){const o=obs[i],dx=o.x-boat.x,dy=o.y-boat.y;if(dx*dx+dy*dy<(o.r+16)*(o.r+16)){mg.penalty(4);obs.splice(i,1)}else if(o.y>H+30)obs.splice(i,1)}for(let i=coins.length-1;i>=0;i--){const c=coins[i],dx=c.x-boat.x,dy=c.y-boat.y;if(dx*dx+dy*dy<(c.r+16)*(c.r+16)){mg.bump(3);coins.splice(i,1)}else if(c.y>H+30)coins.splice(i,1)}const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#154a2f');g.addColorStop(1,'#0a2e1c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);obs.forEach(o=>{ctx.fillStyle='#e05b7b';for(let a=0;a<6;a++){const ang=a/6*Math.PI*2;ctx.beginPath();ctx.ellipse(o.x+Math.cos(ang)*10,o.y+Math.sin(ang)*10,10,6,ang,0,7);ctx.fill()}ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(o.x,o.y,6,0,7);ctx.fill()});coins.forEach(c=>{ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fill()});ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.moveTo(boat.x-24,boat.y);ctx.lineTo(boat.x+24,boat.y);ctx.lineTo(boat.x+18,boat.y+10);ctx.lineTo(boat.x-18,boat.y+10);ctx.closePath();ctx.fill()}}},
+    kite(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,kite={x:W/2,y:H/2},rivals=[];let t=0,pX=W/2,pY=H/2;const move=(e)=>{const r=mg.canvas.getBoundingClientRect();const cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;pX=(cx-r.left)*(W/r.width);pY=(cy-r.top)*(H/r.height)};mg.canvas.addEventListener('mousemove',move);mg.canvas.addEventListener('touchmove',move);function drawKite(c,x,y,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y-16);c.lineTo(x+14,y);c.lineTo(x,y+18);c.lineTo(x-14,y);c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.stroke()}return{step(){t++;kite.x+=(pX-kite.x)*.14;kite.y+=(pY-kite.y)*.14;if(t%50===0)rivals.push({x:Math.random()<.5?-20:W+20,y:40+Math.random()*(H-80),vx:(Math.random()<.5?1:-1)*(1.2+Math.random()*1.5),vy:(Math.random()-.5)*1.5,c:['#c94f4f','#5db7de','#8a6cf0','#7de0ac'][Math.floor(Math.random()*4)]});rivals.forEach(r=>{r.x+=r.vx;r.y+=r.vy;if(r.y<20||r.y>H-20)r.vy*=-1});for(let i=rivals.length-1;i>=0;i--){const r=rivals[i],dx=r.x-kite.x,dy=r.y-kite.y;if(dx*dx+dy*dy<32*32){mg.bump(5);rivals.splice(i,1);continue}if(r.x<-40||r.x>W+40)rivals.splice(i,1)}const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5db7de');g.addColorStop(1,'#f4a259');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);rivals.forEach(r=>{ctx.strokeStyle='rgba(255,255,255,.4)';ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(kite.x,kite.y);ctx.stroke();drawKite(ctx,r.x,r.y,r.c)});drawKite(ctx,kite.x,kite.y,'#f2c14e')}}},
+    puzzle(mg){const ctx=mg.ctx,W=mg.canvas.width
+P.S. You retain full ownership of your idea, content, and any IP in the application you build. Emergent is here to help you build, launch, and manage it.
+
+Aug 6, 03:41 PM
+
+समझ गया! आपको दो changes चाहिए:
+
+हर state में Mini Game पर lock — जब तक उस state के quiz में 5/5 score न हो
+6 Union Territories add करना
+नीचे पूरा modified code है (सिर्फ आपके बताए हुए changes किए हैं, बाकी सब वैसा ही है):
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Incredible India Journey — Explore. Discover. Experience.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#ff9a3c;--saffron-deep:#e07622;--ink:#0f1226;--ink-2:#171a35;--ink-3:#22264a;
+  --cream:#f7ecd2;--cream-2:#e9d9b0;--gold:#f2c14e;--gold-deep:#b78a2e;
+  --green:#2f8f5d;--green-deep:#1e6a44;--rose:#e05b7b;--sky:#5db7de;--violet:#8a6cf0;
+  --danger:#e34b4b;--shadow:0 10px 30px rgba(0,0,0,.35);--radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font-family:'Space Grotesk',sans-serif;user-select:none}
+body{background:radial-gradient(1200px 700px at 15% -10%,#2a1f4a 0%,transparent 60%),radial-gradient(900px 600px at 110% 10%,#3a1c3f 0%,transparent 55%),radial-gradient(700px 500px at 50% 110%,#1a3244 0%,transparent 60%),#0b0f1a;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:800;letter-spacing:-.02em;margin:0}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(242,193,78,.3);border-radius:8px}
+.screen{position:fixed;inset:0;display:none;overflow:auto;padding:24px;padding-bottom:120px}
+.screen.active{display:block;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#hud{position:fixed;top:12px;left:12px;right:12px;z-index:50;padding:10px 14px;border-radius:16px;background:rgba(15,18,38,.72);backdrop-filter:blur(16px);border:1px solid rgba(242,193,78,.18);display:none;align-items:center;gap:14px;flex-wrap:wrap}
+#hud.active{display:flex}
+.hud-chip{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:6px 10px;background:rgba(255,255,255,.05);border-radius:10px}
+.hud-chip .ico{font-size:18px;line-height:1}
+.hud-rank{background:linear-gradient(135deg,#3a2857,#221a3a);border:1px solid rgba(242,193,78,.35);color:var(--gold)}
+.hud-btn{margin-left:auto;padding:6px 12px;border-radius:10px;background:rgba(242,193,78,.15);border:1px solid rgba(242,193,78,.3);color:var(--gold);font-weight:600;font-size:12px;cursor:pointer;transition:all .2s}
+.hud-btn:hover{background:rgba(242,193,78,.25);transform:translateY(-1px)}
+.hud-btn+.hud-btn{margin-left:6px}
+#screen-boot{display:none;place-items:center;padding:20px}
+#screen-boot.active{display:grid}
+.boot-card{max-width:640px;width:100%;padding:40px 32px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(242,193,78,.25);border-radius:28px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.boot-card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0deg,rgba(242,193,78,.08) 60deg,transparent 120deg);animation:spin 20s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boot-card>*{position:relative;z-index:1}
+.emblem{font-size:72px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+.title{font-size:clamp(30px,5.5vw,52px);background:linear-gradient(135deg,#ff9a3c 0%,#f2c14e 40%,#2f8f5d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+.tag{color:var(--cream-2);opacity:.85;margin-top:10px;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.boot-btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 22px;border-radius:14px;font-weight:700;letter-spacing:.02em;transition:all .2s;font-size:15px;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));color:#26140a;box-shadow:0 6px 20px rgba(224,118,34,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(224,118,34,.55)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;filter:grayscale(.35)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid rgba(242,193,78,.25)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-danger{background:rgba(227,75,75,.15);color:#ff9494;border:1px solid rgba(227,75,75,.35)}
+#screen-character .wrap{max-width:960px;margin:40px auto}
+.section-title{font-size:clamp(24px,3.5vw,36px);color:var(--gold);margin-bottom:6px}
+.section-sub{color:var(--cream-2);opacity:.75;margin-bottom:24px}
+.char-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+@media(max-width:640px){.char-grid{grid-template-columns:1fr}}
+.char-card{padding:22px;border-radius:20px;cursor:pointer;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:2px solid rgba(255,255,255,.08);transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.char-card:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.4)}
+.char-card.selected{border-color:var(--gold);background:linear-gradient(180deg,rgba(242,193,78,.15),rgba(255,154,60,.05));box-shadow:0 12px 30px rgba(242,193,78,.15)}
+.avatar-preview{width:140px;height:180px;position:relative}
+.name-row{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(242,193,78,.2);padding:12px 16px;border-radius:14px;margin-bottom:20px}
+.name-row input{flex:1;background:transparent;border:none;color:var(--cream);font-size:16px;font-family:inherit;outline:none}
+.name-row input::placeholder{color:rgba(247,236,210,.4)}
+#screen-map .wrap{max-width:1200px;margin:80px auto 0}
+.map-hero{text-align:center;margin-bottom:20px}
+.map-hero h2{font-size:clamp(28px,4vw,44px);background:linear-gradient(135deg,#ff9a3c,#f2c14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.map-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.region-chip{padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .2s}
+.region-chip.active{background:linear-gradient(135deg,var(--saffron),var(--saffron-deep));color:#26140a;border-color:transparent}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.state-card{padding:16px;border-radius:16px;position:relative;cursor:pointer;overflow:hidden;background:linear-gradient(160deg,var(--card-a,#2a2350),var(--card-b,#1a1a3a));border:1px solid rgba(255,255,255,.08);transition:all .25s;min-height:160px;display:flex;flex-direction:column;justify-content:space-between}
+.state-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 40px rgba(0,0,0,.4);border-color:rgba(242,193,78,.4)}
+.state-card.completed::after{content:"⭐";position:absolute;top:8px;right:10px;font-size:20px}
+.sc-emoji{font-size:38px;line-height:1}
+.sc-name{font-family:'Fraunces',serif;font-size:18px;font-weight:800;margin-top:8px}
+.sc-cap{font-size:11px;opacity:.7;letter-spacing:.05em;text-transform:uppercase}
+.sc-progress{margin-top:8px;height:5px;background:rgba(0,0,0,.35);border-radius:5px;overflow:hidden}
+.sc-progress>div{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:5px;transition:width .4s}
+.sc-stars{position:absolute;bottom:12px;right:12px;font-size:11px;color:var(--gold);font-weight:700}
+#screen-state .wrap{max-width:1100px;margin:80px auto 0}
+.state-header{padding:26px;border-radius:22px;margin-bottom:20px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--st-a,#3a2b5b),var(--st-b,#1a1e40));border:1px solid rgba(242,193,78,.2)}
+.state-header h1{font-size:clamp(30px,5vw,44px);color:var(--cream)}
+.sh-cap{opacity:.7;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:6px}
+.sh-desc{margin-top:10px;color:var(--cream-2);line-height:1.5;max-width:720px}
+.sh-emoji{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:88px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 14px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.tab.active{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#2a1a06;border-color:transparent}
+.tab.locked{opacity:.75}
+.mission-list{display:grid;gap:12px}
+.mission-card{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;gap:14px;align-items:center;cursor:pointer;transition:all .2s}
+.mission-card:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
+.mission-card.done{opacity:.6}.mission-card.done .m-title{text-decoration:line-through}
+.mission-card.locked{opacity:.7;background:rgba(255,255,255,.02)}
+.mission-card.locked .m-title::after{content:" 🔒";font-size:13px}
+.m-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(242,193,78,.15);flex-shrink:0}
+.m-title{font-weight:700;font-size:15px}.m-sub{font-size:12px;opacity:.7;margin-top:2px}
+.m-reward{margin-left:auto;font-size:12px;color:var(--gold);font-weight:700;text-align:right;flex-shrink:0}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.info-pill{padding:12px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:13px}
+.info-pill .lbl{font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.lock-card{padding:26px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.15));border:1px dashed rgba(242,193,78,.35);text-align:center}
+.lock-card .lock-emoji{font-size:56px;margin-bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.lock-card h3{color:var(--gold);font-size:22px;margin-bottom:8px}
+.lock-card p{color:var(--cream-2);line-height:1.5;margin-bottom:16px}
+.dialog{position:fixed;inset:0;background:rgba(5,7,15,.72);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.dialog.active{display:flex;animation:fadeIn .3s}
+.dialog-box{max-width:520px;width:100%;padding:28px;border-radius:22px;background:linear-gradient(180deg,#22264a,#14172d);border:1px solid rgba(242,193,78,.3);box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.dialog-box h3{color:var(--gold);font-size:24px;margin-bottom:8px}
+.dialog-box p{color:var(--cream-2);line-height:1.55}
+#screen-quiz .wrap{max-width:720px;margin:80px auto 0}
+.quiz-prog{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.qp-bar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.qp-bar>div{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));transition:width .4s}
+.qp-text{font-weight:700;color:var(--gold);font-size:14px}
+.q-card{padding:26px;border-radius:20px;background:linear-gradient(180deg,#2a2450,#191933);border:1px solid rgba(242,193,78,.2)}
+.q-diff{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.diff-easy{background:rgba(47,143,93,.2);color:#7de0ac}
+.diff-medium{background:rgba(242,193,78,.2);color:var(--gold)}
+.diff-hard{background:rgba(255,154,60,.2);color:#ffb974}
+.diff-expert{background:rgba(224,91,123,.2);color:#ff9bb5}
+.q-text{font-family:'Fraunces',serif;font-size:22px;font-weight:600;line-height:1.35;margin-bottom:20px}
+.q-opts{display:grid;gap:10px}
+.q-opt{padding:14px 18px;background:rgba(255,255,255,.04);border-radius:12px;border:1.5px solid rgba(255,255,255,.08);text-align:left;transition:all .2s;font-size:15px;color:var(--cream);cursor:pointer;font-family:inherit}
+.q-opt:hover:not(:disabled){background:rgba(242,193,78,.1);border-color:rgba(242,193,78,.4)}
+.q-opt:disabled{cursor:not-allowed}
+.q-opt.correct{background:rgba(47,143,93,.25);border-color:#4bc78a;color:#c3ffd9}
+.q-opt.wrong{background:rgba(227,75,75,.25);border-color:#ff7a7a;color:#ffc7c7}
+.q-feedback{margin-top:16px;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);font-size:14px;line-height:1.5}
+#screen-minigame .wrap{max-width:820px;margin:80px auto 0}
+.mg-header{text-align:center;margin-bottom:16px}
+.mg-header h2{font-size:28px;color:var(--gold)}
+.mg-stage{position:relative;width:100%;aspect-ratio:16/10;max-height:70vh;border-radius:20px;overflow:hidden;background:#0a0d1a;border:1px solid rgba(242,193,78,.25);box-shadow:var(--shadow)}
+.mg-stage canvas{width:100%;height:100%;display:block}
+.mg-instr{margin-top:14px;padding:12px 16px;background:rgba(255,255,255,.04);border-radius:12px;font-size:13px;color:var(--cream-2);text-align:center}
+.mg-score{position:absolute;top:12px;left:14px;padding:6px 12px;background:rgba(0,0,0,.55);border-radius:10px;font-weight:700;font-size:14px;color:var(--gold);z-index:5}
+.mg-timer{position:absolute;top:12px;right:14px;padding:6px 12px;background:rgba(0,0,0,.55);border-radius:10px;font-weight:700;font-size:14px;color:var(--cream);z-index:5}
+#screen-encyclopedia .wrap,#screen-shop .wrap,#screen-profile .wrap{max-width:1100px;margin:80px auto 0}
+.enc-tabs,.shop-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.enc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.enc-item{padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);text-align:center;position:relative}
+.enc-item.locked{opacity:.32;filter:grayscale(1)}
+.ei-emoji{font-size:34px}.ei-name{font-size:13px;font-weight:600;margin-top:6px}
+.ei-tag{font-size:10px;opacity:.6;margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.shop-item{padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);text-align:center;position:relative}
+.shop-item.owned{border-color:var(--green)}
+.shop-item.equipped{border-color:var(--gold);box-shadow:0 8px 30px rgba(242,193,78,.2)}
+.si-emoji{font-size:44px;margin-bottom:6px}.si-name{font-weight:700;font-size:14px}
+.si-price{color:var(--gold);font-weight:700;font-size:13px;margin-top:6px}
+.si-btn{margin-top:10px;padding:8px 12px;width:100%;border-radius:10px;font-size:12px;font-weight:700}
+.si-btn.buy{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#2a1a06}
+.si-btn.buy:disabled{opacity:.4;cursor:not-allowed}
+.si-btn.equip{background:rgba(47,143,93,.25);color:#7de0ac;border:1px solid rgba(47,143,93,.5)}
+.si-btn.equipped{background:rgba(242,193,78,.2);color:var(--gold);border:1px solid rgba(242,193,78,.5)}
+.profile-hero{padding:26px;border-radius:22px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#3b2b5c,#1a2040);border:1px solid rgba(242,193,78,.25);margin-bottom:20px}
+.profile-hero .avatar-preview{width:120px;height:150px;flex-shrink:0}
+.ph-info h2{font-size:28px;color:var(--cream)}
+.ph-rank{font-size:14px;color:var(--gold);margin-top:4px;font-weight:600}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{padding:14px;background:rgba(255,255,255,.05);border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.stat-val{font-family:'Fraunces',serif;font-size:26px;font-weight:800;color:var(--gold)}
+.stat-lbl{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.badge{padding:14px 6px;text-align:center;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.badge.earned{background:linear-gradient(180deg,rgba(242,193,78,.15),rgba(255,154,60,.08));border-color:rgba(242,193,78,.4)}
+.b-emoji{font-size:32px;filter:grayscale(1) opacity(.4)}.badge.earned .b-emoji{filter:none}
+.b-name{font-size:11px;margin-top:4px;font-weight:700}
+#toast-wrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.toast{padding:12px 20px;background:linear-gradient(135deg,#2a2450,#141828);border:1px solid rgba(242,193,78,.4);border-radius:14px;font-weight:600;box-shadow:var(--shadow);animation:slideIn .3s;color:var(--cream);font-size:14px;display:flex;gap:8px;align-items:center;pointer-events:auto}
+.toast.reward{border-color:var(--gold);color:var(--gold)}
+.toast.bad{border-color:#ff6b6b;color:#ff9a9a}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.avatar-svg{width:100%;height:100%}
+.confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:400}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+</style>
+</head>
+<body>
+
+<div id="hud">
+  <div class="hud-chip hud-rank"><span class="ico">👑</span><span id="hud-rank-text">Beginner</span></div>
+  <div class="hud-chip"><span class="ico">⭐</span><span id="hud-stars">0</span></div>
+  <div class="hud-chip"><span class="ico">🪙</span><span id="hud-coins">0</span></div>
+  <div class="hud-chip"><span class="ico">📖</span><span id="hud-enc">0%</span></div>
+  <div class="spacer"></div>
+  <button class="hud-btn" onclick="Game.show('map')">🗺 Map</button>
+  <button class="hud-btn" onclick="Game.show('encyclopedia')">📖 Book</button>
+  <button class="hud-btn" onclick="Game.show('shop')">🛍 Shop</button>
+  <button class="hud-btn" onclick="Game.show('profile')">👤 Me</button>
+</div>
+
+<div id="screen-boot" class="screen active">
+  <div class="boot-card">
+    <div class="emblem">🇮🇳</div>
+    <h1 class="title">Incredible India Journey</h1>
+    <p class="tag">Explore · Discover · Experience</p>
+    <p style="margin-top:22px;color:var(--cream-2);line-height:1.55;font-size:15px;">
+      Welcome, young explorer. The <b style="color:var(--gold)">Indian Heritage Explorer Society</b> has chosen you for a great mission —
+      travel across every state of India, uncover its monuments, foods, festivals and stories,
+      and complete the great Cultural Encyclopedia.
+    </p>
+    <div class="boot-btns">
+      <button class="btn btn-primary" onclick="Game.startNewJourney()">Begin New Journey</button>
+      <button class="btn btn-ghost" id="continue-btn" onclick="Game.continueJourney()" style="display:none">Continue Journey</button>
+    </div>
+    <div style="margin-top:18px;font-size:11px;opacity:.5;letter-spacing:.1em">v1.0 · A tribute to India</div>
+  </div>
+</div>
+
+<div id="screen-character" class="screen">
+  <div class="wrap">
+    <h2 class="section-title">Create Your Explorer</h2>
+    <p class="section-sub">Choose who will travel across Incredible India.</p>
+    <div class="char-grid">
+      <div class="char-card" data-gender="boy" onclick="Game.selectGender('boy')">
+        <div class="avatar-preview" id="preview-boy"></div>
+        <h3 style="font-size:20px;color:var(--gold)">Aarav</h3>
+        <p style="font-size:13px;opacity:.75;margin:0">A curious young traveller with a heart full of stories.</p>
+      </div>
+      <div class="char-card" data-gender="girl" onclick="Game.selectGender('girl')">
+        <div class="avatar-preview" id="preview-girl"></div>
+        <h3 style="font-size:20px;color:var(--gold)">Anaya</h3>
+        <p style="font-size:13px;opacity:.75;margin:0">A brave explorer who loves discovering hidden wonders.</p>
+      </div>
+    </div>
+    <div class="name-row">
+      <span style="font-size:20px">✏️</span>
+      <input id="explorer-name" type="text" placeholder="Give your explorer a name…" maxlength="20" />
+    </div>
+    <div class="row">
+      <button class="btn btn-ghost" onclick="Game.show('boot')">← Back</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" onclick="Game.confirmCharacter()">Set Off →</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-map" class="screen">
+  <div class="wrap">
+    <div class="map-hero">
+      <p style="letter-spacing:.2em;text-transform:uppercase;font-size:12px;opacity:.6">The Great Map of</p>
+      <h2>Incredible India</h2>
+      <p style="opacity:.75;font-size:14px;margin-top:4px">Tap any state or Union Territory to begin exploring.</p>
+    </div>
+    <div class="map-filters" id="region-filters"></div>
+    <div class="state-grid" id="state-grid"></div>
+  </div>
+</div>
+
+<div id="screen-state" class="screen">
+  <div class="wrap">
+    <div class="state-header" id="state-header"></div>
+    <div class="tabs">
+      <div class="tab active" data-tab="missions" onclick="StateScreen.setTab('missions')">🎯 Missions</div>
+      <div class="tab" data-tab="info" onclick="StateScreen.setTab('info')">📜 About</div>
+      <div class="tab" data-tab="quiz" onclick="StateScreen.setTab('quiz')">🧠 Quiz</div>
+      <div class="tab" data-tab="minigame" onclick="StateScreen.setTab('minigame')">🎮 Mini-Game</div>
+    </div>
+    <div id="state-body"></div>
+    <div style="margin-top:24px"><button class="btn btn-ghost" onclick="Game.show('map')">← Back to Map</button></div>
+  </div>
+</div>
+
+<div id="screen-quiz" class="screen">
+  <div class="wrap">
+    <div class="quiz-prog">
+      <div class="qp-text" id="qp-text">Q 1/5</div>
+      <div class="qp-bar"><div id="qp-bar" style="width:0"></div></div>
+      <div class="qp-text" id="qp-score">⭐ 0</div>
+    </div>
+    <div class="q-card">
+      <div class="q-diff" id="q-diff">Easy</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-opts" id="q-opts"></div>
+      <div class="q-feedback" id="q-feedback" style="display:none"></div>
+    </div>
+    <div style="margin-top:18px" class="row">
+      <button class="btn btn-ghost" onclick="Quiz.exit()">Exit Quiz</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" id="q-next-btn" style="display:none" onclick="Quiz.next()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-minigame" class="screen">
+  <div class="wrap">
+    <div class="mg-header">
+      <p style="opacity:.6;letter-spacing:.2em;text-transform:uppercase;font-size:11px" id="mg-state-name">State</p>
+      <h2 id="mg-title">Mini Game</h2>
+    </div>
+    <div class="mg-stage">
+      <div class="mg-score" id="mg-score">Score: 0</div>
+      <div class="mg-timer" id="mg-timer">⏱ 30</div>
+      <canvas id="mg-canvas"></canvas>
+    </div>
+    <p class="mg-instr" id="mg-instr">Tap or click to interact.</p>
+    <div style="margin-top:16px" class="row">
+      <button class="btn btn-ghost" onclick="MiniGame.exit()">Exit</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" onclick="MiniGame.restart()">↻ Restart</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-encyclopedia" class="screen">
+  <div class="wrap">
+    <h2 class="section-title">Cultural Encyclopedia</h2>
+    <p class="section-sub" id="enc-progress-text">Collect every treasure of India to complete your book.</p>
+    <div class="enc-tabs" id="enc-tabs"></div>
+    <div class="enc-list" id="enc-list"></div>
+  </div>
+</div>
+
+<div id="screen-shop" class="screen">
+  <div class="wrap">
+    <h2 class="section-title">Explorer's Bazaar</h2>
+    <p class="section-sub">Spend your coins on dresses, caps, backpacks and shoes.</p>
+    <div class="shop-cats" id="shop-cats"></div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+</div>
+
+<div id="screen-profile" class="screen">
+  <div class="wrap">
+    <div class="profile-hero" id="profile-hero"></div>
+    <h3 style="color:var(--gold);margin-bottom:10px">Journey Stats</h3>
+    <div class="stats-grid" id="stats-grid"></div>
+    <h3 style="color:var(--gold);margin:20px 0 10px">Badges</h3>
+    <div class="badges-grid" id="badges-grid"></div>
+    <div style="margin-top:26px" class="row">
+      <button class="btn btn-danger" onclick="Game.resetProgress()">Reset Journey</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog" id="dialog">
+  <div class="dialog-box">
+    <h3 id="dlg-title"></h3>
+    <p id="dlg-body"></p>
+    <div style="margin-top:20px" class="row">
+      <button class="btn btn-ghost" onclick="closeDialog()">Close</button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" id="dlg-ok"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+
+<script>
+const REGIONS=['All','North','South','East','West','Central','Northeast','Union Territory'];
+
+const STATES=[
+{code:'PB',name:'Punjab',cap:'Chandigarh',region:'North',emoji:'🌾',ca:'#f4a259',cb:'#8b4513',tagline:'Land of five rivers, home of Bhangra & Golden Temple.',monuments:['Golden Temple','Jallianwala Bagh','Wagah Border','Qila Mubarak','Anandpur Sahib'],foods:['Sarson da Saag','Makki di Roti','Chole Bhature','Amritsari Kulcha','Lassi'],festivals:['Baisakhi','Lohri','Hola Mohalla'],dances:['Bhangra','Giddha'],languages:['Punjabi'],rivers:['Sutlej','Beas','Ravi'],animals:['Blackbuck'],people:['Bhagat Singh','Milkha Singh','Guru Nanak Dev'],minigame:'rhythm'},
+{code:'HR',name:'Haryana',cap:'Chandigarh',region:'North',emoji:'🐄',ca:'#f2c14e',cb:'#8a6d1f',tagline:"Cradle of the Bhagavad Gita and India's milk basket.",monuments:['Kurukshetra','Sultanpur Bird Sanctuary','Sheikh Chilli Tomb','Panipat Battlefield','Pinjore Gardens'],foods:['Bajra Khichdi','Kadhi Pakora','Bathua Raita','Malpua','Ghevar'],festivals:['Teej','Baisakhi','Gita Jayanti'],dances:['Ghoomar','Chhathi','Phag'],languages:['Haryanvi','Hindi'],rivers:['Yamuna','Ghaggar'],animals:['Blackbuck'],people:['Kapil Dev','Sushil Kumar','Sakshi Malik'],minigame:'rhythm'},
+{code:'HP',name:'Himachal Pradesh',cap:'Shimla',region:'North',emoji:'🏔',ca:'#5db7de',cb:'#1e3a5f',tagline:'Snow-crowned peaks, apple orchards and monasteries.',monuments:['Hidimba Devi Temple','Christ Church Shimla','Key Monastery','Kangra Fort','Naggar Castle'],foods:['Dham','Sidu','Chha Gosht','Babru','Aktori'],festivals:['Kullu Dussehra','Losar','Minjar Mela'],dances:['Nati','Chham'],languages:['Hindi','Pahari'],rivers:['Beas','Sutlej','Chenab'],animals:['Snow Leopard','Himalayan Monal'],people:['Anand Sharma','Preity Zinta'],minigame:'trek'},
+{code:'UK',name:'Uttarakhand',cap:'Dehradun',region:'North',emoji:'🕉',ca:'#7cbf7c',cb:'#2f5c2f',tagline:'Devbhoomi — the Land of the Gods.',monuments:['Kedarnath Temple','Badrinath','Har Ki Pauri','Valley of Flowers','Rishikesh'],foods:['Kafuli','Bhang ki Chutney','Aloo ke Gutke','Bal Mithai','Singori'],festivals:['Kumbh Mela','Basant Panchami','Nanda Devi Raj Jat'],dances:['Chholiya','Barada Nati'],languages:['Hindi','Garhwali','Kumaoni'],rivers:['Ganga','Yamuna','Alaknanda'],animals:['Bengal Tiger','Himalayan Musk Deer'],people:['Chandra Singh Garhwali','Bachendri Pal'],minigame:'trek'},
+{code:'UP',name:'Uttar Pradesh',cap:'Lucknow',region:'North',emoji:'🕌',ca:'#e8a87c',cb:'#7a3f1f',tagline:'Cradle of the Taj — where the Ganga meets history.',monuments:['Taj Mahal','Agra Fort','Fatehpur Sikri','Bara Imambara','Varanasi Ghats'],foods:['Lucknowi Biryani','Tunday Kebab','Petha','Baati Chokha','Malaiyo'],festivals:['Diwali','Kumbh Mela','Ram Navami','Holi at Barsana'],dances:['Kathak','Raslila'],languages:['Hindi','Urdu','Awadhi','Bhojpuri'],rivers:['Ganga','Yamuna','Gomti'],animals:['Swamp Deer','Ganges River Dolphin'],people:['Amitabh Bachchan','Kalpana Chawla','Munshi Premchand'],minigame:'puzzle'},
+{code:'DL',name:'Delhi',cap:'New Delhi',region:'Union Territory',emoji:'🏛',ca:'#c94f4f',cb:'#6a1c1c',tagline:'Seven cities layered into one glorious capital.',monuments:['Red Fort','India Gate','Qutub Minar',"Humayun's Tomb",'Lotus Temple'],foods:['Chole Bhature','Butter Chicken','Paranthe','Chaat','Nihari'],festivals:['Republic Day','Diwali','Qutub Festival'],dances:['Kathak','Bhangra'],languages:['Hindi','English','Urdu','Punjabi'],rivers:['Yamuna'],animals:['House Sparrow'],people:['Kiran Bedi','Sushma Swaraj'],minigame:'puzzle'},
+{code:'RJ',name:'Rajasthan',cap:'Jaipur',region:'North',emoji:'🐪',ca:'#e07622',cb:'#7a2f0d',tagline:'Palaces, camels and the golden Thar desert.',monuments:['Hawa Mahal','Amber Fort','Mehrangarh','Jaisalmer Fort','City Palace'],foods:['Dal Baati Churma','Ker Sangri','Gatte ki Sabzi','Ghewar','Laal Maas'],festivals:['Pushkar Fair','Teej','Desert Festival'],dances:['Ghoomar','Kalbelia','Kathputli'],languages:['Rajasthani','Hindi'],rivers:['Chambal','Banas','Luni'],animals:['Camel','Great Indian Bustard'],people:['Maharana Pratap','Padmini','Rani Padmavati'],minigame:'desert'},
+{code:'JK',name:'Jammu & Kashmir',cap:'Srinagar',region:'Union Territory',emoji:'🌷',ca:'#a67cf0',cb:'#4b2f7a',tagline:'Paradise on earth — valleys, gardens and shikaras.',monuments:['Dal Lake','Shalimar Bagh','Vaishno Devi','Nishat Bagh','Hazratbal'],foods:['Rogan Josh','Yakhni','Modur Pulav','Kahwa','Gushtaba'],festivals:['Tulip Festival','Shivratri','Eid'],dances:['Rouf','Dumhal'],languages:['Kashmiri','Urdu','Dogri'],rivers:['Jhelum','Chenab'],animals:['Hangul Deer','Kashmir Stag'],people:['Sheikh Abdullah'],minigame:'trek'},
+{code:'GJ',name:'Gujarat',cap:'Gandhinagar',region:'West',emoji:'🪁',ca:'#f2a541',cb:'#7c4a12',tagline:'Land of Gandhi, Garba and the great Rann.',monuments:['Statue of Unity','Somnath Temple','Rani ki Vav','Sabarmati Ashram','Dwarka'],foods:['Dhokla','Thepla','Fafda','Undhiyu','Khandvi'],festivals:['Navratri','Uttarayan','Rann Utsav'],dances:['Garba','Dandiya Raas'],languages:['Gujarati'],rivers:['Narmada','Tapi','Sabarmati'],animals:['Asiatic Lion','Wild Ass'],people:['Mahatma Gandhi','Sardar Patel','Dhirubhai Ambani'],minigame:'kite'},
+{code:'MH',name:'Maharashtra',cap:'Mumbai',region:'West',emoji:'🎭',ca:'#e34b4b',cb:'#6a1f1f',tagline:'From Sahyadri forts to Bollywood dreams.',monuments:['Gateway of India','Ajanta Caves','Ellora Caves','Elephanta','Shivneri Fort'],foods:['Vada Pav','Pav Bhaji','Puran Poli','Misal Pav','Modak'],festivals:['Ganesh Chaturthi','Gudi Padwa','Diwali'],dances:['Lavani','Koli','Tamasha'],languages:['Marathi'],rivers:['Godavari','Krishna','Bhima'],animals:['Indian Giant Squirrel'],people:['Shivaji Maharaj','Sachin Tendulkar','Lata Mangeshkar'],minigame:'rhythm'},
+{code:'GA',name:'Goa',cap:'Panaji',region:'West',emoji:'🏖',ca:'#5db7de',cb:'#1c5670',tagline:'Sun-kissed beaches, feni and Portuguese charm.',monuments:['Basilica of Bom Jesus','Se Cathedral','Aguada Fort','Dudhsagar Falls','Chapora Fort'],foods:['Fish Curry Rice','Bebinca','Vindaloo','Xacuti','Sorpotel'],festivals:['Carnival','Shigmo','Sao Joao'],dances:['Dekhni','Fugdi','Corridinho'],languages:['Konkani','Portuguese'],rivers:['Mandovi','Zuari'],animals:['Gaur','Malabar Giant Squirrel'],people:['Bruno Coutinho'],minigame:'beach'},
+{code:'MP',name:'Madhya Pradesh',cap:'Bhopal',region:'Central',emoji:'🐅',ca:'#8fbf7c',cb:'#2f5c2f',tagline:'The heart of India — tigers, temples and stone carvings.',monuments:['Khajuraho Temples','Sanchi Stupa','Gwalior Fort','Bhimbetka','Bandhavgarh'],foods:['Poha','Bhutte Ka Kees','Dal Bafla','Jalebi','Bhopali Gosht'],festivals:['Khajuraho Dance Festival','Tansen Samaroh','Lokrang'],dances:['Matki','Gaur','Bharia'],languages:['Hindi'],rivers:['Narmada','Chambal','Tapi'],animals:['Bengal Tiger','Barasingha'],people:['Rani Lakshmi Bai','Kishore Kumar','Lata Mangeshkar'],minigame:'puzzle'},
+{code:'CG',name:'Chhattisgarh',cap:'Raipur',region:'Central',emoji:'🌿',ca:'#7cbf9c',cb:'#2f5c47',tagline:'Forests, waterfalls and the ancient tribal heartland.',monuments:['Chitrakote Falls','Bhoramdeo Temple','Kanger Valley','Sirpur','Barnawapara'],foods:['Chila','Farra','Muthiya','Aamat','Dubki Kadhi'],festivals:['Bastar Dussehra','Hareli','Pola'],dances:['Panthi','Raut Nacha','Karma'],languages:['Chhattisgarhi','Hindi'],rivers:['Mahanadi','Indravati'],animals:['Wild Buffalo','Hill Myna'],people:['Vijay Bhatia'],minigame:'trek'},
+{code:'WB',name:'West Bengal',cap:'Kolkata',region:'East',emoji:'🐟',ca:'#e05b7b',cb:'#7a1f39',tagline:'Land of Rabindra Sangeet, Rossogolla and Durga.',monuments:['Victoria Memorial','Howrah Bridge','Sundarbans','Belur Math','Dakshineswar'],foods:['Rossogolla','Shorshe Ilish','Mishti Doi','Kathi Roll','Sandesh'],festivals:['Durga Puja','Poila Boishakh','Kali Puja'],dances:['Chhau','Gambhira','Kirtan'],languages:['Bengali'],rivers:['Ganga','Hooghly','Teesta'],animals:['Bengal Tiger','Ganges River Dolphin'],people:['Rabindranath Tagore','Netaji Subhas Bose','Satyajit Ray'],minigame:'decoration'},
+{code:'OD',name:'Odisha',cap:'Bhubaneswar',region:'East',emoji:'🛕',ca:'#f2c14e',cb:'#8a6d1f',tagline:'Sun temples, Jagannath rath and endless coastlines.',monuments:['Konark Sun Temple','Jagannath Puri','Lingaraj Temple','Udayagiri Caves','Chilika Lake'],foods:['Dalma','Chhena Poda','Machha Ghanta','Pakhala','Rasabali'],festivals:['Rath Yatra','Raja Parba','Konark Dance Festival'],dances:['Odissi','Ghumura','Ranappa'],languages:['Odia'],rivers:['Mahanadi','Brahmani'],animals:['Olive Ridley Turtle','Irrawaddy Dolphin'],people:['Biju Patnaik','Pyari Mohan Acharya'],minigame:'decoration'},
+{code:'BR',name:'Bihar',cap:'Patna',region:'East',emoji:'📚',ca:'#7c9cf0',cb:'#2f3f7a',tagline:"Cradle of Buddhism, Jainism and Nalanda's wisdom.",monuments:['Mahabodhi Temple','Nalanda Ruins','Vikramshila','Vaishali','Golghar'],foods:['Litti Chokha','Sattu Paratha','Kadhi Badi','Thekua','Malpua'],festivals:['Chhath Puja','Sonepur Mela','Buddha Jayanti'],dances:['Jat-Jatin','Bidesia','Jhumeri'],languages:['Hindi','Bhojpuri','Maithili'],rivers:['Ganga','Kosi','Gandak'],animals:['Gharial'],people:['Chanakya','Aryabhata','Rajendra Prasad'],minigame:'puzzle'},
+{code:'JH',name:'Jharkhand',cap:'Ranchi',region:'East',emoji:'⛰',ca:'#a8815c',cb:'#4a2f14',tagline:'Forests, waterfalls and the pulse of tribal India.',monuments:['Baidyanath Dham','Betla National Park','Hundru Falls','Parasnath Hill','Netarhat'],foods:['Litti Chokha','Pittha','Dhuska','Rugra','Handia'],festivals:['Sarhul','Karma','Tusu'],dances:['Chhau','Paika','Jhumar'],languages:['Hindi','Santali','Nagpuri'],rivers:['Subarnarekha','Damodar'],animals:['Asian Elephant','Sloth Bear'],people:['Birsa Munda','MS Dhoni'],minigame:'trek'},
+{code:'TN',name:'Tamil Nadu',cap:'Chennai',region:'South',emoji:'🛕',ca:'#c94f4f',cb:'#5a1919',tagline:'Dravidian temples, Bharatanatyam and filter coffee.',monuments:['Meenakshi Temple','Brihadeshwara','Mahabalipuram','Rameswaram','Thanjavur Palace'],foods:['Dosa','Idli','Sambar','Chettinad Chicken','Pongal'],festivals:['Pongal','Onam','Thaipusam'],dances:['Bharatanatyam','Karagattam','Kummi'],languages:['Tamil'],rivers:['Kaveri','Vaigai','Palar'],animals:['Nilgiri Tahr','Indian Wolf'],people:['A P J Abdul Kalam','C V Raman','Rajinikanth'],minigame:'puzzle'},
+{code:'KL',name:'Kerala',cap:'Thiruvananthapuram',region:'South',emoji:'🌴',ca:'#2f8f5d',cb:'#1e5a3c',tagline:"God's own country — backwaters, spices and Kathakali.",monuments:['Padmanabhaswamy','Fort Kochi','Bekal Fort','Munnar Tea Estate','Alappuzha Backwaters'],foods:['Appam Stew','Puttu','Kerala Sadya','Karimeen','Payasam'],festivals:['Onam','Vishu','Thrissur Pooram'],dances:['Kathakali','Mohiniyattam','Theyyam'],languages:['Malayalam'],rivers:['Periyar','Bharathapuzha'],animals:['Indian Elephant','Nilgiri Langur'],people:['Sri Narayana Guru','Mohanlal','K R Narayanan'],minigame:'boat'},
+{code:'KA',name:'Karnataka',cap:'Bengaluru',region:'South',emoji:'🐘',ca:'#f4a259',cb:'#7a4319',tagline:'From Hampi ruins to Silicon Valley of India.',monuments:['Mysore Palace','Hampi','Gol Gumbaz','Chennakesava','Belur & Halebidu'],foods:['Bisi Bele Bath','Mysore Pak','Ragi Mudde','Neer Dosa','Coorg Chicken'],festivals:['Mysore Dasara','Ugadi','Hampi Utsav'],dances:['Yakshagana','Dollu Kunitha'],languages:['Kannada'],rivers:['Kaveri','Tungabhadra','Krishna'],animals:['Indian Elephant','Slender Loris'],people:['Kempegowda','Tipu Sultan','Rahul Dravid'],minigame:'puzzle'},
+{code:'AP',name:'Andhra Pradesh',cap:'Amaravati',region:'South',emoji:'🌶',ca:'#e34b4b',cb:'#6a1c1c',tagline:'Spicy biryanis, ancient stupas and coastal beauty.',monuments:['Tirupati Balaji','Amaravati Stupa','Lepakshi Temple','Borra Caves','Undavalli Caves'],foods:['Hyderabadi Biryani','Gongura Pachadi','Pesarattu','Pulihora','Bobbatlu'],festivals:['Ugadi','Sankranti','Brahmotsavam'],dances:['Kuchipudi','Butta Bommalu'],languages:['Telugu'],rivers:['Godavari','Krishna','Penna'],animals:['Golden Gecko'],people:['N T Rama Rao','Sri Krishnadevaraya'],minigame:'rhythm'},
+{code:'TG',name:'Telangana',cap:'Hyderabad',region:'South',emoji:'💎',ca:'#8a6cf0',cb:'#3a2b7a',tagline:'City of Nizams, pearls and biryani.',monuments:['Charminar','Golconda Fort','Ramoji Film City','Warangal Fort','Thousand Pillar Temple'],foods:['Hyderabadi Biryani','Haleem','Mirchi ka Salan','Double Ka Meetha','Sarva Pindi'],festivals:['Bathukamma','Bonalu','Sammakka Saralamma Jatara'],dances:['Perini Sivatandavam','Lambadi'],languages:['Telugu','Urdu'],rivers:['Krishna','Godavari','Musi'],animals:['Indian Roller'],people:['Sarojini Naidu','P V Narasimha Rao'],minigame:'puzzle'},
+{code:'AS',name:'Assam',cap:'Dispur',region:'Northeast',emoji:'🍃',ca:'#2f8f5d',cb:'#154a2f',tagline:'Tea gardens, one-horned rhinos and Brahmaputra breeze.',monuments:['Kaziranga','Kamakhya Temple','Sivasagar','Majuli Island','Umananda'],foods:['Masor Tenga','Pitha','Khar','Aloo Pitika','Payas'],festivals:['Bihu','Ambubachi','Baishagu'],dances:['Bihu','Sattriya'],languages:['Assamese'],rivers:['Brahmaputra','Barak'],animals:['One-horned Rhino','Hoolock Gibbon'],people:['Bhupen Hazarika','Lachit Borphukan'],minigame:'tea'},
+{code:'SK',name:'Sikkim',cap:'Gangtok',region:'Northeast',emoji:'🏔',ca:'#5db7de',cb:'#1c4066',tagline:'Home to Kanchenjunga and Buddhist monasteries.',monuments:['Rumtek Monastery','Nathula Pass','Tsomgo Lake','Pemayangtse','Yumthang Valley'],foods:['Momos','Thukpa','Phagshapa','Sha Phaley','Gundruk'],festivals:['Losar','Saga Dawa','Pang Lhabsol'],dances:['Maruni','Singhi Chham'],languages:['Nepali','Sikkimese','Lepcha'],rivers:['Teesta','Rangeet'],animals:['Red Panda','Snow Leopard'],people:['Pawan Chamling','Bhaichung Bhutia'],minigame:'trek'},
+{code:'AR',name:'Arunachal Pradesh',cap:'Itanagar',region:'Northeast',emoji:'🌄',ca:'#7cbf9c',cb:'#2c5c47',tagline:'Land of the dawn-lit mountains.',monuments:['Tawang Monastery','Sela Pass','Namdapha','Ziro Valley','Bhismaknagar'],foods:['Thukpa','Zan','Pika Pila','Apong','Chura Sabji'],festivals:['Losar','Mopin','Solung'],dances:['Bardo Chham','Ponung'],languages:['English','Nyishi','Adi'],rivers:['Siang','Lohit','Subansiri'],animals:['Mithun','Red Panda'],people:['Dorjee Khandu'],minigame:'trek'},
+{code:'NL',name:'Nagaland',cap:'Kohima',region:'Northeast',emoji:'🪶',ca:'#e07622',cb:'#7a2f0d',tagline:'Land of festivals and the majestic Hornbill.',monuments:['Kohima War Cemetery','Dzukou Valley','Kachari Ruins','Shilloi Lake','Kisama'],foods:['Smoked Pork','Bamboo Shoot','Akhuni','Zutho','Galho'],festivals:['Hornbill Festival','Sekrenyi','Moatsu'],dances:['Chang Lo','Zeliang'],languages:['English','Ao','Angami'],rivers:['Doyang','Dhansiri'],animals:["Blyth's Tragopan",'Mithun'],people:['Neiphiu Rio'],minigame:'rhythm'},
+{code:'MN',name:'Manipur',cap:'Imphal',region:'Northeast',emoji:'🪷',ca:'#e05b7b',cb:'#6a1f39',tagline:'The jewelled land of Loktak and Manipuri dance.',monuments:['Loktak Lake','Kangla Fort','Ima Keithel','Shirui Peak','Sendra Island'],foods:['Eromba','Chak-Hao Kheer','Iromba','Kangshoi','Singju'],festivals:['Yaoshang','Ningol Chakouba','Lai Haraoba'],dances:['Manipuri Raas','Thang-Ta','Pung Cholom'],languages:['Meitei','English'],rivers:['Barak','Imphal'],animals:['Sangai Deer'],people:['Mary Kom','Irom Sharmila'],minigame:'rhythm'},
+{code:'MZ',name:'Mizoram',cap:'Aizawl',region:'Northeast',emoji:'🎋',ca:'#7c9cf0',cb:'#2f3f7a',tagline:'The songbird of the northeast, in the bamboo hills.',monuments:['Reiek Peak','Vantawng Falls','Phawngpui','Tam Dil',"Solomon's Temple"],foods:['Bai','Bamboo Shoot Fry','Misa Mach Poora','Vawksa Rep','Koat Pitha'],festivals:['Chapchar Kut','Mim Kut','Pawl Kut'],dances:['Cheraw','Khuallam'],languages:['Mizo','English'],rivers:['Tlawng','Chhimtuipui'],animals:['Hoolock Gibbon'],people:['Zoramthanga'],minigame:'trek'},
+{code:'TR',name:'Tripura',cap:'Agartala',region:'Northeast',emoji:'🌳',ca:'#a67cf0',cb:'#4b2f7a',tagline:'Small state, mighty heritage of palaces and tribes.',monuments:['Ujjayanta Palace','Neermahal','Tripura Sundari','Unakoti','Sepahijala'],foods:['Mui Borok','Bangui Rice','Chakhwi','Wahan Mosdeng','Berma'],festivals:['Kharchi Puja','Garia Puja','Ker Puja'],dances:['Hojagiri','Garia'],languages:['Bengali','Kokborok'],rivers:['Gomati','Haora'],animals:["Phayre's Langur",'Clouded Leopard'],people:['Bir Bikram Kishore'],minigame:'rhythm'},
+{code:'ML',name:'Meghalaya',cap:'Shillong',region:'Northeast',emoji:'☔',ca:'#5db7de',cb:'#1c5670',tagline:'Abode of clouds — living root bridges and rain music.',monuments:['Living Root Bridges','Elephant Falls','Mawlynnong','Cherrapunji','Umiam Lake'],foods:['Jadoh','Dohneiiong','Tungrymbai','Pumaloi','Nakham Bitchi'],festivals:['Wangala','Shad Suk Mynsiem','Nongkrem'],dances:['Shad Suk Mynsiem','Wangala'],languages:['Khasi','Garo','English'],rivers:['Umiam','Simsang'],animals:['Clouded Leopard','Hoolock Gibbon'],people:['P A Sangma'],minigame:'trek'},
+{code:'AN',name:'Andaman and Nicobar Islands',cap:'Port Blair',region:'Union Territory',emoji:'🏝',ca:'#5db7de',cb:'#134156',tagline:'Emerald islands of the Bay of Bengal — beaches, corals and history.',monuments:['Cellular Jail','Radhanagar Beach','Ross Island','Havelock Island','Mahatma Gandhi Marine Park'],foods:['Fish Curry','Coconut Prawn Curry','Grilled Lobster','Amritsari Kulcha','Chilli Crab'],festivals:['Island Tourism Festival','Beach Festival','Subhash Mela'],dances:['Nicobarese Dance','Ossi'],languages:['Hindi','English','Bengali','Nicobarese'],rivers:['Kalpong'],animals:['Dugong','Saltwater Crocodile'],people:['Veer Savarkar'],minigame:'beach'},
+{code:'CH',name:'Chandigarh',cap:'Chandigarh',region:'Union Territory',emoji:'🌹',ca:'#f2c14e',cb:'#7a5a1a',tagline:"India's first planned city — gardens, art and modern design.",monuments:['Rock Garden','Sukhna Lake','Rose Garden','Capitol Complex','Pinjore Gardens'],foods:['Chole Bhature','Butter Chicken','Amritsari Kulcha','Rajma Chawal','Lassi'],festivals:['Rose Festival','Mango Festival','Baisakhi'],dances:['Bhangra','Giddha'],languages:['Punjabi','Hindi','English'],rivers:['Sukhna Choe','Patiala Ki Rao'],animals:['Indian Grey Hornbill'],people:['Le Corbusier','Nek Chand'],minigame:'puzzle'},
+{code:'DN',name:'Dadra and Nagar Haveli and Daman and Diu',cap:'Daman',region:'Union Territory',emoji:'⛱',ca:'#e07622',cb:'#5a2408',tagline:'A meeting of Portuguese charm, tribal spirit and quiet coasts.',monuments:['Fort of Diu','St. Paul Church','Naida Caves','Jampore Beach','Vanganga Lake'],foods:['Rotlo','Ubadiyu','Dhakli','Patra ni Machhi','Sea Fish Curry'],festivals:['Tarpa Festival','Kali Chaudas','World Tourism Day'],dances:['Tarpa','Dhol'],languages:['Gujarati','Hindi','Konkani','Portuguese'],rivers:['Daman Ganga','Kolak'],animals:['Blue Bull','Peacock'],people:['Mohan Ranade'],minigame:'beach'},
+{code:'LA',name:'Ladakh',cap:'Leh',region:'Union Territory',emoji:'🏔',ca:'#7cbfe0',cb:'#1c4066',tagline:'Land of high passes — monasteries, lakes and moonscapes.',monuments:['Pangong Lake','Nubra Valley','Thiksey Monastery','Hemis Monastery','Magnetic Hill'],foods:['Thukpa','Momos','Skyu','Chhutagi','Butter Tea'],festivals:['Hemis Festival','Losar','Sindhu Darshan'],dances:['Jabro','Chham'],languages:['Ladakhi','Tibetan','Hindi'],rivers:['Indus','Zanskar','Shyok'],animals:['Snow Leopard','Yak','Bactrian Camel'],people:['Sonam Wangchuk'],minigame:'trek'},
+{code:'LD',name:'Lakshadweep',cap:'Kavaratti',region:'Union Territory',emoji:'🐠',ca:'#5db7de',cb:'#0d3a4d',tagline:'Coral atolls, turquoise lagoons and gentle island life.',monuments:['Agatti Island','Bangaram Atoll','Minicoy Lighthouse','Kavaratti Beach','Kalpeni Island'],foods:['Mas Podichathu','Kilanjified Fish','Tuna Curry','Coconut Rice','Banana Halwa'],festivals:['Eid','Milad-ul-Nabi','Muharram'],dances:['Lava','Kolkali','Parichakali'],languages:['Malayalam','Mahl','English'],rivers:['—'],animals:['Green Sea Turtle','Butterfly Fish'],people:['P M Sayeed'],minigame:'boat'},
+{code:'PY',name:'Puducherry',cap:'Puducherry',region:'Union Territory',emoji:'🕯',ca:'#e05b7b',cb:'#5a1c31',tagline:'Little France in India — quiet beaches, Auroville and cafés.',monuments:['Auroville','Promenade Beach','Sri Aurobindo Ashram','French Quarter','Paradise Beach'],foods:['Kadugu Yerra','Vindaloo','Chicken Assad','Coconut Curry','Meen Kuzhambu'],festivals:['Bastille Day','Masi Magam','Villianur Temple Festival'],dances:['Garadi','Kaliyattam'],languages:['Tamil','French','English','Malayalam','Telugu'],rivers:['Sankarabarani','Gingee'],animals:['Blackbuck'],people:['Sri Aurobindo','Bharathiyar'],minigame:'beach'}
+];
+
+function buildQuestions(s){
+  const Q=[];const wrong=(pool,c,n)=>{const bag=[...new Set(pool.filter(x=>x&&x!==c))];for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}return bag.slice(0,n)};
+  const O=STATES.filter(x=>x.code!==s.code);
+  const oCaps=O.map(x=>x.cap),oFoods=O.flatMap(x=>x.foods),oFest=O.flatMap(x=>x.festivals),oMon=O.flatMap(x=>x.monuments),oDance=O.flatMap(x=>x.dances),oRiv=O.flatMap(x=>x.rivers),oLang=O.flatMap(x=>x.languages),oPpl=O.flatMap(x=>x.people);
+  Q.push({q:`What is the capital of ${s.name}?`,a:s.cap,w:wrong(oCaps,s.cap,3),d:'easy'});
+  Q.push({q:`${s.name} is located in which region of India?`,a:s.region,w:['North','South','East','West','Central','Northeast','Union Territory'].filter(r=>r!==s.region).slice(0,3),d:'easy'});
+  s.foods.slice(0,3).forEach(f=>Q.push({q:`Which of these dishes is famous in ${s.name}?`,a:f,w:wrong(oFoods,f,3),d:'easy'}));
+  s.monuments.slice(0,3).forEach(m=>Q.push({q:`Which iconic monument is found in ${s.name}?`,a:m,w:wrong(oMon,m,3),d:'medium'}));
+  s.festivals.forEach(f=>Q.push({q:`Which vibrant festival is celebrated in ${s.name}?`,a:f,w:wrong(oFest,f,3),d:'medium'}));
+  s.dances.forEach(d=>Q.push({q:`Which classical or folk dance form is native to ${s.name}?`,a:d,w:wrong(oDance,d,3),d:'hard'}));
+  s.rivers.forEach(r=>Q.push({q:`Which river flows through ${s.name}?`,a:r,w:wrong(oRiv,r,3),d:'medium'}));
+  s.languages.forEach(l=>Q.push({q:`Which language is widely spoken in ${s.name}?`,a:l,w:wrong(oLang,l,3),d:'easy'}));
+  s.people.forEach(p=>Q.push({q:`Which historical or famous personality is associated with ${s.name}?`,a:p,w:wrong(oPpl,p,3),d:'hard'}));
+  if(s.animals[0])Q.push({q:`Which animal is closely associated with ${s.name}?`,a:s.animals[0],w:wrong(['Peacock','Tiger','Elephant','Camel','Snow Leopard','Rhino','Lion','Dolphin','Deer'],s.animals[0],3),d:'medium'});
+  s.foods.slice(0,2).forEach(f=>Q.push({q:`In which state/UT is "${f}" a signature dish?`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'expert'}));
+  Q.push({q:`In which state/UT would you visit "${s.monuments[0]}"?`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'expert'});
+  if(s.dances[0])Q.push({q:`"${s.dances[0]}" is a dance form of which state/UT?`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'expert'});
+  Q.push({q:`Which state/UT is known as: "${s.tagline}"`,a:s.name,w:wrong(O.map(x=>x.name),s.name,3),d:'hard'});
+  return Q;
+}
+
+// >>> LOCK HELPER: mini-game unlocks only when THIS state's quiz best is a perfect 5/5
+function isMinigameUnlocked(code){
+  const st=Game.state&&Game.state.states&&Game.state.states[code];
+  return !!(st&&st.quizBest>=5);
+}
+
+function buildMissions(s){
+  const m=[];
+  s.monuments.slice(0,2).forEach(x=>m.push({id:`visit-${x}`,type:'visit',t:`Visit ${x}`,sub:'Add to your Encyclopedia',reward:{stars:2,coins:20},cat:'monument',item:x}));
+  s.foods.slice(0,2).forEach(x=>m.push({id:`taste-${x}`,type:'taste',t:`Taste ${x}`,sub:'A local delicacy',reward:{stars:1,coins:15},cat:'food',item:x}));
+  s.festivals.slice(0,1).forEach(x=>m.push({id:`join-${x}`,type:'festival',t:`Join ${x}`,sub:'Experience the festival',reward:{stars:2,coins:20},cat:'festival',item:x}));
+  s.dances.slice(0,1).forEach(x=>m.push({id:`learn-${x}`,type:'dance',t:`Learn ${x} Dance`,sub:'A signature dance form',reward:{stars:2,coins:20},cat:'dance',item:x}));
+  m.push({id:'minigame',type:'minigame',t:`Play the ${s.name} Mini-Game`,sub:'Unlock by scoring 5/5 in the Quiz',reward:{stars:3,coins:30}});
+  m.push({id:'quiz',type:'quiz',t:`Complete the ${s.name} Quiz`,sub:'5 random questions',reward:{stars:3,coins:30}});
+  return m;
+}
+
+const BADGES=[
+  {id:'first-step',name:'First Step',emoji:'👣',req:'Complete first mission'},
+  {id:'north-star',name:'North Star',emoji:'❄️',req:'Explore 3 Northern states'},
+  {id:'coastal',name:'Coastal Soul',emoji:'🌊',req:'Explore Kerala, Goa & Odisha'},
+  {id:'foodie',name:'True Foodie',emoji:'🍛',req:'Collect 20 foods'},
+  {id:'historian',name:'Historian',emoji:'📜',req:'Collect 15 monuments'},
+  {id:'polyglot',name:'Polyglot',emoji:'🗣',req:'Discover 10 languages'},
+  {id:'festive',name:'Festive Spirit',emoji:'🎉',req:'Join 10 festivals'},
+  {id:'dancer',name:'Master Dancer',emoji:'💃',req:'Learn 8 dances'},
+  {id:'rank5',name:'Heritage Master',emoji:'🥇',req:'Reach Heritage Master rank'},
+  {id:'quiz-ace',name:'Quiz Ace',emoji:'🧠',req:'Score 100% in any quiz'},
+  {id:'mini-master',name:'Mini Master',emoji:'🎮',req:'Win 10 mini-games'},
+  {id:'india-master',name:"India's Greatest",emoji:'👑',req:'Complete 100% of Encyclopedia'}
+];
+
+const RANKS=[
+  {name:'Beginner',min:0,emoji:'🌱'},
+  {name:'Traveller',min:20,emoji:'🥉'},
+  {name:'Explorer',min:60,emoji:'🥈'},
+  {name:'Heritage Master',min:140,emoji:'🥇'},
+  {name:"India's Greatest",min:260,emoji:'👑'}
+];
+
+const SHOP=[
+  {id:'dress-traveler',cat:'dress',name:'Traveller Kurta',emoji:'👘',price:0,default:true},
+  {id:'dress-punjab',cat:'dress',name:'Punjabi Suit',emoji:'🪭',price:60},
+  {id:'dress-rj',cat:'dress',name:'Rajasthani Attire',emoji:'👗',price:80},
+  {id:'dress-kerala',cat:'dress',name:'Kerala Mundu',emoji:'🩴',price:70},
+  {id:'dress-manipur',cat:'dress',name:'Manipuri Phanek',emoji:'🌸',price:90},
+  {id:'dress-royal',cat:'dress',name:'Royal Sherwani',emoji:'👑',price:150},
+  {id:'cap-basic',cat:'cap',name:'Explorer Hat',emoji:'🎩',price:0,default:true},
+  {id:'cap-turban',cat:'cap',name:'Rajputi Pagdi',emoji:'🧕',price:50},
+  {id:'cap-topi',cat:'cap',name:'Gandhi Topi',emoji:'🎓',price:40},
+  {id:'cap-kullu',cat:'cap',name:'Kullu Cap',emoji:'🧢',price:60},
+  {id:'cap-crown',cat:'cap',name:'Maharaja Crown',emoji:'👑',price:200},
+  {id:'bag-basic',cat:'backpack',name:'Canvas Backpack',emoji:'🎒',price:0,default:true},
+  {id:'bag-jute',cat:'backpack',name:'Jute Satchel',emoji:'👜',price:35},
+  {id:'bag-leather',cat:'backpack',name:'Leather Rucksack',emoji:'💼',price:80},
+  {id:'bag-explorer',cat:'backpack',name:'Trekker Pro',emoji:'🎒',price:120},
+  {id:'shoe-basic',cat:'shoes',name:'Comfy Sneakers',emoji:'👟',price:0,default:true},
+  {id:'shoe-kolhapuri',cat:'shoes',name:'Kolhapuri Chappal',emoji:'🩴',price:40},
+  {id:'shoe-boots',cat:'shoes',name:'Trek Boots',emoji:'🥾',price:90},
+  {id:'shoe-mojari',cat:'shoes',name:'Rajasthani Mojari',emoji:'👠',price:70}
+];
+
+const SAVE_KEY='iij_save_v1';
+const Game={
+  state:null,currentState:null,
+  defaultState(){const owned={};SHOP.filter(x=>x.default).forEach(x=>owned[x.id]=true);return{name:'',gender:'boy',stars:0,coins:20,badges:[],states:{},encyclopedia:{monuments:[],foods:[],festivals:[],dances:[],languages:[],rivers:[],animals:[],people:[]},owned,equipped:{dress:'dress-traveler',cap:'cap-basic',backpack:'bag-basic',shoes:'shoe-basic'},minigamesWon:0}},
+  save(){localStorage.setItem(SAVE_KEY,JSON.stringify(this.state))},
+  load(){try{const s=localStorage.getItem(SAVE_KEY);return s?JSON.parse(s):null}catch(e){return null}},
+  startNewJourney(){this.state=this.defaultState();this.save();this.show('character');renderCharPreviews()},
+  continueJourney(){this.state=this.load();if(!this.state){this.startNewJourney();return}this.show('map');this.refreshHud()},
+  selectGender(g){document.querySelectorAll('.char-card').forEach(c=>c.classList.remove('selected'));document.querySelector(`.char-card[data-gender="${g}"]`).classList.add('selected');this.state.gender=g;renderCharPreviews()},
+  confirmCharacter(){const n=document.getElementById('explorer-name').value.trim();if(!n){toast('Please give your explorer a name','bad');return}this.state.name=n;this.save();this.show('map');this.refreshHud();toast(`Welcome, ${n}! Your journey begins.`,'reward')},
+  resetProgress(){if(!confirm('Reset all journey progress?'))return;localStorage.removeItem(SAVE_KEY);this.state=null;document.getElementById('hud').classList.remove('active');this.show('boot');checkContinue()},
+  show(scr){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+scr).classList.add('active');if(scr!=='boot'&&scr!=='character'){document.getElementById('hud').classList.add('active');this.refreshHud()}if(scr==='map')renderMap();if(scr==='encyclopedia')renderEncyclopedia();if(scr==='shop')renderShop();if(scr==='profile')renderProfile();window.scrollTo(0,0)},
+  refreshHud(){if(!this.state)return;document.getElementById('hud-stars').textContent=this.state.stars;document.getElementById('hud-coins').textContent=this.state.coins;const have=Object.values(this.state.encyclopedia).reduce((a,b)=>a+b.length,0);const totalAll=STATES.reduce((a,s)=>a+s.monuments.length+s.foods.length+s.festivals.length+s.dances.length+s.languages.length+s.rivers.length+s.animals.length+s.people.length,0);document.getElementById('hud-enc').textContent=Math.min(100,Math.round(have/totalAll*100))+'%';document.getElementById('hud-rank-text').textContent=this.getRank().name},
+  getRank(){let r=RANKS[0];RANKS.forEach(x=>{if(this.state.stars>=x.min)r=x});return r},
+  addStars(n){this.state.stars+=n;this.checkBadges();this.save();this.refreshHud()},
+  addCoins(n){this.state.coins+=n;this.save();this.refreshHud()},
+  ensureStateData(code){if(!this.state.states[code])this.state.states[code]={missions:{},quizBest:0,mgBest:0,entered:true}},
+  collect(cat,item){if(!this.state.encyclopedia[cat].includes(item)){this.state.encyclopedia[cat].push(item);toast(`📖 Discovered: ${item}`,'reward');this.save();this.checkBadges()}},
+  checkBadges(){const b=this.state.badges,e=this.state.encyclopedia;const push=(id)=>{if(!b.includes(id)){b.push(id);const bd=BADGES.find(x=>x.id===id);toast(`🏅 Badge Earned: ${bd.name}!`,'reward')}};const done=Object.keys(this.state.states).filter(c=>Object.values(this.state.states[c].missions||{}).filter(Boolean).length>=4).length;if(done>=1)push('first-step');const N=['PB','HR','HP','UK','UP','DL','RJ','JK'];if(N.filter(c=>this.state.states[c]&&this.state.states[c].entered).length>=3)push('north-star');if(['KL','GA','OD'].every(c=>this.state.states[c]&&this.state.states[c].entered))push('coastal');if(e.foods.length>=20)push('foodie');if(e.monuments.length>=15)push('historian');if(e.languages.length>=10)push('polyglot');if(e.festivals.length>=10)push('festive');if(e.dances.length>=8)push('dancer');if(this.getRank().name==='Heritage Master'||this.getRank().name==="India's Greatest")push('rank5');if(this.state.minigamesWon>=10)push('mini-master');const totalAll=STATES.reduce((a,s)=>a+s.monuments.length+s.foods.length+s.festivals.length+s.dances.length+s.languages.length+s.rivers.length+s.animals.length+s.people.length,0);const have=Object.values(e).reduce((a,x)=>a+x.length,0);if(have/totalAll>=1)push('india-master')}
+};
+
+function renderCharPreviews(){document.getElementById('preview-boy').innerHTML=avatarSVG('boy',Game.state);document.getElementById('preview-girl').innerHTML=avatarSVG('girl',Game.state)}
+function avatarSVG(gender,st){st=st||{equipped:{dress:'dress-traveler',cap:'cap-basic',backpack:'bag-basic',shoes:'shoe-basic'}};const eq=st.equipped;const skin='#f2c39d',hair=gender==='girl'?'#2a1a12':'#1a0f08';const dc={'dress-traveler':'#e07622','dress-punjab':'#f2c14e','dress-rj':'#c94f4f','dress-kerala':'#f7ecd2','dress-manipur':'#e05b7b','dress-royal':'#8a6cf0'}[eq.dress]||'#e07622';const cap={'cap-basic':['🎩','#3a2b1e'],'cap-turban':['','#f2c14e'],'cap-topi':['','#f7ecd2'],'cap-kullu':['','#c94f4f'],'cap-crown':['👑','#f2c14e']}[eq.cap]||['🎩','#3a2b1e'];const bag={'bag-basic':'🎒','bag-jute':'👜','bag-leather':'💼','bag-explorer':'🎒'}[eq.backpack]||'🎒';const sc={'shoe-basic':'#5b5b5b','shoe-kolhapuri':'#8a5a2b','shoe-boots':'#3a2b1e','shoe-mojari':'#c94f4f'}[eq.shoes]||'#5b5b5b';
+return `<svg viewBox="0 0 140 180" class="avatar-svg" xmlns="http://www.w3.org/2000/svg"><ellipse cx="70" cy="170" rx="42" ry="6" fill="rgba(0,0,0,.35)"/><rect x="55" y="120" width="12" height="40" rx="4" fill="#4b6a8a"/><rect x="73" y="120" width="12" height="40" rx="4" fill="#4b6a8a"/><ellipse cx="61" cy="162" rx="10" ry="5" fill="${sc}"/><ellipse cx="79" cy="162" rx="10" ry="5" fill="${sc}"/><path d="M40 70 Q40 55 55 55 L85 55 Q100 55 100 70 L100 122 Q100 128 94 128 L46 128 Q40 128 40 122 Z" fill="${dc}"/><rect x="24" y="72" width="18" height="34" rx="6" fill="#3a2b1e" opacity=".85"/><text x="33" y="94" text-anchor="middle" font-size="14">${bag}</text><rect x="30" y="70" width="12" height="42" rx="6" fill="${dc}"/><rect x="98" y="70" width="12" height="42" rx="6" fill="${dc}"/><circle cx="36" cy="115" r="6" fill="${skin}"/><circle cx="104" cy="115" r="6" fill="${skin}"/><circle cx="70" cy="42" r="22" fill="${skin}"/>${gender==='girl'?`<path d="M48 42 Q46 22 70 20 Q94 22 92 42 L92 60 Q84 66 70 66 Q56 66 48 60 Z" fill="${hair}"/><circle cx="52" cy="60" r="5" fill="${hair}"/><circle cx="88" cy="60" r="5" fill="${hair}"/>`:`<path d="M50 30 Q52 18 70 18 Q88 18 90 30 L90 44 Q80 40 70 40 Q60 40 50 44 Z" fill="${hair}"/>`}<circle cx="62" cy="44" r="2.2" fill="#1a1a2a"/><circle cx="78" cy="44" r="2.2" fill="#1a1a2a"/><path d="M62 52 Q70 58 78 52" stroke="#7a3f2a" stroke-width="2" fill="none" stroke-linecap="round"/>${eq.cap==='cap-turban'?`<path d="M46 34 Q50 18 70 16 Q90 18 94 34 Q95 40 70 40 Q45 40 46 34 Z" fill="${cap[1]}"/><circle cx="70" cy="24" r="4" fill="#c94f4f"/>`:eq.cap==='cap-topi'?`<path d="M50 32 Q52 22 70 22 Q88 22 90 32 Q90 34 70 34 Q50 34 50 32 Z" fill="${cap[1]}"/>`:eq.cap==='cap-kullu'?`<path d="M48 34 L92 34 L88 22 L52 22 Z" fill="${cap[1]}"/><rect x="52" y="30" width="36" height="4" fill="#f2c14e"/>`:eq.cap==='cap-crown'?`<path d="M50 26 L58 12 L66 22 L70 8 L74 22 L82 12 L90 26 L90 32 L50 32 Z" fill="#f2c14e" stroke="#b78a2e" stroke-width="1"/><circle cx="70" cy="20" r="2" fill="#c94f4f"/>`:`<path d="M48 28 Q50 14 70 14 Q90 14 92 28 L92 34 L48 34 Z" fill="${cap[1]}"/><rect x="44" y="32" width="52" height="4" rx="2" fill="${cap[1]}"/>`}</svg>`;
+}
+
+let mapRegion='All';
+function renderMap(){
+  document.getElementById('region-filters').innerHTML=REGIONS.map(r=>`<div class="region-chip ${r===mapRegion?'active':''}" onclick="setRegion('${r}')">${r}</div>`).join('');
+  const shown=STATES.filter(s=>mapRegion==='All'||s.region===mapRegion);
+  document.getElementById('state-grid').innerHTML=shown.map(s=>{const st=Game.state.states[s.code];const done=st?Object.values(st.missions).filter(Boolean).length:0;const total=buildMissions(s).length;const pct=Math.round(done/total*100);return `<div class="state-card ${done>=total?'completed':''}" style="--card-a:${s.ca};--card-b:${s.cb}" onclick="Game.enterState('${s.code}')"><div><div class="sc-emoji">${s.emoji}</div><div class="sc-name">${s.name}</div><div class="sc-cap">${s.region} · ${s.cap}</div></div><div><div class="sc-progress"><div style="width:${pct}%"></div></div><div class="sc-stars">${done}/${total}</div></div></div>`}).join('');
+}
+function setRegion(r){mapRegion=r;renderMap()}
+Game.enterState=function(code){const s=STATES.find(x=>x.code===code);Game.currentState=s;Game.ensureStateData(code);Game.state.states[code].entered=true;Game.save();Game.show('state');StateScreen.render()};
+
+const StateScreen={
+  tab:'missions',
+  setTab(t){this.tab=t;document.querySelectorAll('#screen-state .tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));this.render()},
+  render(){const s=Game.currentState,st=Game.state.states[s.code];document.getElementById('state-header').innerHTML=`<div class="sh-emoji">${s.emoji}</div><div class="sh-cap">${s.region} · Capital ${s.cap}</div><h1>${s.name}</h1><p class="sh-desc">${s.tagline}</p>`;document.getElementById('state-header').style.setProperty('--st-a',s.ca);document.getElementById('state-header').style.setProperty('--st-b',s.cb);
+    // update minigame tab lock indicator
+    const mgTab=document.querySelector('#screen-state .tab[data-tab="minigame"]');
+    if(mgTab){const locked=!isMinigameUnlocked(s.code);mgTab.classList.toggle('locked',locked);mgTab.innerHTML=locked?'🔒 Mini-Game':'🎮 Mini-Game'}
+    const body=document.getElementById('state-body');
+    if(this.tab==='missions'){const M=buildMissions(s);body.innerHTML=`<div class="mission-list">${M.map(m=>{const d=st.missions[m.id];const iconMap={visit:'🏛',taste:'🍛',festival:'🎉',dance:'💃',quiz:'🧠',minigame:'🎮'};const isMgLocked=(m.type==='minigame'&&!isMinigameUnlocked(s.code));return `<div class="mission-card ${d?'done':''} ${isMgLocked?'locked':''}" onclick="StateScreen.runMission('${m.id}')"><div class="m-icon">${iconMap[m.type]}</div><div><div class="m-title">${m.t}</div><div class="m-sub">${isMgLocked?'🔒 Score 5/5 in the Quiz to unlock':m.sub}</div></div><div class="m-reward">⭐ ${m.reward.stars}<br>🪙 ${m.reward.coins}${d?'<br><span style="color:#7de0ac">✓ Done</span>':''}</div></div>`}).join('')}</div>`}
+    else if(this.tab==='info'){const p=(l,a)=>`<div class="info-pill"><div class="lbl">${l}</div><div>${a.join(', ')||'—'}</div></div>`;body.innerHTML=`<div class="info-grid">${p('Monuments',s.monuments)}${p('Foods',s.foods)}${p('Festivals',s.festivals)}${p('Dances',s.dances)}${p('Languages',s.languages)}${p('Rivers',s.rivers)}${p('Wildlife',s.animals)}${p('Famous People',s.people)}</div>`}
+    else if(this.tab==='quiz'){body.innerHTML=`<div class="q-card"><h3 style="color:var(--gold);margin-bottom:8px">The ${s.name} Quiz</h3><p style="color:var(--cream-2);margin-bottom:18px">5 random questions, adaptive difficulty. Best score: ⭐ ${st.quizBest}<br><span style="opacity:.8">Score 5/5 to unlock the Mini-Game for ${s.name}.</span></p><button class="btn btn-primary" onclick="Quiz.start('${s.code}')">Start Quiz →</button></div>`}
+    else if(this.tab==='minigame'){
+      if(!isMinigameUnlocked(s.code)){
+        body.innerHTML=`<div class="lock-card"><div class="lock-emoji">🔒</div><h3>Mini-Game Locked</h3><p>Score <b style="color:var(--gold)">5/5</b> in the ${s.name} Quiz to unlock the Mini Game section.<br><span style="opacity:.7">Best quiz score so far: ⭐ ${st.quizBest}/5</span></p><button class="btn btn-primary" onclick="StateScreen.setTab('quiz')">Go to Quiz →</button></div>`
+      } else {
+        body.innerHTML=`<div class="q-card"><h3 style="color:var(--gold);margin-bottom:8px">${MINIGAME_META[s.minigame].name}</h3><p style="color:var(--cream-2);margin-bottom:18px">${MINIGAME_META[s.minigame].desc}<br>Best score: ⭐ ${st.mgBest}</p><button class="btn btn-primary" onclick="MiniGame.start('${s.code}')">Play →</button></div>`
+      }
+    }
+  },
+  runMission(id){const s=Game.currentState,st=Game.state.states[s.code];if(st.missions[id]){toast('Already done ✓');return}const m=buildMissions(s).find(x=>x.id===id);
+    if(m.type==='minigame'){
+      if(!isMinigameUnlocked(s.code)){toast('🔒 Score 5/5 in the quiz to unlock the Mini Game section.','bad');return}
+      MiniGame.start(s.code);return
+    }
+    if(m.type==='quiz'){Quiz.start(s.code);return}
+    const I={visit:'🏛',taste:'🍛',festival:'🎉',dance:'💃'};const stories={visit:`You reach ${m.item} in ${s.name}. The stones whisper stories of a thousand years. You explore every corner and add it to your Encyclopedia.`,taste:`A local host serves you a warm plate of ${m.item}. Every bite tells the story of ${s.name}. Delicious!`,festival:`The streets of ${s.name} burst with colour during ${m.item}. Music, dance, sweets — you join in with pure joy.`,dance:`A graceful teacher shows you the movements of ${m.item}. You clap, sway and learn the rhythm of ${s.name}.`};
+    openDialog(`${I[m.type]} ${m.t}`,stories[m.type],'Continue',()=>{st.missions[id]=true;Game.collect(m.cat==='monument'?'monuments':m.cat==='food'?'foods':m.cat==='festival'?'festivals':'dances',m.item);if(m.type==='visit'){s.languages.forEach(l=>Game.collect('languages',l));s.rivers.slice(0,1).forEach(r=>Game.collect('rivers',r))}if(m.type==='festival')s.animals.slice(0,1).forEach(a=>Game.collect('animals',a));if(m.type==='dance')s.people.slice(0,1).forEach(p=>Game.collect('people',p));Game.addStars(m.reward.stars);Game.addCoins(m.reward.coins);toast(`+⭐${m.reward.stars} +🪙${m.reward.coins}`,'reward');closeDialog();StateScreen.render()});
+  }
+};
+
+const Quiz={
+  code:null,curr:0,correct:0,qs:[],
+  start(code){this.code=code;const s=STATES.find(x=>x.code===code);let all=buildQuestions(s);for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}const E=all.filter(q=>q.d==='easy'),M=all.filter(q=>q.d==='medium'),H=all.filter(q=>q.d==='hard'),X=all.filter(q=>q.d==='expert');this.qs=[E[0],E[1],M[0],H[0]||M[1],X[0]||H[1]||M[2]].filter(Boolean);this.curr=0;this.correct=0;Game.show('quiz');this.render()},
+  render(){const q=this.qs[this.curr];if(!q){this.finish();return}document.getElementById('qp-text').textContent=`Q ${this.curr+1}/${this.qs.length}`;document.getElementById('qp-bar').style.width=`${(this.curr/this.qs.length)*100}%`;document.getElementById('qp-score').textContent=`⭐ ${this.correct}`;const d=document.getElementById('q-diff');d.textContent=q.d.charAt(0).toUpperCase()+q.d.slice(1);d.className='q-diff diff-'+q.d;document.getElementById('q-text').textContent=q.q;const opts=[q.a,...q.w];for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="q-opt" onclick="Quiz.pick(this,'${o.replace(/'/g,"\\'")}','${q.a.replace(/'/g,"\\'")}')">${o}</button>`).join('');document.getElementById('q-feedback').style.display='none';document.getElementById('q-next-btn').style.display='none'},
+  pick(btn,c,cor){document.querySelectorAll('.q-opt').forEach(b=>{b.disabled=true;if(b.textContent===cor)b.classList.add('correct')});const r=c===cor;if(!r)btn.classList.add('wrong');const fb=document.getElementById('q-feedback');fb.style.display='block';fb.innerHTML=r?`<b style="color:#7de0ac">✓ Correct!</b> Great work.`:`<b style="color:#ff9a9a">✗ Not quite.</b> The right answer was <b>${cor}</b>.`;if(r)this.correct++;document.getElementById('q-next-btn').style.display='inline-block'},
+  next(){this.curr++;if(this.curr>=this.qs.length){this.finish();return}this.render()},
+  finish(){const s=STATES.find(x=>x.code===this.code),st=Game.state.states[this.code];const stars=this.correct,coins=this.correct*10;const wasLocked=!isMinigameUnlocked(this.code);if(this.correct>st.quizBest)st.quizBest=this.correct;if(this.correct===this.qs.length&&!Game.state.badges.includes('quiz-ace')){Game.state.badges.push('quiz-ace');toast('🏅 Badge: Quiz Ace!','reward')}if(this.correct>=3)st.missions['quiz']=true;Game.addStars(stars);Game.addCoins(coins);Game.save();
+    const unlockedNow=wasLocked&&isMinigameUnlocked(this.code);
+    if(unlockedNow)setTimeout(()=>toast(`🎮 Mini-Game unlocked for ${s.name}!`,'reward'),300);
+    document.getElementById('screen-quiz').innerHTML=`<div class="wrap" style="text-align:center;padding-top:60px"><div class="q-card"><div style="font-size:64px">${this.correct===this.qs.length?'🏆':this.correct>=3?'🎉':'📘'}</div><h2 style="color:var(--gold);margin:10px 0">Quiz Complete</h2><p style="font-size:22px;font-family:'Fraunces',serif">You scored <b style="color:var(--gold)">${this.correct}/${this.qs.length}</b></p><p style="opacity:.8;margin-top:6px">+⭐${stars} · +🪙${coins}</p>${unlockedNow?'<p style="color:#7de0ac;margin-top:10px;font-weight:700">🎮 Mini-Game unlocked!</p>':(this.correct<5?'<p style="opacity:.7;margin-top:10px;font-size:13px">Score 5/5 to unlock the Mini-Game for '+s.name+'.</p>':'')}<div style="margin-top:22px" class="row"><button class="btn btn-ghost" onclick="location.reload()">Home</button><div class="spacer"></div><button class="btn btn-primary" onclick="Game.show('state');StateScreen.render();rebuildQuizScreen()">Back to ${s.name}</button></div></div></div>`},
+  exit(){Game.show('state');StateScreen.render();rebuildQuizScreen()}
+};
+function rebuildQuizScreen(){document.getElementById('screen-quiz').innerHTML=`<div class="wrap"><div class="quiz-prog"><div class="qp-text" id="qp-text">Q 1/5</div><div class="qp-bar"><div id="qp-bar" style="width:0"></div></div><div class="qp-text" id="qp-score">⭐ 0</div></div><div class="q-card"><div class="q-diff" id="q-diff">Easy</div><div class="q-text" id="q-text"></div><div class="q-opts" id="q-opts"></div><div class="q-feedback" id="q-feedback" style="display:none"></div></div><div style="margin-top:18px" class="row"><button class="btn btn-ghost" onclick="Quiz.exit()">Exit Quiz</button><div class="spacer"></div><button class="btn btn-primary" id="q-next-btn" style="display:none" onclick="Quiz.next()">Next →</button></div></div>`}
+
+const MINIGAME_META={rhythm:{name:'Rhythm Beats',desc:'Tap the beats when they touch the target line!'},desert:{name:'Desert Crossing',desc:'Guide your camel across the dunes, avoiding rocks.'},boat:{name:'Backwater Boat Race',desc:'Row through the backwaters — collect coins, dodge lotuses.'},kite:{name:'Kite Battle',desc:'Cut rival kites with your string. Sky is yours!'},puzzle:{name:'Heritage Puzzle',desc:'Match the pairs to restore the monument.'},tea:{name:'Tea Garden',desc:'Pluck the green leaves — avoid the red ones.'},beach:{name:'Beach Cleanup',desc:'Grab trash before the waves reach the shore.'},trek:{name:'Mountain Trek',desc:'Jump the rocks and cross the icy trail.'},decoration:{name:'Pandal Decoration',desc:'Place lights and flowers in the right spots.'}};
+
+const MiniGame={
+  code:null,engine:null,canvas:null,ctx:null,raf:null,active:false,score:0,time:30,timerInt:null,
+  start(code){
+    // Defense in depth: refuse to start if locked
+    if(!isMinigameUnlocked(code)){toast('🔒 Score 5/5 in the quiz to unlock the Mini Game section.','bad');Game.show('state');StateScreen.render();return}
+    this.code=code;const s=STATES.find(x=>x.code===code);document.getElementById('mg-state-name').textContent=s.name;document.getElementById('mg-title').textContent=MINIGAME_META[s.minigame].name;document.getElementById('mg-instr').textContent=MINIGAME_META[s.minigame].desc;Game.show('minigame');this.canvas=document.getElementById('mg-canvas');const r=this.canvas.getBoundingClientRect();this.canvas.width=r.width*2;this.canvas.height=r.height*2;this.ctx=this.canvas.getContext('2d');this.ctx.scale(2,2);this.score=0;this.time=30;this.active=true;document.getElementById('mg-score').textContent='Score: 0';document.getElementById('mg-timer').textContent='⏱ 30';if(this.timerInt)clearInterval(this.timerInt);this.timerInt=setInterval(()=>{if(!this.active)return;this.time--;document.getElementById('mg-timer').textContent='⏱ '+this.time;if(this.time<=0)this.end()},1000);this.engine=this.engines[s.minigame](this);this.loop()
+  },
+  restart(){if(this.code)this.start(this.code)},
+  exit(){this.active=false;if(this.raf)cancelAnimationFrame(this.raf);if(this.timerInt)clearInterval(this.timerInt);Game.show('state');StateScreen.render()},
+  end(){this.active=false;if(this.raf)cancelAnimationFrame(this.raf);clearInterval(this.timerInt);const st=Game.state.states[this.code];const won=this.score>=30;if(this.score>st.mgBest)st.mgBest=this.score;if(won){Game.state.minigamesWon++;if(!st.missions.minigame)st.missions.minigame=true;const stars=Math.min(5,Math.floor(this.score/20)),coins=this.score;Game.addStars(stars);Game.addCoins(coins);Game.save();confetti();toast(`🏆 Great! +⭐${stars} +🪙${coins}`,'reward')}else{Game.save();toast(`Score ${this.score}. Try again to win!`,'bad')}const ctx=this.ctx;ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(0,0,this.canvas.width,this.canvas.height);ctx.fillStyle='#f2c14e';ctx.font="bold 32px Fraunces,serif";ctx.textAlign='center';ctx.fillText(won?'You Won!':'Game Over',this.canvas.width/4,this.canvas.height/4-10);ctx.fillStyle='#f7ecd2';ctx.font="18px Space Grotesk,sans-serif";ctx.fillText('Score: '+this.score,this.canvas.width/4,this.canvas.height/4+22)},
+  loop(){if(!this.active)return;if(this.engine&&this.engine.step)this.engine.step();this.raf=requestAnimationFrame(()=>this.loop())},
+  bump(n=1){this.score+=n;document.getElementById('mg-score').textContent='Score: '+this.score},
+  penalty(n=1){this.score=Math.max(0,this.score-n);document.getElementById('mg-score').textContent='Score: '+this.score},
+  engines:{
+    rhythm(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,lanes=4,lw=W/lanes,tY=H-60,beats=[],colors=['#ff9a3c','#f2c14e','#e05b7b','#5db7de'],hit=new Array(lanes).fill(0);let sp=0;const press=(ln)=>{let best=null,bd=999;beats.forEach(b=>{if(b.lane===ln&&!b.hit){const d=Math.abs(b.y-tY);if(d<bd){bd=d;best=b}}});if(best&&bd<40){best.hit=true;mg.bump(2);hit[ln]=1;setTimeout(()=>hit[ln]=0,120)}else mg.penalty(1)};const kd=(e)=>{const m={a:0,s:1,d:2,f:3};if(m[e.key.toLowerCase()]!==undefined)press(m[e.key.toLowerCase()])};mg.canvas.onclick=(e)=>{const r=mg.canvas.getBoundingClientRect();press(Math.floor((e.clientX-r.left)/(r.width/lanes)))};window.addEventListener('keydown',kd);return{step(){sp--;if(sp<=0){beats.push({lane:Math.floor(Math.random()*lanes),y:-20,hit:false});sp=32+Math.random()*20}beats.forEach(b=>{if(!b.hit)b.y+=3.2});for(let i=beats.length-1;i>=0;i--)if(beats[i].y>H+30){if(!beats[i].hit)mg.penalty(1);beats.splice(i,1)}ctx.fillStyle='#111530';ctx.fillRect(0,0,W,H);for(let i=0;i<lanes;i++){ctx.fillStyle=i%2===0?'rgba(255,255,255,.03)':'rgba(255,255,255,.06)';ctx.fillRect(i*lw,0,lw,H);ctx.strokeStyle='rgba(242,193,78,'+(hit[i]?'.8':'.25')+')';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(i*lw+8,tY);ctx.lineTo((i+1)*lw-8,tY);ctx.stroke()}beats.forEach(b=>{if(b.hit)return;ctx.fillStyle=colors[b.lane];ctx.beginPath();ctx.arc(b.lane*lw+lw/2,b.y,18,0,7);ctx.fill()});ctx.fillStyle='rgba(247,236,210,.6)';ctx.font='11px Space Grotesk';ctx.textAlign='center';['A','S','D','F'].forEach((k,i)=>ctx.fillText('['+k+']',i*lw+lw/2,H-12))}}},
+    desert(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,camel={x:60,y:H/2,vy:0},rocks=[],coins=[];let t=0;const kd=(e)=>{if(e.key==='ArrowUp'||e.key===' ')camel.vy=-4;if(e.key==='ArrowDown')camel.vy=4};mg.canvas.onclick=(e)=>{const r=mg.canvas.getBoundingClientRect();camel.vy=((e.clientY-r.top)<r.height/2?-4:4)};window.addEventListener('keydown',kd);return{step(){t++;camel.y+=camel.vy;camel.vy*=.92;camel.y=Math.max(30,Math.min(H-30,camel.y));if(t%40===0)rocks.push({x:W,y:30+Math.random()*(H-60),r:16+Math.random()*10});if(t%55===0)coins.push({x:W,y:30+Math.random()*(H-60),r:10});rocks.forEach(r=>r.x-=3.4);coins.forEach(c=>c.x-=3.4);for(let i=rocks.length-1;i>=0;i--){const r=rocks[i],dx=r.x-camel.x,dy=r.y-camel.y;if(dx*dx+dy*dy<(r.r+18)*(r.r+18)){mg.penalty(4);rocks.splice(i,1)}else if(r.x<-30)rocks.splice(i,1)}for(let i=coins.length-1;i>=0;i--){const c=coins[i],dx=c.x-camel.x,dy=c.y-camel.y;if(dx*dx+dy*dy<(c.r+18)*(c.r+18)){mg.bump(3);coins.splice(i,1)}else if(c.x<-30)coins.splice(i,1)}const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f4a259');g.addColorStop(1,'#c94f4f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#7a4319';ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=20)ctx.lineTo(x,H-30-Math.sin((x+t*2)/40)*10);ctx.lineTo(W,H);ctx.fill();ctx.fillStyle='#fff2c0';ctx.beginPath();ctx.arc(W-60,80,26,0,7);ctx.fill();rocks.forEach(r=>{ctx.fillStyle='#3a2b1e';ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,7);ctx.fill()});coins.forEach(c=>{ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fill()});ctx.fillStyle='#c68c53';ctx.beginPath();ctx.ellipse(camel.x,camel.y+6,26,14,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(camel.x+18,camel.y-6,10,0,7);ctx.fill();ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.arc(camel.x-4,camel.y-4,10,0,7);ctx.fill()}}},
+    boat(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,boat={x:W/2,y:H-70,vx:0},obs=[],coins=[];let t=0;const kd=(e)=>{if(e.key==='ArrowLeft')boat.vx=-4;if(e.key==='ArrowRight')boat.vx=4};mg.canvas.onclick=(e)=>{const r=mg.canvas.getBoundingClientRect();boat.vx=(e.clientX-r.left<r.width/2?-4:4)};window.addEventListener('keydown',kd);return{step(){t++;boat.x+=boat.vx;boat.vx*=.9;boat.x=Math.max(30,Math.min(W-30,boat.x));if(t%38===0)obs.push({x:30+Math.random()*(W-60),y:-30,r:22});if(t%50===0)coins.push({x:30+Math.random()*(W-60),y:-20,r:10});obs.forEach(o=>o.y+=3.2);coins.forEach(c=>c.y+=3.2);for(let i=obs.length-1;i>=0;i--){const o=obs[i],dx=o.x-boat.x,dy=o.y-boat.y;if(dx*dx+dy*dy<(o.r+16)*(o.r+16)){mg.penalty(4);obs.splice(i,1)}else if(o.y>H+30)obs.splice(i,1)}for(let i=coins.length-1;i>=0;i--){const c=coins[i],dx=c.x-boat.x,dy=c.y-boat.y;if(dx*dx+dy*dy<(c.r+16)*(c.r+16)){mg.bump(3);coins.splice(i,1)}else if(c.y>H+30)coins.splice(i,1)}const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#154a2f');g.addColorStop(1,'#0a2e1c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);obs.forEach(o=>{ctx.fillStyle='#e05b7b';for(let a=0;a<6;a++){const ang=a/6*Math.PI*2;ctx.beginPath();ctx.ellipse(o.x+Math.cos(ang)*10,o.y+Math.sin(ang)*10,10,6,ang,0,7);ctx.fill()}ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(o.x,o.y,6,0,7);ctx.fill()});coins.forEach(c=>{ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,7);ctx.fill()});ctx.fillStyle='#8a5a2b';ctx.beginPath();ctx.moveTo(boat.x-24,boat.y);ctx.lineTo(boat.x+24,boat.y);ctx.lineTo(boat.x+18,boat.y+10);ctx.lineTo(boat.x-18,boat.y+10);ctx.closePath();ctx.fill()}}},
+    kite(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,kite={x:W/2,y:H/2},rivals=[];let t=0,pX=W/2,pY=H/2;const move=(e)=>{const r=mg.canvas.getBoundingClientRect();const cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;pX=(cx-r.left)*(W/r.width);pY=(cy-r.top)*(H/r.height)};mg.canvas.addEventListener('mousemove',move);mg.canvas.addEventListener('touchmove',move);function drawKite(c,x,y,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y-16);c.lineTo(x+14,y);c.lineTo(x,y+18);c.lineTo(x-14,y);c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.stroke()}return{step(){t++;kite.x+=(pX-kite.x)*.14;kite.y+=(pY-kite.y)*.14;if(t%50===0)rivals.push({x:Math.random()<.5?-20:W+20,y:40+Math.random()*(H-80),vx:(Math.random()<.5?1:-1)*(1.2+Math.random()*1.5),vy:(Math.random()-.5)*1.5,c:['#c94f4f','#5db7de','#8a6cf0','#7de0ac'][Math.floor(Math.random()*4)]});rivals.forEach(r=>{r.x+=r.vx;r.y+=r.vy;if(r.y<20||r.y>H-20)r.vy*=-1});for(let i=rivals.length-1;i>=0;i--){const r=rivals[i],dx=r.x-kite.x,dy=r.y-kite.y;if(dx*dx+dy*dy<32*32){mg.bump(5);rivals.splice(i,1);continue}if(r.x<-40||r.x>W+40)rivals.splice(i,1)}const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#5db7de');g.addColorStop(1,'#f4a259');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);rivals.forEach(r=>{ctx.strokeStyle='rgba(255,255,255,.4)';ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(kite.x,kite.y);ctx.stroke();drawKite(ctx,r.x,r.y,r.c)});drawKite(ctx,kite.x,kite.y,'#f2c14e')}}},
+    puzzle(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,icons=['🏛','🕌','🛕','🕉','🪷','🐘','🐅','🦚'],deck=[...icons,...icons];for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}const cols=4,rows=4,cw=(W-40)/cols,chh=(H-40)/rows,cards=deck.map((s,i)=>({s,r:Math.floor(i/cols),c:i%cols,flip:false,done:false}));let picks=[],cd=0;const click=(e)=>{const r=mg.canvas.getBoundingClientRect();const x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);cards.forEach(c=>{const cx=20+c.c*cw+cw/2,cy=20+c.r*chh+chh/2;if(Math.abs(x-cx)<cw/2-4&&Math.abs(y-cy)<chh/2-4&&!c.flip&&!c.done&&picks.length<2){c.flip=true;picks.push(c)}});if(picks.length===2)cd=30};mg.canvas.addEventListener('click',click);return{step(){if(cd>0){cd--;if(cd===0){if(picks[0].s===picks[1].s){picks.forEach(p=>p.done=true);mg.bump(6)}else{picks.forEach(p=>p.flip=false);mg.penalty(1)}picks=[]}}ctx.fillStyle='#0f1226';ctx.fillRect(0,0,W,H);cards.forEach(c=>{const x=20+c.c*cw,y=20+c.r*chh;ctx.fillStyle=c.done?'rgba(47,143,93,.3)':c.flip?'#f2c14e':'#2a2450';ctx.beginPath();ctx.rect(x+3,y+3,cw-6,chh-6);ctx.fill();if(c.flip||c.done){ctx.font=Math.floor(chh*.55)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.s,x+cw/2,y+chh/2)}else{ctx.font='bold 22px Fraunces,serif';ctx.fillStyle='#f2c14e';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',x+cw/2,y+chh/2)}});if(cards.every(c=>c.done)){mg.bump(20);mg.end()}}}},
+    tea(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,leaves=[];let t=0;const click=(e)=>{const r=mg.canvas.getBoundingClientRect();const x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);for(let i=leaves.length-1;i>=0;i--){const l=leaves[i],dx=l.x-x,dy=l.y-y;if(dx*dx+dy*dy<400){if(l.red)mg.penalty(3);else mg.bump(3);leaves.splice(i,1);break}}};mg.canvas.addEventListener('click',click);return{step(){t++;if(t%18===0)leaves.push({x:20+Math.random()*(W-40),y:20+Math.random()*(H-40),red:Math.random()<.2,life:180});leaves.forEach(l=>l.life--);for(let i=leaves.length-1;i>=0;i--)if(leaves[i].life<=0)leaves.splice(i,1);ctx.fillStyle='#1e5a3c';ctx.fillRect(0,0,W,H);for(let i=0;i<20;i++){ctx.fillStyle='rgba(47,143,93,'+(.2+(i%3)*.15)+')';ctx.beginPath();ctx.ellipse((i*80+t*.5)%W,50+(i%4)*70,60,20,0,0,7);ctx.fill()}leaves.forEach(l=>{ctx.fillStyle=l.red?'#e05b7b':'#7de0ac';ctx.beginPath();ctx.ellipse(l.x,l.y,14,8,Math.PI/4,0,7);ctx.fill()})}}},
+    beach(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,trash=[];let t=0,waveY=H-60;const click=(e)=>{const r=mg.canvas.getBoundingClientRect();const x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);for(let i=trash.length-1;i>=0;i--){const o=trash[i];if(Math.abs(o.x-x)<18&&Math.abs(o.y-y)<18){mg.bump(4);trash.splice(i,1);break}}};mg.canvas.addEventListener('click',click);return{step(){t++;if(t%25===0)trash.push({x:30+Math.random()*(W-60),y:waveY-20-Math.random()*(H-waveY-30),t:['🥤','🍾','📦','🛍'][Math.floor(Math.random()*4)]});waveY+=(H-30-waveY)*0.005;for(let i=trash.length-1;i>=0;i--)if(trash[i].y>waveY-4){mg.penalty(3);trash.splice(i,1)}ctx.fillStyle='#f4d998';ctx.fillRect(0,0,W,H);ctx.fillStyle='#5db7de';ctx.fillRect(0,waveY,W,H-waveY);ctx.fillStyle='#fff2c0';ctx.beginPath();ctx.arc(W-60,60,26,0,7);ctx.fill();trash.forEach(o=>{ctx.font='24px sans-serif';ctx.textAlign='center';ctx.fillText(o.t,o.x,o.y+8)})}}},
+    trek(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,p={x:60,y:H-80,vy:0,onGround:true},rocks=[],flags=[];let t=0;const jump=()=>{if(p.onGround){p.vy=-9;p.onGround=false}};const kd=(e)=>{if(e.key===' '||e.key==='ArrowUp')jump()};mg.canvas.onclick=jump;window.addEventListener('keydown',kd);return{step(){t++;p.vy+=.5;p.y+=p.vy;if(p.y>=H-80){p.y=H-80;p.vy=0;p.onGround=true}if(t%42===0)rocks.push({x:W,y:H-90,r:14+Math.random()*6});if(t%70===0)flags.push({x:W,y:H-110});rocks.forEach(r=>r.x-=3.6);flags.forEach(f=>f.x-=3.6);for(let i=rocks.length-1;i>=0;i--){const r=rocks[i],dx=r.x-p.x,dy=r.y-p.y;if(dx*dx+dy*dy<(r.r+14)*(r.r+14)){mg.penalty(4);rocks.splice(i,1)}else if(r.x<-30)rocks.splice(i,1)}for(let i=flags.length-1;i>=0;i--){const f=flags[i],dx=f.x-p.x,dy=f.y-p.y;if(dx*dx+dy*dy<576){mg.bump(4);flags.splice(i,1)}else if(f.x<-30)flags.splice(i,1)}const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c4066');g.addColorStop(1,'#5db7de');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#3a3f66';ctx.beginPath();ctx.moveTo(0,H-40);for(let x=0;x<=W;x+=40){const y=H-80-Math.sin(x/30)*30;ctx.lineTo(x,y)}ctx.lineTo(W,H-40);ctx.fill();ctx.fillStyle='#f7ecd2';ctx.fillRect(0,H-40,W,40);rocks.forEach(r=>{ctx.fillStyle='#3a2b1e';ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,7);ctx.fill()});flags.forEach(f=>{ctx.strokeStyle='#8a5a2b';ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x,f.y+30);ctx.stroke();ctx.fillStyle='#e05b7b';ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x+16,f.y+6);ctx.lineTo(f.x,f.y+12);ctx.closePath();ctx.fill()});ctx.fillStyle='#e07622';ctx.fillRect(p.x-10,p.y-20,20,26);ctx.fillStyle='#f2c39d';ctx.beginPath();ctx.arc(p.x,p.y-26,8,0,7);ctx.fill()}}},
+    decoration(mg){const ctx=mg.ctx,W=mg.canvas.width/2,H=mg.canvas.height/2,slots=[],cols=4,rows=3;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)slots.push({x:60+c*(W-120)/(cols-1),y:60+r*(H-120)/(rows-1),want:['💐','🪔','🌺'][Math.floor(Math.random()*3)],has:null});const tools=['💐','🪔','🌺'];let cur=0;const click=(e)=>{const r=mg.canvas.getBoundingClientRect();const x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);if(y>H-40){cur=Math.floor(x/(W/tools.length));return}slots.forEach(s=>{if(Math.abs(s.x-x)<24&&Math.abs(s.y-y)<24&&!s.has){s.has=tools[cur];if(s.has===s.want)mg.bump(4);else mg.penalty(2)}})};mg.canvas.addEventListener('click',click);return{step(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#6a1f39');g.addColorStop(1,'#2a0f1a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);slots.forEach(s=>{ctx.strokeStyle='rgba(242,193,78,.4)';ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(s.x,s.y,22,0,7);ctx.fill();ctx.stroke();if(!s.has){ctx.font='16px sans-serif';ctx.fillStyle='rgba(247,236,210,.4)';ctx.textAlign='center';ctx.fillText(s.want,s.x,s.y+6)}else{ctx.font='28px sans-serif';ctx.textAlign='center';ctx.fillText(s.has,s.x,s.y+10)}});ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(0,H-40,W,40);const bw=W/tools.length;tools.forEach((t,i)=>{ctx.fillStyle=i===cur?'rgba(242,193,78,.3)':'transparent';ctx.fillRect(i*bw,H-40,bw,40);ctx.font='24px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(t,i*bw+bw/2,H-12)});if(slots.every(s=>s.has))mg.end()}}}
+  }
+};
+
+let encTab='monuments';
+const CATS=[{id:'monuments',name:'Monuments',emoji:'🏛'},{id:'foods',name:'Foods',emoji:'🍛'},{id:'festivals',name:'Festivals',emoji:'🎉'},{id:'dances',name:'Dances',emoji:'💃'},{id:'languages',name:'Languages',emoji:'🗣'},{id:'rivers',name:'Rivers',emoji:'🌊'},{id:'animals',name:'Wildlife',emoji:'🐅'},{id:'people',name:'People',emoji:'⭐'}];
+function renderEncyclopedia(){const total=STATES.reduce((a,s)=>a+s.monuments.length+s.foods.length+s.festivals.length+s.dances.length+s.languages.length+s.rivers.length+s.animals.length+s.people.length,0);const have=Object.values(Game.state.encyclopedia).reduce((a,b)=>a+b.length,0);document.getElementById('enc-progress-text').innerHTML=`Progress: <b style="color:var(--gold)">${have}/${total}</b> (${Math.round(have/total*100)}%)`;document.getElementById('enc-tabs').innerHTML=CATS.map(c=>`<div class="tab ${c.id===encTab?'active':''}" onclick="setEncTab('${c.id}')">${c.emoji} ${c.name}</div>`).join('');const col=Game.state.encyclopedia[encTab];const all=[];STATES.forEach(s=>s[encTab].forEach(x=>all.push({name:x,state:s.name})));const seen=new Set();const uniq=all.filter(x=>{if(seen.has(x.name))return false;seen.add(x.name);return true});document.getElementById('enc-list').innerHTML=uniq.map(item=>{const has=col.includes(item.name);const e=CATS.find(c=>c.id===encTab).emoji;return `<div class="enc-item ${has?'':'locked'}"><div class="ei-emoji">${has?e:'❓'}</div><div class="ei-name">${has?item.name:'???'}</div><div class="ei-tag">${has?item.state:'Not yet'}</div></div>`}).join('')}
+function setEncTab(t){encTab=t;renderEncyclopedia()}
+
+let shopCat='dress';
+function renderShop(){const cats=[{id:'dress',n:'Dresses',e:'👘'},{id:'cap',n:'Caps',e:'🎩'},{id:'backpack',n:'Backpacks',e:'🎒'},{id:'shoes',n:'Shoes',e:'👟'}];document.getElementById('shop-cats').innerHTML=cats.map(c=>`<div class="tab ${c.id===shopCat?'active':''}" onclick="setShopCat('${c.id}')">${c.e} ${c.n}</div>`).join('');const items=SHOP.filter(x=>x.cat===shopCat);document.getElementById('shop-grid').innerHTML=items.map(it=>{const owned=Game.state.owned[it.id];const eq=Game.state.equipped[it.cat]===it.id;let btn='';if(eq)btn=`<button class="si-btn equipped" disabled>Equipped ✓</button>`;else if(owned)btn=`<button class="si-btn equip" onclick="equipItem('${it.id}','${it.cat}')">Equip</button>`;else btn=`<button class="si-btn buy" onclick="buyItem('${it.id}')" ${Game.state.coins<it.price?'disabled':''}>Buy 🪙${it.price}</button>`;return `<div class="shop-item ${owned?'owned':''} ${eq?'equipped':''}"><div class="si-emoji">${it.emoji}</div><div class="si-name">${it.name}</div><div class="si-price">${it.price===0?'Starter':'🪙 '+it.price}</div>${btn}</div>`}).join('')}
+function setShopCat(c){shopCat=c;renderShop()}
+function buyItem(id){const it=SHOP.find(x=>x.id===id);if(Game.state.coins<it.price){toast('Not enough coins','bad');return}Game.state.coins-=it.price;Game.state.owned[id]=true;Game.save();toast(`Bought ${it.name}!`,'reward');renderShop();Game.refreshHud()}
+function equipItem(id,cat){Game.state.equipped[cat]=id;Game.save();toast('Equipped!','reward');renderShop()}
+
+function renderProfile(){const rank=Game.getRank();document.getElementById('profile-hero').innerHTML=`<div class="avatar-preview">${avatarSVG(Game.state.gender,Game.state)}</div><div class="ph-info"><p style="opacity:.6;font-size:11px;letter-spacing:.2em;text-transform:uppercase">Explorer</p><h2>${Game.state.name}</h2><div class="ph-rank">${rank.emoji} ${rank.name}</div></div>`;const visited=Object.values(Game.state.states).filter(x=>x.entered).length;const totalM=STATES.reduce((a,s)=>a+buildMissions(s).length,0);const doneM=Object.values(Game.state.states).reduce((a,st)=>a+Object.values(st.missions||{}).filter(Boolean).length,0);const totalAll=STATES.reduce((a,s)=>a+s.monuments.length+s.foods.length+s.festivals.length+s.dances.length+s.languages.length+s.rivers.length+s.animals.length+s.people.length,0);const have=Object.values(Game.state.encyclopedia).reduce((a,b)=>a+b.length,0);const stats=[['⭐',Game.state.stars,'Culture Stars'],['🪙',Game.state.coins,'Explorer Coins'],['🗺',`${visited}/${STATES.length}`,'States Visited'],['🎯',`${doneM}/${totalM}`,'Missions'],['📖',`${have}/${totalAll}`,'Discoveries'],['🎮',Game.state.minigamesWon,'Games Won'],['🏅',Game.state.badges.length,'Badges']];document.getElementById('stats-grid').innerHTML=stats.map(s=>`<div class="stat-card"><div class="stat-val">${s[0]} ${s[1]}</div><div class="stat-lbl">${s[2]}</div></div>`).join('');document.getElementById('badges-grid').innerHTML=BADGES.map(b=>{const earned=Game.state.badges.includes(b.id);return `<div class="badge ${earned?'earned':''}" title="${b.req}"><div class="b-emoji">${b.emoji}</div><div class="b-name">${b.name}</div></div>`}).join('')}
+
+function openDialog(t,b,o,fn){document.getElementById('dlg-title').textContent=t;document.getElementById('dlg-body').textContent=b;const k=document.getElementById('dlg-ok');k.textContent=o||'OK';k.onclick=fn||closeDialog;document.getElementById('dialog').classList.add('active')}
+function closeDialog(){document.getElementById('dialog').classList.remove('active')}
+function toast(m,ty){const w=document.getElementById('toast-wrap');const t=document.createElement('div');t.className='toast '+(ty||'');t.textContent=m;w.appendChild(t);setTimeout(()=>{t.style.opacity=0;t.style.transform='translateY(20px)';setTimeout(()=>t.remove(),400)},2200)}
+function confetti(){const c=document.createElement('canvas');c.className='confetti-canvas';c.width=innerWidth*2;c.height=innerHeight*2;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';document.body.appendChild(c);const cx=c.getContext('2d');cx.scale(2,2);const P=[];for(let i=0;i<80;i++)P.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*10,vy:-4-Math.random()*8,g:.25,r:Math.random()*6+3,c:['#f2c14e','#ff9a3c','#e05b7b','#2f8f5d','#5db7de'][i%5],a:1});let t=0;(function loop(){t++;cx.clearRect(0,0,innerWidth,innerHeight);P.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.a-=.008;cx.globalAlpha=Math.max(0,p.a);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r)});if(t<120)requestAnimationFrame(loop);else c.remove()})()}
+
+function checkContinue(){document.getElementById('continue-btn').style.display=Game.load()?'inline-block':'none'}
+checkContinue();
+</script>
+</body>
+</html>
