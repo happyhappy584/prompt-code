@@ -1,0 +1,1210 @@
+# MASTER RECREATION PROMPT — MEMORY MASTER
+## Rebuild the complete MEMORY MASTER — Neon Brain Challenge game
+
+Act as a senior HTML5 game developer, Python game-engine developer, JavaScript engineer, UI/UX designer and browser-game architect.
+
+I am providing you with the original source code of my game, **MEMORY MASTER — Neon Brain Challenge**. Your task is to recreate the entire game from scratch while preserving its original gameplay, features, mechanics, visual identity, screen structure, functionality and code-delivery format.
+
+The objective is not to create a simplified memory game. The objective is to reproduce the complete original experience as closely as possible.
+
+**IMPORTANT: Do not remove, skip, simplify, rename or forget any feature described below. Every menu button, game mode, difficulty, card interaction, scoring rule, achievement, statistic, sound effect, animation and screen must work.**
+
+---
+
+# 1. OUTPUT AND CODE FORMAT — VERY IMPORTANT
+
+Deliver the complete game as:
+
+**One single self-contained HTML file named `MEMORY MASTER.html`.**
+
+Use the same overall code structure as the original:
+
+1. `<!doctype html>` and HTML document structure.
+2. HTML `<head>` containing metadata, title, CSS and external Pyodide loader.
+3. A large `<style>` section containing all game styling.
+4. HTML `<body>` containing all screens, game board, HUD, overlays and notification containers.
+5. An embedded Python game engine inside:
+   `<script id="python-game-engine" type="text/python">`
+6. A JavaScript frontend inside a normal `<script>` element.
+7. JavaScript must initialize Pyodide, load and execute the embedded Python engine, connect Python functions to the interface and handle browser functionality.
+8. Close all HTML elements properly.
+
+Use this Pyodide version and CDN approach, matching the original architecture:
+
+`https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js`
+
+The game should run directly in a modern browser by opening the HTML file, subject to browser and CDN availability.
+
+Do not deliver separate HTML, CSS, Python or JavaScript files. Do not require Node.js, npm, a build process, a development server or a database.
+
+The Python game engine must remain embedded in the HTML file. JavaScript must communicate with the Python engine through a reliable bridge.
+
+If Python/Pyodide fails to load, display a clear error message. Do not silently pretend that the Python engine is working.
+
+The finished output must contain the complete working source code, not pseudocode, partial code, explanations instead of code, or placeholders such as "add the remaining functions here".
+
+---
+
+# 2. GAME IDENTITY
+
+Game name: **MEMORY MASTER**
+
+Subtitle: **Train your Brain**
+
+Theme: Premium neon arcade brain-training game.
+
+The game should feel like a modern futuristic memory-training arcade experience.
+
+Visual style:
+- Dark futuristic background.
+- Neon cyan, purple, magenta, lime green, amber and red accents.
+- Glassmorphism panels.
+- Glowing borders and text.
+- Smooth transitions.
+- Animated cards.
+- Modern arcade-style buttons.
+- Premium typography.
+- Responsive layout.
+- Floating background particles.
+- Beautiful score and achievement presentation.
+
+Use a consistent design system with CSS variables.
+
+Use these original color values:
+
+- Void background: `#04060E`
+- Navy: `#090E20`
+- Panel: `#0E162E`
+- Cyan: `#00F0FF`
+- Purple: `#B026FF`
+- Magenta: `#FF007F`
+- Lime: `#39FF14`
+- Amber: `#FFB800`
+- Red: `#FF3366`
+- Main text: `#F0F4FF`
+- Muted text: `#8A99AD`
+
+The background should have:
+- A subtle purple radial glow near the top.
+- A cyan radial glow near the lower-right area.
+- A deep dark gradient.
+- Floating ambient particles in cyan, purple and magenta.
+- Soft blurred background lighting.
+
+Use smooth animations with easing curves similar to the original design.
+
+Respect `prefers-reduced-motion` and disable or greatly reduce decorative animations when requested by the operating system.
+
+---
+
+# 3. MAIN MENU SCREEN
+
+Create a centered main menu.
+
+Display:
+- Floating brain emoji/logo: 🧠
+- Large gradient title: MEMORY MASTER
+- Subtitle: TRAIN YOUR BRAIN
+- Play button.
+- Statistics button.
+- How to Play button.
+- Best Score indicator.
+- Sound toggle button.
+
+Buttons:
+
+**PLAY**
+- Opens the game-mode selection screen.
+- Loads the current saved best-score information.
+
+**STATISTICS**
+- Opens the statistics screen.
+- Displays the player's historical game information and achievements.
+
+**HOW TO PLAY**
+- Opens a help overlay explaining the rules, game modes, scoring and keyboard controls.
+
+**BEST SCORE**
+- Displays the highest saved score across the available mode/difficulty records.
+
+**SOUND TOGGLE**
+- Turns all sound effects on or off.
+- Updates its icon.
+- Saves the sound preference.
+
+Keep the main menu centered and responsive on desktop and mobile.
+
+---
+
+# 4. FIVE GAME MODES
+
+The game must contain exactly these five original modes.
+
+## MODE 1 — CLASSIC MEMORY
+
+Icon: 🃏
+
+Description: Match all pairs at your own pace. Chain matches for combo bonuses.
+
+Rules:
+- Show all cards briefly at the beginning.
+- Hide the cards after the preview period.
+- The player flips two cards per move.
+- If both cards contain the same emoji, they become matched.
+- If the cards do not match, flip them back after a short delay.
+- Continue until all pairs are matched.
+- No countdown or move limit.
+- Reward efficient and fast gameplay.
+- Consecutive matches increase the combo multiplier.
+
+## MODE 2 — TIME ATTACK
+
+Icon: ⏱️
+
+Description: Beat the countdown before it reaches zero. Speed pays.
+
+Rules:
+- Each difficulty has a fixed time limit.
+- Match every pair before the countdown expires.
+- The timer starts after the preview phase.
+- The countdown updates continuously.
+- Highlight or blink the timer when less than 10.5 seconds remain.
+- If time reaches zero before completing all pairs, the player loses.
+- Remaining time generates bonus points when the player wins.
+
+## MODE 3 — MOVES CHALLENGE
+
+Icon: 🎛️
+
+Description: A limited move budget. Every flip counts — spend wisely.
+
+Rules:
+- The player has a limited number of moves based on difficulty.
+- One move is counted after the player selects the second card of a pair.
+- Successful matches increase progress.
+- Mismatches reduce score.
+- If the move budget is exhausted before all pairs are matched, the player loses.
+- Remaining moves award bonus points at the end of a successful game.
+
+## MODE 4 — SEQUENCE MEMORY
+
+Icon: 🧠
+
+Description: Watch the glowing pattern, then repeat it in the exact order.
+
+This mode is different from normal card matching.
+
+Rules:
+- Display a grid of cards.
+- Generate a random sequence of card positions.
+- Highlight each position one after another.
+- Use glowing cyan visual effects and sound tones.
+- The player must repeat the exact same sequence by selecting the cards in the correct order.
+- Correct selections award points.
+- Completing a sequence advances to the next round.
+- Every round increases the sequence length.
+- The player starts with 3 lives.
+- A wrong selection removes one life.
+- After a mistake, replay the sequence so the player can try again.
+- If all 3 lives are lost, the game ends.
+- Complete all rounds to win.
+- Remaining lives award bonus points.
+
+The sequence length must follow the original rule:
+
+`sequence length = 2 + current round number`
+
+Display the current round and total rounds in the HUD.
+
+## MODE 5 — HARDCORE
+
+Icon: 💀
+
+Description: Short preview, only 3 mistakes allowed, higher rewards.
+
+Rules:
+- Use the same matching-card gameplay as Classic Memory.
+- Reduce the initial card-preview duration to 40% of the normal preview duration.
+- The player can make a maximum of 3 mistakes.
+- Display the mistake count in the HUD.
+- Display warnings as mistakes increase.
+- On the third mistake, end the game.
+- Award 150 points for each successful match instead of the normal 100.
+- Apply a 20-point mismatch penalty instead of the normal 10-point penalty.
+- Award the Hardcore Survivor achievement after a win.
+
+---
+
+# 5. FOUR DIFFICULTY LEVELS
+
+Every game mode must have four difficulty options.
+
+Use the following exact values:
+
+| Difficulty | Grid | Pairs | Preview | Time Attack limit | Moves limit | Sequence rounds |
+|---|---:|---:|---:|---:|---:|---:|
+| Easy | 4 × 3 | 6 | 3.0 sec | 60 sec | 18 | 5 |
+| Medium | 4 × 4 | 8 | 2.2 sec | 90 sec | 24 | 6 |
+| Hard | 5 × 4 | 10 | 1.6 sec | 130 sec | 30 | 7 |
+| Expert | 6 × 5 | 15 | 1.2 sec | 190 sec | 45 | 8 |
+
+Difficulty accent colors:
+
+- Easy: `#39FF14`
+- Medium: `#00F0FF`
+- Hard: `#B026FF`
+- Expert: `#FF007F`
+
+Each difficulty card must display:
+- Difficulty name.
+- Grid dimensions.
+- Number of pairs.
+- Relevant mode-specific limit.
+- Preview duration when applicable.
+- Best score for the selected mode and difficulty.
+
+For Hardcore, display the maximum of 3 mistakes and the reduced preview time.
+
+For Sequence Memory, display the number of rounds.
+
+For Time Attack, display the time limit.
+
+For Moves Challenge, display the move limit.
+
+For Classic, display the preview duration.
+
+The same difficulty configuration must be used consistently throughout the game engine.
+
+---
+
+# 6. CARD GAMEPLAY AND BOARD
+
+Create a responsive grid-based memory board.
+
+Use a card-based design with a 3:4 aspect ratio.
+
+Each card must have:
+
+**Back side**
+- Dark navy and purple gradient.
+- Cyan border.
+- Inner geometric border.
+- Diagonal subtle pattern.
+- Brain emoji 🧠 in the center.
+
+**Front side**
+- Dark gradient background.
+- Glowing emoji.
+- Smooth 3D flip animation.
+
+Use the following emoji collection for the deck:
+
+`🚀, 👾, 🛸, ⚡, 💎, 🎮, 🔮, 🌙, ⭐, 🎲, 🧿, 🎧, 🤖, 🛡️, ⚔️, 🃏, 🔥, 💠`
+
+Deck generation:
+1. Randomly select the required number of unique emoji.
+2. Duplicate each selected emoji exactly once.
+3. Shuffle the resulting deck.
+4. Display it using the selected grid dimensions.
+
+Card interaction rules:
+- The player cannot select an already matched card.
+- The player cannot select the same card twice.
+- The player cannot click cards while the board is locked.
+- The player cannot interact during the preview phase.
+- Only two cards may be open at a time in normal matching modes.
+- Resolve a match or mismatch after the second selection.
+- Use a short delay before allowing another selection.
+
+Animations:
+- 3D card flip.
+- Successful match pop animation.
+- Wrong-answer shake animation.
+- Hint glow.
+- Sequence glow.
+- Shuffle animation.
+- Hover lift.
+- Smooth matched-card styling.
+
+Matched cards must remain visibly matched and cannot be selected again.
+
+---
+
+# 7. HUD — IN-GAME INFORMATION
+
+Create a futuristic HUD above the card board.
+
+Display:
+
+1. Current game mode.
+2. Current difficulty.
+3. Sound button.
+4. Hint button.
+5. Shuffle button.
+6. Restart button.
+7. Pause button.
+8. Quit button.
+
+HUD statistics:
+
+- Score.
+- Best score.
+- Moves or remaining moves.
+- Timer.
+- Pairs matched or remaining lives.
+
+The labels must adapt according to the selected mode.
+
+Examples:
+
+Classic:
+- Moves
+- Time
+- Pairs
+
+Time Attack:
+- Moves
+- Time Left
+- Pairs
+
+Moves Challenge:
+- Moves Left
+- Time
+- Pairs
+
+Sequence Memory:
+- Round
+- Time
+- Lives
+
+Hardcore:
+- Mistakes
+- Time
+- Pairs
+
+Also display:
+- Animated score counter.
+- Progress bar.
+- Percentage completed.
+- Timer warning animation.
+- Score bump animation.
+- Status banners for gameplay events.
+
+The progress bar must update dynamically.
+
+For matching modes, progress is based on matched pairs.
+
+For Sequence Memory, progress is based on completed rounds.
+
+---
+
+# 8. HINT SYSTEM
+
+Include a working Hint button.
+
+The player starts with exactly 3 hints per game.
+
+Normal matching modes:
+- Reveal one available matching pair.
+- Flip both cards temporarily.
+- Apply cyan glowing borders.
+- Display a message showing the remaining hints.
+- Hide the revealed cards again after approximately 1.3 seconds.
+- Prevent card interaction while the hint is being displayed.
+- Do not consume a hint when no available pair exists.
+
+Sequence Memory:
+- A hint replays the current sequence.
+- The player must wait until the sequence is ready before using a hint.
+
+Hint rules:
+- A maximum of 3 hints per game.
+- Track the number of hints used.
+- Award 50 bonus points for each unused hint after a successful non-sequence game.
+- Unlock the Purist achievement when a game is won without using a hint.
+
+Display an error toast when no hints remain.
+
+---
+
+# 9. SHUFFLE SYSTEM
+
+Include a working Shuffle button.
+
+Rules:
+- Shuffle only unmatched cards.
+- Preserve the already matched cards and their positions.
+- Do not shuffle Sequence Memory mode.
+- Do not shuffle while the board is locked.
+- Do not shuffle while a first card is waiting for its matching card.
+- Require at least four unmatched card positions.
+- Randomize the emoji positions among unmatched slots.
+- Update the displayed card faces immediately.
+- Play a shuffle/combo sound.
+- Show a shuffle notification.
+- Animate the shuffled cards.
+
+---
+
+# 10. SCORING SYSTEM
+
+Implement a complete scoring system.
+
+Normal successful match:
+- +100 points.
+
+Hardcore successful match:
+- +150 points.
+
+Normal mismatch:
+- -10 points.
+
+Hardcore mismatch:
+- -20 points.
+
+Never allow the score to become negative.
+
+Combo system:
+- Each consecutive successful match increases the combo.
+- Combo bonus:
+
+`(combo - 1) × 25`
+
+Examples:
+- First consecutive match: +0 combo bonus.
+- Second consecutive match: +25.
+- Third consecutive match: +50.
+- Fourth consecutive match: +75.
+
+A mismatch resets the combo to zero.
+
+Track the highest combo achieved during each game and the best combo across all games.
+
+## Additional win bonuses
+
+Time Attack:
+- Each remaining second awards 10 points.
+
+Other non-sequence modes:
+- Time bonus:
+
+`max(0, round(pairs × 5 - elapsedSeconds)) × 5`
+
+Efficiency bonus:
+
+`max(0, round((round(pairs × 1.6) - moves) × 15))`
+
+Moves Challenge:
+- Remaining moves award 20 points each.
+
+Unused hints:
+- Each unused hint awards 50 points.
+- Do not apply this bonus in Sequence Memory.
+
+Sequence Memory:
+- Each remaining life awards 150 points.
+
+Flawless matching game:
+- If the player finishes without any mismatch, award an additional 200 points.
+- Do not apply this bonus in Sequence Memory.
+
+Time Attack achievement:
+- Unlock Speed Demon if the player wins with more than 50% of the original time remaining.
+
+The end-game score breakdown must show each individual bonus and the final total.
+
+---
+
+# 11. GAME TIMER, PAUSE AND SCHEDULER
+
+Implement a reliable timer system.
+
+Requirements:
+- The timer begins after the preview phase in normal matching modes.
+- Sequence Memory begins its timer when the game starts.
+- Time Attack counts down.
+- Other modes count elapsed time upward.
+- Update the HUD regularly.
+- Stop the timer after the game ends.
+- Freeze elapsed time while paused.
+- Resume from the exact remaining time after unpausing.
+
+Use a reliable scheduled-event system for:
+- Ending the preview.
+- Resolving successful matches.
+- Resolving mismatches.
+- Ending hints.
+- Playing sequence steps.
+- Removing sequence glow.
+- Replaying sequences.
+- Starting new sequence rounds.
+- Triggering game completion.
+
+Cancel old timers when restarting or quitting.
+
+Use run identifiers or equivalent protection to prevent outdated scheduled events from modifying a new game.
+
+Do not let pause, restart or quit create duplicate timers.
+
+---
+
+# 12. PAUSE SYSTEM
+
+The Pause button must open a centered futuristic overlay.
+
+Display:
+- PAUSED title.
+- Short subtitle: TAKE A BREATH.
+- Resume button.
+- Restart button.
+- Quit to Menu button.
+- Sound toggle.
+
+Resume:
+- Closes the pause overlay.
+- Restores the previous game state.
+- Restores scheduled events.
+- Restarts timing without counting paused duration.
+
+Restart:
+- Ask for confirmation if a game is active.
+- Restart the same mode and difficulty.
+- Reset score, moves, timer, combo, hints and lives.
+- Generate a new shuffled deck.
+
+Quit:
+- Ask for confirmation if the current run has meaningful progress.
+- Explain that the current run and score will be lost.
+- Return to the main menu after confirmation.
+
+The Escape key must toggle pause/resume during gameplay.
+
+---
+
+# 13. GAME OVER AND VICTORY SCREENS
+
+Create a premium game-result overlay.
+
+Victory screen:
+- Victory title.
+- Mode name.
+- Difficulty.
+- Completion time.
+- Final score.
+- New Best Score badge when applicable.
+- Full scoring breakdown.
+- Confetti effect.
+- Victory sound.
+
+Game Over screen:
+- Game Over title.
+- Loss reason.
+- Final score.
+- Mode.
+- Difficulty.
+- Number of pairs matched.
+- Loss sound.
+
+Buttons:
+- Play Again.
+- Difficulty.
+- Main Menu.
+
+Play Again:
+- Restart the same mode and difficulty.
+
+Difficulty:
+- Return to difficulty selection for the current mode.
+
+Main Menu:
+- Return to the main menu.
+
+All result actions must work correctly.
+
+---
+
+# 14. ACHIEVEMENTS
+
+Implement the following exact achievements.
+
+| Achievement | Icon | Unlock condition |
+|---|---|---|
+| First Blood | ✨ | Match your first pair |
+| Combo Master | ⚡ | Reach a 3× combo in one game |
+| Flawless Memory | 💎 | Win without a mismatch |
+| Purist | 🧠 | Win without using a hint |
+| Speed Demon | 🚀 | Win Time Attack with more than 50% time remaining |
+| Hardcore Survivor | 💀 | Beat Hardcore mode |
+| Sequence Savant | 🧬 | Reach round 5 in Sequence Memory |
+| Veteran | 🏅 | Play at least 10 games |
+
+Requirements:
+- Track unlocked achievements.
+- Save achievement unlock timestamps.
+- Display unlocked and locked achievements in Statistics.
+- Give unlocked achievements a glowing purple appearance.
+- Give locked achievements a dimmed appearance.
+- Show an achievement-unlocked toast.
+- Play a special achievement sound.
+- Never unlock the same achievement repeatedly.
+
+---
+
+# 15. STATISTICS SCREEN
+
+Create a full statistics page.
+
+Display these six statistics:
+
+1. Games played.
+2. Wins.
+3. Losses.
+4. Win rate.
+5. Best combo.
+6. Fastest win.
+
+Calculate win rate as:
+
+`wins / total games × 100`
+
+Display the fastest winning time in minutes and seconds.
+
+## Best Scores Table
+
+Create a table with these columns:
+- Mode.
+- Difficulty.
+- Best Score.
+
+Store best scores separately for every mode and difficulty.
+
+Show an empty-state message if no scores exist.
+
+## Achievements Section
+
+Display all eight achievements, their icons, names and descriptions.
+
+Show whether each achievement is locked or unlocked.
+
+## Reset Statistics
+
+Add a red Reset Stats button.
+
+When clicked:
+- Show a confirmation dialog.
+- Explain that best scores, achievements and statistics will be permanently reset.
+- If confirmed, clear those records.
+- Preserve the current sound preference.
+- Refresh the statistics screen.
+- Show a reset notification.
+
+---
+
+# 16. LOCAL SAVE AND PERSISTENCE
+
+Use browser localStorage.
+
+Use the original save key:
+
+`memory_master_save_v1`
+
+Persist:
+- Sound preference.
+- Best scores.
+- Games played.
+- Wins.
+- Losses.
+- Total score.
+- Best combo.
+- Fastest win.
+- Achievement unlocks.
+
+Requirements:
+- Load saved data when the game starts.
+- Create default data for a new player.
+- Normalize missing or invalid save fields safely.
+- Preserve existing data when new fields are introduced.
+- Save automatically after important changes.
+- Preserve the sound setting after statistics reset.
+- Handle invalid JSON without crashing.
+- Do not erase saved progress merely because one field is missing.
+
+Use local browser storage only. Do not claim to have online accounts or cloud synchronization.
+
+---
+
+# 17. SOUND AND AUDIO EFFECTS
+
+Use the Web Audio API to create synthesized sound effects.
+
+Do not depend on external audio files.
+
+Implement these sound effects:
+
+**Click**
+- Short square-wave tone.
+- Approximately 520 Hz.
+
+**Flip**
+- Short sine-wave tone.
+- Approximately 340 Hz.
+
+**Match**
+- Three ascending tones:
+  - 523 Hz.
+  - 659 Hz.
+  - 784 Hz.
+
+**Combo**
+- Triangle-wave tone with pitch increasing according to combo level.
+
+**Wrong**
+- Two low sawtooth tones.
+
+**Win**
+- Ascending victory melody:
+  - 523 Hz.
+  - 659 Hz.
+  - 784 Hz.
+  - 1046 Hz.
+  - 1318 Hz.
+
+**Lose**
+- Descending low-frequency melody.
+
+**Sequence**
+- Each sequence position should have a distinct ascending tone based on its position.
+
+Requirements:
+- Global sound toggle.
+- Sound toggle in the main menu.
+- Sound toggle in the game HUD.
+- Sound toggle in the pause overlay.
+- Persist sound preference.
+- Do not play sound when muted.
+- Resume the AudioContext when necessary after user interaction.
+
+---
+
+# 18. NOTIFICATIONS AND STATUS BANNERS
+
+Create a toast notification system.
+
+Notification types:
+- Normal cyan notification.
+- Purple achievement notification.
+- Red error notification.
+
+Toast behavior:
+- Appear in the top-right corner.
+- Have dark translucent backgrounds.
+- Use colored borders and glowing shadows.
+- Animate into view.
+- Automatically disappear after approximately 2.6 seconds.
+- Animate out smoothly.
+
+Use status banners above the board for:
+- Memorize the cards.
+- Hardcore warning.
+- Go.
+- Successful combo.
+- Mistake.
+- Hint used.
+- Cards shuffled.
+- Sequence round information.
+- Round cleared.
+- Sequence replay.
+- Game status.
+
+Use different colors for success, combo and failure messages.
+
+---
+
+# 19. VISUAL EFFECTS
+
+Implement all original visual effects:
+
+- Floating ambient background particles.
+- Cyan, purple and magenta background lighting.
+- Animated floating brain logo.
+- Smooth screen transitions.
+- Glassmorphism cards.
+- Glowing card borders.
+- 3D flip animations.
+- Match pop animation.
+- Wrong-answer shake.
+- Sequence card glow.
+- Hint glow.
+- Shuffle animation.
+- Animated score changes.
+- Progress-bar animation.
+- Blinking countdown warning.
+- Toast notifications.
+- Achievement unlock animation.
+- Victory confetti.
+- Modal fade-in and scale animation.
+- Button hover and click effects.
+
+Victory confetti:
+- Use an HTML canvas.
+- Generate approximately 170 particles.
+- Use cyan, purple, magenta, lime, amber and white.
+- Animate gravity, rotation and movement.
+- Fade particles over approximately 4.2 seconds.
+
+---
+
+# 20. HOW TO PLAY SCREEN
+
+Create a help modal with the following explanations:
+
+**Goal:** Flip cards and find every matching pair in the fewest moves and fastest time.
+
+**Classic:** No pressure. Chain matches for combo bonuses.
+
+**Time Attack:** Beat the countdown. Leftover seconds become bonus points.
+
+**Moves Challenge:** You have a limited number of moves. Spend them wisely.
+
+**Sequence Memory:** Watch the glowing pattern and repeat it in the exact order.
+
+**Hardcore:** Short preview, only three mistakes allowed and higher rewards.
+
+**Scoring:** +100 per normal match, combo bonuses, time and efficiency bonuses, and a small penalty for misses.
+
+**Keyboard controls:**
+- Arrow keys: Move focus.
+- Enter/Space: Flip selected card.
+- Escape: Pause or resume.
+- H: Use a hint.
+
+Include a Got It button to close the modal.
+
+---
+
+# 21. KEYBOARD CONTROLS AND ACCESSIBILITY
+
+Implement these keyboard controls:
+
+- Arrow Up: Move focus upward.
+- Arrow Down: Move focus downward.
+- Arrow Left: Move focus left.
+- Arrow Right: Move focus right.
+- Enter: Activate focused card.
+- Space: Activate focused card.
+- Escape: Pause/resume or close applicable overlays.
+- H: Use a hint.
+
+Grid navigation must respect the current number of columns.
+
+Make the cards actual keyboard-accessible buttons.
+
+Include:
+- Accessible labels.
+- ARIA attributes.
+- Dialog roles.
+- Modal accessibility.
+- Visible keyboard focus outlines.
+- Live regions for important status updates.
+- Reduced-motion support.
+
+Do not allow keyboard navigation to break the active game state.
+
+---
+
+# 22. RESPONSIVE DESIGN
+
+The game must work on:
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+Requirements:
+- Responsive card grids.
+- Appropriate card sizes.
+- Responsive typography.
+- Buttons large enough for touch.
+- HUD statistics that wrap cleanly.
+- Modals that fit small screens.
+- No horizontal overflow.
+- No overlapping game elements.
+- Smooth mobile scrolling.
+
+Use CSS grid and flexbox.
+
+The game board must automatically adapt to the selected difficulty and available screen width.
+
+---
+
+# 23. TECHNICAL ARCHITECTURE
+
+Maintain the original Python-plus-JavaScript architecture.
+
+## Python responsibilities
+
+The embedded Python engine should manage:
+
+- Game mode definitions.
+- Difficulty definitions.
+- Deck generation.
+- Game state.
+- Score calculation.
+- Combo tracking.
+- Match and mismatch resolution.
+- Hints.
+- Shuffle.
+- Sequence Memory logic.
+- Lives.
+- Timer state.
+- Pause and resume.
+- Scheduled game events.
+- Win and loss conditions.
+- Achievement unlocking.
+- Statistics.
+- Best scores.
+- Save-data normalization.
+- Reset statistics.
+
+Use a central engine class such as `MemoryMasterEngine`.
+
+Keep game logic separate from visual rendering.
+
+## JavaScript responsibilities
+
+JavaScript should manage:
+
+- Pyodide loading.
+- Python engine initialization.
+- Calling Python functions.
+- JSON communication.
+- DOM manipulation.
+- Rendering cards.
+- Rendering the HUD.
+- Screen navigation.
+- Event listeners.
+- Browser timers.
+- Scheduled-event bridge.
+- Audio effects.
+- Toast notifications.
+- Modals.
+- Confetti canvas.
+- Ambient particles.
+- localStorage reading and writing.
+- Keyboard controls.
+
+## Python-to-JavaScript bridge
+
+Provide functions equivalent to the original engine interface:
+
+- `py_init_engine`
+- `py_get_menu_best`
+- `py_get_mode_cards`
+- `py_select_mode`
+- `py_toggle_sound`
+- `py_new_game`
+- `py_tick`
+- `py_pause_game`
+- `py_resume_game`
+- `py_is_active_game`
+- `py_has_unfinished_game`
+- `py_quit_game`
+- `py_on_card_click`
+- `py_do_hint`
+- `py_do_shuffle`
+- `py_run_wait`
+- `py_get_stats`
+- `py_reset_stats`
+
+Return structured JSON-compatible data from Python functions where appropriate.
+
+The frontend must apply engine effects consistently, including:
+- Sound events.
+- Card operations.
+- HUD updates.
+- Toasts.
+- Banners.
+- Timer scheduling.
+- Pause overlays.
+- End-game overlays.
+- Persistence.
+- Confetti.
+
+Do not allow the UI and Python game state to become inconsistent.
+
+---
+
+# 24. GAME STATE AND RULE VALIDATION
+
+Implement clear game phases:
+
+- Menu.
+- Mode selection.
+- Difficulty selection.
+- Preview.
+- Playing.
+- Paused.
+- Game over.
+
+Validate every action against the current game phase.
+
+Prevent:
+- Clicking cards during preview.
+- Clicking cards while paused.
+- Clicking cards after game over.
+- Selecting already matched cards.
+- Selecting the same card twice.
+- Multiple simultaneous pairs.
+- Using hints after the game ends.
+- Shuffling in Sequence Memory.
+- Shuffling while a pair is open.
+- Double-counting moves.
+- Duplicate game completion.
+- Old timers modifying a restarted game.
+
+The game must never get stuck because of an unfinished animation or scheduled callback.
+
+---
+
+# 25. ORIGINAL DEFAULT VALUES
+
+Use these defaults for a new player:
+
+- Sound: ON.
+- Games: 0.
+- Wins: 0.
+- Losses: 0.
+- Total score: 0.
+- Best combo: 0.
+- Fastest win: None.
+- Best scores: Empty.
+- Achievements: None unlocked.
+
+Start the game in the main menu.
+
+Use Medium as the initial displayed difficulty label where a default example is required, but do not automatically start a game.
+
+The player must choose the mode and difficulty.
+
+---
+
+# 26. TESTING CHECKLIST — DO NOT SKIP
+
+Before delivering the HTML file, verify every feature.
+
+**Main menu**
+- Play opens mode selection.
+- Statistics opens statistics.
+- Help opens the help modal.
+- Sound toggle works.
+- Best score is loaded correctly.
+
+**Modes**
+- All five modes appear.
+- Each mode opens difficulty selection.
+- Every difficulty is available.
+- Mode-specific limits display correctly.
+
+**Matching gameplay**
+- Correct matches work.
+- Wrong matches work.
+- Combo increases correctly.
+- Combo resets after a mismatch.
+- Move count is correct.
+- Score penalties work.
+- All cards can be matched.
+
+**Time Attack**
+- Countdown works.
+- Warning appears near the end.
+- Time-out causes a loss.
+- Remaining-time bonus is calculated correctly.
+
+**Moves Challenge**
+- Move limit works.
+- Remaining-move bonus works.
+- Out-of-moves condition works.
+
+**Sequence Memory**
+- Sequence plays correctly.
+- Sequence length increases by round.
+- Correct selections advance progress.
+- Wrong selections reduce lives.
+- Sequence replay works.
+- Hint replay works.
+- Victory occurs after all rounds are completed.
+
+**Hardcore**
+- Preview duration is reduced correctly.
+- Match reward is 150.
+- Mistake penalty is 20.
+- Third mistake ends the game.
+- Hardcore achievement unlocks after winning.
+
+**Hints and shuffle**
+- Exactly three hints are provided.
+- Hint reveals a real available pair.
+- Hints cannot be used when unavailable.
+- Shuffle changes only unmatched cards.
+- Matched cards stay in their positions.
+
+**Pause and restart**
+- Pause freezes the timer.
+- Resume restores the timer.
+- Scheduled events resume correctly.
+- Restart resets the game.
+- Quit confirmation works.
+
+**Scoring**
+- Match points work.
+- Mismatch penalties work.
+- Combo bonus works.
+- Time bonus works.
+- Efficiency bonus works.
+- Remaining moves bonus works.
+- Remaining hints bonus works.
+- Flawless bonus works.
+- Sequence lives bonus works.
+
+**Statistics and saving**
+- Wins and losses update correctly.
+- Win rate is correct.
+- Best scores are saved per mode and difficulty.
+- Fastest win updates correctly.
+- Best combo updates correctly.
+- Achievements persist.
+- Sound preference persists.
+- Reset statistics works.
+
+**Visual and technical**
+- Animations work.
+- Sound effects work.
+- Confetti works.
+- Toasts work.
+- Keyboard navigation works.
+- Mobile layout works.
+- No console errors.
+- No broken buttons.
+- No stuck game state.
+- No duplicate timers.
+- Pyodide initializes successfully.
+
+---
+
+# 27. FINAL DELIVERY INSTRUCTIONS
+
+This is a full recreation task, not a redesign into a different game.
+
+Preserve the name **MEMORY MASTER**, the original neon arcade identity, all five modes, all four difficulty levels, the scoring rules, all eight achievements, the statistics screen, save system, card mechanics, HUD, audio, animations, keyboard controls and the embedded Python/Pyodide architecture.
+
+Do not replace the Python game engine with a completely different architecture.
+
+Do not make buttons decorative. Every visible button must perform its intended action.
+
+Do not add fake multiplayer, fake online leaderboards, fake cloud saves or features that the original code does not contain.
+
+You may improve code quality, reliability, performance and accessibility, but those improvements must never remove original functionality or change the specified game rules.
+
+**Most important: Deliver the complete final working source code in the same single-file HTML format as the original.**
+
+The final result must be a polished, fully playable MEMORY MASTER game that recreates the original experience as closely as possible.
