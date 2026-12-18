@@ -1,0 +1,1418 @@
+# MASTER GAME DEVELOPMENT PROMPT — SHOT ARENA
+
+## PROJECT TITLE
+SHOT ARENA — Enter the Arena. Own the Game.
+
+## 1. YOUR ROLE AND OBJECTIVE
+
+Act as a senior AAA first-person shooter game developer, 3D game engineer, UI/UX designer, gameplay programmer, AI engineer, and frontend architect.
+
+Recreate the complete game called **SHOT ARENA**, matching the original game's gameplay systems, visual identity, menus, features, controls, maps, weapons, customization, progression, and overall experience.
+
+This must be a fully functional, playable, polished 3D first-person futuristic energy-combat game.
+
+Do not build just a landing page, dashboard, game mockup, static UI, or menu-only prototype.
+
+The game must have a real playable 3D environment, working player movement, shooting, aiming, enemy AI, damage, scoring, objectives, match completion, and all supporting systems.
+
+Preserve the original game's name, theme, futuristic energy-arena identity, and feature set.
+
+## 2. MOST IMPORTANT CODE DELIVERY REQUIREMENT
+
+The output format MUST match the original project's delivery format.
+
+Deliver the complete game as:
+
+**ONE SINGLE, COMPLETE, SELF-CONTAINED HTML FILE.**
+
+Requirements:
+- The filename should be `SHOT ARENA.html`.
+- Use standard HTML5 structure.
+- Put all CSS inside the HTML file.
+- Put all JavaScript inside the HTML file.
+- Include React components and game logic in the same file if React is used.
+- Include all required UI components, game systems, data definitions, and initialization code.
+- Do not divide the project into multiple files.
+- Do not give separate CSS, JavaScript, Python, or configuration files.
+- Do not provide pseudocode, incomplete code, placeholders, or missing functions.
+- Do not write comments such as "implement this later".
+- Do not leave buttons or features nonfunctional.
+- Avoid requiring a build process, terminal commands, or a complex installation.
+- The game should launch directly in a modern browser.
+- Use browser-compatible 3D technology such as Three.js/WebGL where appropriate.
+- If external libraries are required, load them reliably while keeping the actual project source in one HTML file.
+- Provide an offline-capable local gameplay implementation with intelligent local bots.
+- Do not require a remote multiplayer server to play the game.
+- Use localStorage for persistent player data and settings.
+- If a backend is unavailable, implement working local fallbacks rather than displaying fake successful network responses.
+
+**Output the entire HTML source code, not a tutorial explaining how to build it.**
+
+## 3. GAME IDENTITY AND VISUAL DESIGN
+
+Create a premium futuristic competitive FPS game with the following identity:
+
+Game name: SHOT ARENA.
+
+Tagline: Enter the Arena. Own the Game.
+
+Visual direction:
+- Futuristic cyberpunk energy-combat atmosphere.
+- Dark navy, black, charcoal, and deep blue backgrounds.
+- Electric cyan as the primary interface color.
+- Violet, purple, amber, emerald, and magenta as secondary energy colors.
+- Glowing energy outlines.
+- Neon-lit futuristic environments.
+- Sci-fi holographic panels.
+- Modern military-inspired player characters.
+- High-quality 3D arena architecture.
+- Futuristic weapon/device models.
+- Cinematic lighting and atmospheric effects.
+- Smooth transitions and polished animations.
+
+UI design:
+- Premium gaming interface.
+- Dark transparent panels.
+- Rounded rectangular cards.
+- Thin neon borders.
+- Clear typography.
+- Large, attractive navigation buttons.
+- Match statistics and status indicators.
+- Animated buttons and hover effects.
+- Responsive desktop and mobile layouts.
+
+The menu should feel like a professional futuristic FPS game, not an ordinary website.
+
+## 4. MAIN MENU AND NAVIGATION
+
+Create a fully functional main menu with the following sections:
+
+1. PLAY ARENA
+   - Quick Match.
+   - Start a match quickly using the selected configuration.
+   - Enter the matchmaking/configuration screen.
+
+2. MODES & MAPS
+   - Browse all game modes.
+   - Browse all eight maps.
+   - Select the game mode.
+   - Select the arena.
+   - Configure match settings.
+   - Preview the selected map.
+   - Launch the match.
+
+3. PRACTICE
+   - Enter practice mode.
+   - Practice movement, aiming, shooting, and targeting.
+   - Access training drills.
+
+4. LOADOUT
+   - Select primary energy device.
+   - Select secondary energy device.
+   - Equip weapon/device skins.
+   - View device statistics.
+
+5. LOCKER
+   - View unlocked cosmetics.
+   - Equip characters, outfits, colors, gloves, accessories, emotes, poses, banners, avatars, titles, badges, and device skins.
+
+6. SHOP
+   - Browse cosmetic items.
+   - Display prices in credits.
+   - Display rarity.
+   - Purchase items using credits.
+   - Equip purchased items.
+   - Show insufficient-credit messages.
+
+7. PROFILE
+   - Username.
+   - Player level.
+   - XP.
+   - Credits.
+   - Match history.
+   - Wins and losses.
+   - Total eliminations/tags.
+   - Accuracy.
+   - Objectives completed.
+   - Favorite game mode.
+   - Equipped cosmetics.
+
+8. CHALLENGES
+   - Daily challenges.
+   - Weekly challenges.
+   - Seasonal challenges.
+   - Challenge progress.
+   - XP rewards.
+   - Credit rewards.
+   - Claim reward functionality.
+
+9. LEADERBOARDS
+   - Arena leaderboard.
+   - Player rankings.
+   - Search players.
+   - Display competitive statistics.
+
+10. FRIENDS & PARTY
+    - Friends list.
+    - Online/offline/in-match status.
+    - Add friends.
+    - Remove friends.
+    - Create a party.
+    - Invite friends.
+    - Accept/reject invitations.
+    - Kick party members.
+    - Leave party.
+    - Switch team preference.
+    - Party chat.
+    - Join a friend's match where supported.
+
+11. DAILY REWARDS & SEASONAL EVENTS
+    - Daily login rewards.
+    - Seven-day reward progression.
+    - Seasonal event cards.
+    - Event descriptions.
+    - Event highlights.
+    - Claim rewards.
+
+12. REPLAY THEATRE
+    - List recorded matches.
+    - Open saved replays.
+    - Play/pause.
+    - Change replay camera.
+    - Exit replay.
+
+13. SETTINGS
+    - Full game settings and customization.
+
+All menu navigation must actually work.
+
+## 5. EIGHT ORIGINAL 3D MAPS
+
+Recreate all eight original maps with distinct environments, architecture, colors, lighting, geometry, obstacles, cover, spawn locations, and combat lanes.
+
+### MAP 1 — NEON DISTRICT
+- Futuristic metropolis.
+- Elevated cyber boulevard.
+- Skybridges.
+- Neon buildings.
+- Urban combat lanes.
+- Cyan and purple lighting.
+- Night atmosphere.
+
+### MAP 2 — FROSTBYTE
+- Arctic research facility.
+- Polar research outpost.
+- Thermal walkways.
+- Snow-covered ground.
+- Icy structures.
+- Blue and cyan lighting.
+- Snow weather.
+
+### MAP 3 — SKYPORT
+- Floating orbital platforms.
+- High-altitude docking station.
+- Suspended structures above clouds.
+- Elevated platforms.
+- Futuristic transport infrastructure.
+- Blue and amber lighting.
+
+### MAP 4 — REACTOR CORE
+- Industrial energy facility.
+- Multi-ring fusion chamber.
+- Rotating shields.
+- Reactor machinery.
+- Energy conduits.
+- Industrial structures.
+- Amber and cyan lighting.
+
+### MAP 5 — JUNGLE BASE
+- Tropical relay outpost.
+- Dense jungle surroundings.
+- Canopy structures.
+- Monoliths.
+- Military research compound.
+- Green and cyan lighting.
+- Rain atmosphere.
+
+### MAP 6 — CYBER PLAZA
+- Symmetrical holographic promenade.
+- Futuristic plaza.
+- Central fountain.
+- Neon urban architecture.
+- Open and covered combat spaces.
+- Purple and cyan lighting.
+
+### MAP 7 — CRYSTAL CANYON
+- Sunlit sandstone gorge.
+- Prismatic quartz spires.
+- Canyon formations.
+- Natural cover.
+- Crystalline structures.
+- Pink, amber, and cyan lighting.
+
+### MAP 8 — METRO STATION
+- Underground mag-rail station.
+- Subterranean concourse.
+- Ticket decks.
+- Train platforms.
+- Transit structures.
+- Fog atmosphere.
+- Blue and red lighting.
+
+Every map must:
+- Be a real 3D playable environment.
+- Have playable boundaries.
+- Have collision detection.
+- Have cover and obstacles.
+- Have spawn locations.
+- Support the game's combat systems.
+- Support objective placement.
+- Have different environmental lighting.
+- Have a working map preview.
+
+All ten game modes should be available on all eight maps.
+
+## 6. TEN COMPLETE GAME MODES
+
+Implement the following ten modes with their own rules, scoring systems, objectives, and victory conditions.
+
+### MODE 1 — FREE FOR ALL (FFA)
+- Every player competes independently.
+- Every opponent is an enemy.
+- Eliminate/tag opponents.
+- First contender to reach the score limit wins.
+- Default duration: 240 seconds.
+- Default score limit: 20.
+- Maximum players: 8.
+
+### MODE 2 — TEAM ARENA (TDM)
+- Two opposing teams.
+- Blue team and Violet team.
+- Players and bots are assigned to teams.
+- Eliminate opponents.
+- Team score increases with successful tags.
+- Highest-scoring team wins.
+- Default duration: 300 seconds.
+- Default score limit: 35.
+- Maximum players: 8.
+
+### MODE 3 — DOMINATION
+- Three control zones.
+- Alpha, Bravo, and Charlie.
+- Capture zones by entering their control areas.
+- Maintain control to generate team points.
+- Allow opponents to contest and recapture zones.
+- Display ownership and capture progress.
+- Default duration: 300 seconds.
+- Default score limit: 150.
+- Maximum players: 8.
+
+### MODE 4 — HARDPOINT
+- One active energy-control zone.
+- The active hill moves around the arena every 40 seconds.
+- Teams must enter and control the zone.
+- Holding the objective generates points.
+- Opposing players can contest it.
+- Display active location and countdown.
+- Default duration: 300 seconds.
+- Default score limit: 120.
+- Maximum players: 8.
+
+### MODE 5 — TAG CONFIRMED
+- Free-for-all token collection.
+- Opponents drop energy tokens when tagged.
+- Amber tokens score points.
+- Cyan tokens deny opponents' tokens.
+- Players must physically collect the tokens.
+- Default duration: 240 seconds.
+- Default score limit: 25.
+- Maximum players: 8.
+
+### MODE 6 — CAPTURE THE FLAG (CTF)
+- Two opposing teams.
+- Each team has a flag/base.
+- Enter the enemy base.
+- Capture the enemy energy flag.
+- Carry the flag back to the home pedestal.
+- Score by successfully returning the enemy flag.
+- Implement flag pickup, carrying, dropping, returning, and scoring.
+- Default duration: 300 seconds.
+- Default score limit: 3 captures.
+- Maximum players: 8.
+
+### MODE 7 — TEAM TAG CONFIRMED
+- Team-based token warfare.
+- Eliminate opponents to drop tokens.
+- Collect opponent tokens to score.
+- Recover teammate tokens to deny enemy scoring.
+- Track team token scores.
+- Default duration: 300 seconds.
+- Default score limit: 35.
+- Maximum players: 8.
+
+### MODE 8 — 2V2 ARENA
+- Two teams.
+- Two players/bots per team.
+- Compact tactical engagement lanes.
+- Fast competitive rounds.
+- Limited combat space.
+- Team-based scoring.
+- Default duration: 180 seconds.
+- Default score limit: 15.
+- Maximum players: 4.
+
+### MODE 9 — ENERGY CHALLENGE (GUNGAME)
+- Six-stage energy device progression.
+- Start with the first energy device.
+- Every successful tag advances the player to the next device.
+- Progress through all six devices.
+- Display current progression.
+- The first contender to complete the device progression wins.
+- Default duration: 300 seconds.
+- Default score limit: 12.
+- Maximum players: 8.
+
+### MODE 10 — PRACTICE MODE
+- Solo warm-up.
+- Optional AI practice bots.
+- Moving holographic targets.
+- Aim and accuracy training.
+- Movement training.
+- Shooting practice.
+- Device testing.
+- No competitive pressure.
+- Default duration: 600 seconds.
+- Maximum players: 6.
+
+## 7. SIX ORIGINAL ENERGY DEVICES
+
+Implement six distinct fictional energy weapons.
+
+Each device must have:
+- A unique 3D model.
+- Unique energy color.
+- Unique firing animation.
+- Unique sound effect.
+- Unique recoil.
+- Unique firing behavior.
+- Unique damage.
+- Unique firing rate.
+- Unique range.
+- Unique ammunition capacity.
+- Unique recharge duration.
+- Aiming/ADS support.
+- Device switching.
+- Inspection animation.
+- Recharge animation.
+- Projectile or beam effects.
+- Hit feedback.
+
+### DEVICE 1 — PULSE EMITTER
+Role: Balanced Auto Carbine.
+
+- Fire mode: Automatic.
+- Damage: 22.
+- Fire rate: 9.5.
+- Spread: 0.018.
+- ADS spread: 0.004.
+- Range: 110.
+- Capacity: 28.
+- Recharge: 1.35 seconds.
+- ADS FOV: 56.
+- Beam color: Cyan (#38bdf8).
+
+### DEVICE 2 — BURST TAGGER
+Role: 3-Round Tri-Pulse Tactical.
+
+- Fire mode: Three-round burst.
+- Damage: 19.
+- Fire rate: 3.4.
+- Burst count: 3.
+- Spread: 0.012.
+- ADS spread: 0.002.
+- Range: 120.
+- Capacity: 24.
+- Recharge: 1.4 seconds.
+- ADS FOV: 52.
+- Beam color: Purple (#a855f7).
+
+### DEVICE 3 — BEAM CASTER
+Role: Continuous Focused Photon Stream.
+
+- Fire mode: Continuous beam.
+- Damage: 14.
+- Fire rate: 15.
+- Spread: 0.005.
+- ADS spread: 0.001.
+- Range: 95.
+- Capacity: 45.
+- Recharge: 1.6 seconds.
+- ADS FOV: 58.
+- Beam color: Teal (#22d3ee).
+
+### DEVICE 4 — PRECISION TAGGER
+Full name: Precision Light Tagger.
+
+Role: High-Focus Long-Range Prism.
+
+- Fire mode: Semi-automatic.
+- Damage: 68.
+- Fire rate: 1.5.
+- Spread: 0.025.
+- ADS spread: 0.0005.
+- Range: 180.
+- Capacity: 8.
+- Recharge: 1.8 seconds.
+- ADS FOV: 36.
+- Beam color: Amber (#f59e0b).
+
+### DEVICE 5 — WIDEWAVE TAGGER
+Role: Close-Quarters Scatter Arc.
+
+- Fire mode: Spread.
+- Damage: 14 per pellet.
+- Fire rate: 1.45.
+- Pellet count: 7.
+- Spread: 0.068.
+- ADS spread: 0.044.
+- Range: 42.
+- Capacity: 10.
+- Recharge: 1.65 seconds.
+- ADS FOV: 62.
+- Beam color: Magenta (#ec4899).
+
+### DEVICE 6 — RAPID PULSE
+Full name: Rapid Pulse Device.
+
+Role: High-Cadence Arena Micro-Emitter.
+
+- Fire mode: Automatic.
+- Damage: 15.
+- Fire rate: 14.5.
+- Spread: 0.026.
+- ADS spread: 0.009.
+- Range: 80.
+- Capacity: 36.
+- Recharge: 1.15 seconds.
+- ADS FOV: 60.
+- Beam color: Emerald (#34d399).
+
+Keep these device statistics consistent across the loadout, gameplay, and device selection screens.
+
+## 8. FIRST-PERSON GAMEPLAY AND PLAYER MOVEMENT
+
+Implement a complete first-person controller.
+
+Movement:
+- Walk forward.
+- Walk backward.
+- Move left and right.
+- Sprint.
+- Jump.
+- Crouch.
+- Tactical slide.
+- Air movement.
+- Strafe movement.
+- Collision detection.
+- Gravity.
+- Ground detection.
+- Movement acceleration and deceleration.
+
+Combat:
+- First-person aiming.
+- Mouse-look camera.
+- Crosshair targeting.
+- Fire and hold-to-fire.
+- ADS / scope.
+- Semi-auto firing.
+- Automatic firing.
+- Burst firing.
+- Scatter firing.
+- Weapon/device switching.
+- Reload/recharge.
+- Weapon inspection.
+- Recoil.
+- Bullet/beam spread.
+- Headshot detection.
+- Hit markers.
+- Damage indicators.
+- Kill confirmation.
+- Elimination effects.
+
+Add polished first-person animations:
+- Weapon sway.
+- View bobbing.
+- Recoil kick.
+- ADS positioning.
+- Recharge movement.
+- Weapon inspection spin.
+- Sprint movement.
+- Jump movement.
+- Slide camera behavior.
+
+## 9. PLAYER CONTROLS
+
+Default desktop controls:
+
+- W: Move forward.
+- S: Move backward.
+- A: Move left.
+- D: Move right.
+- Space: Jump.
+- Shift: Sprint.
+- Ctrl: Crouch.
+- C: Slide.
+- Left Mouse Button: Fire / Energy Tag.
+- Right Mouse Button: Aim / ADS.
+- R: Recharge device.
+- 1: Select primary device.
+- 2: Select secondary device.
+- E: Interact.
+- X: Inspect device.
+- Enter: Quick chat.
+- Escape: Pause menu.
+- Tab: Scoreboard.
+
+Support customizable key bindings.
+
+Allow players to save multiple control presets:
+- Default.
+- Custom 1.
+- Custom 2.
+
+Include reset-to-default functionality.
+
+## 10. INTELLIGENT AI BOT SYSTEM
+
+Create functional local AI bots.
+
+Bots should:
+- Spawn at valid spawn locations.
+- Move around the map.
+- Navigate obstacles.
+- Avoid walls.
+- Detect opponents.
+- Identify enemies and teammates.
+- Track player positions.
+- Aim at targets.
+- Fire energy devices.
+- Reload/recharge.
+- Take cover.
+- Strafe during combat.
+- Pursue enemies.
+- Retreat when necessary.
+- Capture objectives.
+- Collect tokens.
+- Capture flags.
+- Contest hardpoints.
+- Respawn after elimination.
+- Maintain score and statistics.
+
+Include multiple bot skill levels:
+- Easy.
+- Normal.
+- Hard.
+- Expert.
+
+Bots should not stand still or behave like simple stationary targets during competitive matches.
+
+Use different tactical behaviors depending on the game mode.
+
+For example:
+- Domination bots prioritize control zones.
+- CTF bots defend and attack flag bases.
+- Hardpoint bots prioritize the active hill.
+- Tag Confirmed bots collect dropped tokens.
+- Team Arena bots work with teammates.
+- Practice bots provide optional training opponents.
+
+The local matchmaking system should fill the remaining available player slots with bots.
+
+Display a clear local/offline match status instead of pretending remote players have joined.
+
+## 11. MATCH CONFIGURATION AND MATCHMAKING
+
+Create a match configuration screen with:
+
+- Game mode selection.
+- Map selection.
+- Selected map preview.
+- Weather selection.
+- Match duration.
+- Score limit.
+- Maximum player count.
+- Bot difficulty.
+- Bot count.
+- Player team preference.
+- Team balancing.
+- Private/local room configuration where supported.
+- Optional room name.
+- Optional room password.
+- Matchmaking lobby.
+- Launch Match button.
+- Cancel Lobby button.
+
+Allow the user to start matches immediately.
+
+Use the selected configuration when creating the match.
+
+## 12. TRAINING ACADEMY
+
+Implement a dedicated Training Academy with six drills.
+
+### Drill 1 — Aim Tracking
+Focus: Smoothness and ADS.
+
+Track continuously gliding holographic drones across medium-range lanes.
+
+Goal: 20 successful targets.
+
+### Drill 2 — Target Switching
+Focus: Flick and acquisition.
+
+Snap between multiple target orbs appearing in different positions and elevations.
+
+Goal: 25 targets.
+
+### Drill 3 — Movement Flow
+Focus: Strafe and sprint.
+
+Clear sequential speed gates while maintaining tagging accuracy.
+
+Goal: 15.
+
+### Drill 4 — Jump Timing
+Focus: Aerial precision.
+
+Hit elevated drone targets while jumping across tiered platforms.
+
+Goal: 15.
+
+### Drill 5 — Slide Control
+Focus: Momentum tagging.
+
+Slide under low barriers while tagging pop-up targets.
+
+Goal: 15.
+
+### Drill 6 — Reaction Time
+Focus: Reflex speed.
+
+React to sudden signal targets and calculate average reaction time in milliseconds.
+
+Goal: 15.
+
+Academy requirements:
+- Individual drill selection.
+- Live performance telemetry.
+- Reaction-time measurements.
+- Accuracy calculations.
+- Target hit counters.
+- Drill completion status.
+- Zero-cooldown target respawning.
+- Training statistics.
+- Restart drill.
+- Return to menu.
+
+## 13. PLAYER HUD AND IN-GAME INTERFACE
+
+Create a complete FPS HUD.
+
+Display:
+- Crosshair.
+- Health/vitals.
+- Active device.
+- Ammunition.
+- Recharge progress.
+- Secondary device.
+- Current score.
+- Team score.
+- Match timer.
+- Objective status.
+- Capture progress.
+- Kill feed.
+- Damage indicators.
+- Hit markers.
+- Elimination notifications.
+- Player status.
+- FPS counter (optional).
+- Team information.
+- Leaderboard/scoreboard.
+
+Make the HUD readable and visually attractive without blocking gameplay.
+
+Support configurable HUD clusters:
+1. Vitals.
+2. Device.
+3. Objective.
+4. Killfeed.
+5. Scoreboard.
+
+Allow each cluster to be:
+- Moved.
+- Resized.
+- Scaled.
+- Hidden or shown.
+
+Include a Reset HUD Studio button.
+
+## 14. CHARACTER CUSTOMIZATION AND COSMETICS
+
+Create a fully functional customization system.
+
+### Characters
+- Vanguard Striker.
+- Spectre Runner.
+- Aegis Sentinel.
+- Nova Prism.
+
+### Outfits
+- Carbon Matrix.
+- Cobalt Aero.
+- Eclipse Violet.
+
+### Energy Colors
+- Electric Cyan.
+- Ultraviolet.
+- Solar Amber.
+- Bio Emerald.
+
+### Gloves
+- Tactical Grip.
+- Flux Conductors.
+- Apex Goldweave.
+
+### Accessories
+- Clean Profile.
+- Aero Antenna Fin.
+- Prism Halo Array.
+
+### Device Skins
+- Factory Cyan.
+- Nebula Shift.
+- Ultraviolet Standard.
+- Cryo Cobalt.
+- Teal Emitter.
+- Helios Core.
+- Prism Amber.
+- Obsidian Horizon.
+- Magenta Arc.
+- Emerald Pulse.
+
+### Emotes
+- Arena Salute.
+- Emitter Flourish.
+
+### Victory Poses
+- Apex Stance.
+- Zero-G Levitation.
+
+### Banners
+- Cyber Gridline.
+- Polar Aurora.
+
+### Avatars
+- Pulse Core.
+- Prism Wing.
+
+### Titles
+- Arena Contender.
+- Photon Ace.
+- Grid Sovereign.
+
+### Badges
+- Spark Badge.
+- Hyperion Star.
+
+### Bundle
+Aurora Vanguard Bundle:
+- Spectre Runner.
+- Flux Conductors.
+- Nebula Shift.
+- Polar Aurora.
+
+Implement:
+- Item previews.
+- Item categories.
+- Rarity labels.
+- Prices.
+- Ownership status.
+- Purchase buttons.
+- Equip/unequip actions.
+- Equipped-item indicators.
+- Credit balance.
+- Purchase confirmation.
+- Persistent cosmetic ownership.
+
+Cosmetics should affect appearance and not secretly change competitive weapon damage.
+
+## 15. PLAYER PROGRESSION AND PROFILE
+
+Create a complete player progression system.
+
+Default profile:
+- Username: ArenaContender.
+- Level: 1.
+- XP: 0.
+- Credits: 650.
+- Primary device: Pulse Emitter.
+- Secondary device: Precision Tagger.
+- Character: Vanguard Striker.
+
+Track:
+- Total matches.
+- Wins.
+- Losses.
+- Total tags.
+- Total shots fired.
+- Total shots hit.
+- Accuracy.
+- Total objectives.
+- Total slides.
+- Total score.
+- Favorite mode.
+- Daily streak.
+- Match history.
+
+Implement:
+- XP rewards.
+- Player leveling.
+- Credit rewards.
+- Level-up notifications.
+- Cosmetic unlocks.
+- Achievement rewards.
+- Persistent profile saving.
+
+## 16. CHALLENGES AND ACHIEVEMENTS
+
+Implement these challenges:
+
+### Daily
+1. First Spark:
+   Tag 15 opponents.
+   Reward: 250 XP and 120 credits.
+
+2. Momentum Slide:
+   Perform 20 tactical slides.
+   Reward: 200 XP and 90 credits.
+
+3. Objective Focus:
+   Complete 5 objectives or token confirms.
+   Reward: 300 XP and 150 credits.
+
+### Weekly
+4. Arena Dominator:
+   Win 5 matches.
+   Reward: 900 XP and 400 credits.
+
+5. Centurion Tagger:
+   Reach 75 total tags.
+   Reward: 1100 XP and 500 credits.
+
+### Seasonal
+6. Season 1: Neon Surge:
+   Complete 20 matches.
+   Reward: 2500 XP and 1200 credits.
+
+Implement four achievements:
+
+1. Entered the Grid:
+   Complete your first match.
+   Reward: 100 credits.
+
+2. Own the Game:
+   Win your first match.
+   Reward: 150 credits.
+
+3. Laser Precision:
+   Finish a match with at least 45% accuracy and 5 or more tags.
+   Reward: 250 credits.
+
+4. Style Architect:
+   Unlock three cosmetic items.
+   Reward: 200 credits.
+
+Include:
+- Locked/unlocked states.
+- Progress bars.
+- Reward claiming.
+- Achievement notifications.
+- Persistent progress.
+
+## 17. SEVEN-DAY DAILY REWARD SYSTEM
+
+Implement daily rewards:
+
+Day 1: 150 credits + 100 XP.
+
+Day 2: 200 credits + 150 XP.
+
+Day 3: 250 credits + 250 XP.
+
+Day 4: 300 credits + 200 XP.
+
+Day 5: 400 credits + 300 XP.
+
+Day 6: 500 credits + 400 XP.
+
+Day 7: 750 credits + 600 XP.
+
+Include:
+- Daily streak tracking.
+- Claim reward button.
+- Claimed/unclaimed indicators.
+- Prevent repeated claims on the same day.
+- Save reward history.
+
+## 18. SEASONAL EVENTS
+
+Include:
+
+### Season 01: Neon Surge
+- Arena Evolution dynamic barriers.
+- Eight full 3D combat zones.
+- Aurora Vanguard cosmetic collection.
+- Energy Challenge progression.
+- Training Academy.
+- Replay Theatre.
+- Rain, snow, fog, and night variations.
+
+### Academy Mastery Spotlight
+- Aim tracking.
+- Flick switching.
+- Jump timing.
+- Slide control.
+- Reaction-time telemetry.
+- Zero-cooldown target respawning.
+- Custom HUD Studio.
+- Keybind preset testing.
+
+Display these as seasonal event cards in the main menu.
+
+## 19. FRIENDS, PARTY AND LEADERBOARD
+
+Create local functional social systems.
+
+Friends should display:
+- Username.
+- Level.
+- Avatar.
+- Online status.
+- In-match status.
+- Offline status.
+- Team preference.
+- Party membership.
+
+Implement:
+- Add/remove friends.
+- Party creation.
+- Party invites.
+- Member management.
+- Kick member.
+- Leave party.
+- Team switching.
+- Party chat.
+
+Leaderboard:
+- Ranking.
+- Username.
+- Level.
+- Wins.
+- Tags.
+- Score.
+- Search.
+- Sorting.
+
+If real networking is unavailable, use a clearly labeled local simulation with sample records and functional local state. Never claim that real online players or servers are connected.
+
+## 20. REPLAY THEATRE
+
+Implement a replay recording and playback system.
+
+Record:
+- Player movement.
+- Player position.
+- Camera position.
+- Shooting events.
+- Hit events.
+- Eliminations.
+- Match score.
+- Objective events.
+- Match duration.
+
+Replay controls:
+- Play.
+- Pause.
+- Resume.
+- Change camera mode.
+- Exit replay.
+- Select saved replay.
+
+Store the latest five replays locally.
+
+Replays should be generated from actual gameplay events, not static sample videos.
+
+## 21. COMPLETE SETTINGS SYSTEM
+
+Create an Arena Settings & Controls screen with eight tabs.
+
+### A. KEYBIND EDITOR
+- Default preset.
+- Custom 1.
+- Custom 2.
+- Change key bindings.
+- Detect conflicting bindings.
+- Reset to defaults.
+- Save settings.
+
+### B. CROSSHAIR EDITOR
+- Crosshair style.
+- Size.
+- Thickness.
+- Gap.
+- Center dot.
+- Outline.
+- Color.
+- Opacity.
+- Dynamic crosshair behavior.
+- Live preview.
+
+Default crosshair:
+- Style: Cross.
+- Size: 10.
+- Thickness: 2.
+- Gap: 5.
+- Center dot enabled.
+- Outline enabled.
+- Cyan color.
+- Opacity: 0.92.
+- Dynamic: Enabled.
+
+### C. GRAPHICS
+- Quality: Low, Medium, High, Ultra.
+- Render scale.
+- Dynamic shadows.
+- Anti-aliasing.
+- Effects quality.
+- Texture quality.
+- FPS limit.
+
+FPS options:
+- Unlimited.
+- 30.
+- 60.
+- 120.
+- 144.
+
+### D. CAMERA & SENSITIVITY
+- FOV: 60–110.
+- Mouse sensitivity: 0.2–3.
+- ADS sensitivity multiplier: 0.2–1.5.
+- Camera shake: 0–1.5.
+- Invert Y-axis.
+
+Default FOV: 78.
+Default sensitivity: 1.
+Default ADS sensitivity: 0.65.
+Default camera shake: 1.
+
+### E. AUDIO
+- Master volume.
+- Menu music volume.
+- UI volume.
+- SFX and energy-device volume.
+- Ambient volume.
+
+Defaults:
+- Master: 75%.
+- Music: 40%.
+- UI: 70%.
+- SFX: 85%.
+- Ambient: 45%.
+
+### F. GAMEPLAY & ACCESSIBILITY
+- Hold/toggle aiming.
+- Hit feedback.
+- Damage indicators.
+- FPS counter.
+- Subtitles.
+- Arena Evolution toggle.
+- Colorblind mode.
+- UI scaling.
+- Reduced particle effects.
+
+### G. HUD STUDIO
+- Adjust vitals cluster.
+- Adjust device cluster.
+- Adjust objective cluster.
+- Adjust killfeed cluster.
+- Adjust scoreboard cluster.
+- Position offsets.
+- Scale.
+- Visibility.
+- Reset HUD.
+
+### H. MOBILE LAYOUT
+- Mobile controls enable/disable/auto.
+- Virtual joystick.
+- Fire button.
+- Aim button.
+- Jump button.
+- Sprint button.
+- Crouch button.
+- Reload button.
+- Weapon switch button.
+- Position adjustment.
+- Size adjustment.
+- Opacity adjustment.
+
+Save all settings persistently.
+
+## 22. MOBILE SUPPORT
+
+The game must support both desktop and mobile browsers.
+
+Desktop:
+- Keyboard and mouse.
+- Pointer-lock camera.
+- Responsive menu.
+- Fullscreen support.
+
+Mobile:
+- Touch joystick.
+- Touch aiming.
+- Fire button.
+- ADS button.
+- Jump.
+- Sprint.
+- Crouch.
+- Slide.
+- Reload.
+- Device switching.
+- Responsive HUD.
+
+Make mobile controls adjustable through Mobile Layout settings.
+
+Prevent accidental page scrolling while actively playing.
+
+## 23. WEATHER AND ARENA EVOLUTION
+
+Include environmental variations:
+- Clear night.
+- Clear day.
+- Rain.
+- Snow.
+- Fog.
+
+Weather should affect the visual atmosphere of the selected map.
+
+Arena Evolution should support:
+- Dynamic barriers.
+- Moving or changing arena elements.
+- Animated energy structures.
+- Environmental visual effects.
+
+These features must work within the actual 3D game world.
+
+## 24. GAME AUDIO AND VISUAL EFFECTS
+
+Create sound effects for:
+- Firing.
+- Recharging.
+- Hit confirmation.
+- Headshots.
+- Eliminations.
+- UI clicks.
+- Menu interactions.
+- Objective captures.
+- Match victory.
+- Match defeat.
+- Environmental ambience.
+
+Create visual effects for:
+- Energy beams.
+- Projectile trails.
+- Muzzle flashes.
+- Hit particles.
+- Wall impacts.
+- Elimination effects.
+- Energy tokens.
+- Capture zones.
+- Flag effects.
+- Recharge effects.
+- Neon lighting.
+- Explosions or energy bursts.
+
+Use procedural or original sound effects where necessary.
+
+## 25. MATCH PAUSE, RESULTS AND SCOREBOARD
+
+During a match:
+- Escape opens the pause menu.
+- Resume Match.
+- Restart Match.
+- Settings & Keybinds.
+- End Match & View Results.
+- Return to Main Menu.
+
+The scoreboard must show:
+- Player name.
+- Team.
+- Score.
+- Tags.
+- Deaths/tagged count.
+- Objectives.
+- Device.
+- Player ranking.
+
+Match results must show:
+- Game mode.
+- Map.
+- Match duration.
+- Winning team/player.
+- Player rank.
+- Player tags.
+- Times tagged.
+- Objectives.
+- Accuracy.
+- Shots fired.
+- Shots hit.
+- MVP.
+- XP earned.
+- Credits earned.
+- Level-up information.
+- Challenge updates.
+- Replay availability.
+
+Include:
+- Play Again.
+- Watch Replay.
+- Return to Main Menu.
+
+## 26. TECHNICAL REQUIREMENTS
+
+Build the game using a clean and maintainable architecture inside the single HTML document.
+
+Separate the internal logic into organized modules or classes for:
+- Main application.
+- Menu navigation.
+- 3D renderer.
+- World/map management.
+- Player controller.
+- Camera controller.
+- Energy devices.
+- Combat and hit detection.
+- Bot AI.
+- Match manager.
+- Game mode manager.
+- Objective manager.
+- HUD.
+- Audio manager.
+- Settings manager.
+- Profile/progression.
+- Cosmetics/shop.
+- Friends/party.
+- Replay system.
+- Mobile controls.
+- Local storage.
+
+Technical requirements:
+- Stable animation loop.
+- Delta-time-based movement.
+- Efficient 3D rendering.
+- Proper collision detection.
+- Reliable projectile/beam hit detection.
+- Valid spawn points.
+- Consistent game state.
+- Proper match reset.
+- No duplicate event listeners.
+- No memory leaks.
+- No console errors.
+- No broken imports.
+- No undefined functions.
+- No missing component references.
+- No nonfunctional buttons.
+- Persistent settings and profile data.
+- Correct scoring for every mode.
+
+## 27. GAMEPLAY QUALITY REQUIREMENTS
+
+The game must feel like a real first-person shooter.
+
+Prioritize:
+1. Smooth movement.
+2. Accurate mouse aiming.
+3. Responsive firing.
+4. Distinct weapon behavior.
+5. Intelligent bots.
+6. Functional map collision.
+7. Fair spawning.
+8. Accurate scoring.
+9. Functional objectives.
+10. Polished HUD.
+11. Good performance.
+12. Complete menu functionality.
+
+Do not simplify the game into a 2D top-down shooter.
+
+Do not replace the 3D world with static images.
+
+Do not make bots stationary.
+
+Do not use fake gameplay statistics.
+
+Do not make the game modes identical.
+
+Do not leave the replay, shop, progression, or settings as decorative interfaces.
+
+## 28. FINAL TESTING CHECKLIST
+
+Before delivering the finished HTML file, verify:
+
+- The HTML launches successfully.
+- The main menu works.
+- All navigation buttons work.
+- All eight maps are selectable.
+- All ten game modes are selectable.
+- All six energy devices work.
+- Both device slots work.
+- Player movement works.
+- Mouse aiming works.
+- Shooting works.
+- ADS works.
+- Recharge works.
+- Jumping and sliding work.
+- Bots spawn and fight.
+- Team assignment works.
+- Objectives work.
+- Tokens work.
+- Flags work.
+- Score limits work.
+- Match timers work.
+- Match completion works.
+- Results are calculated correctly.
+- Replay recording and playback work.
+- Settings save correctly.
+- Keybind customization works.
+- HUD customization works.
+- Shop purchases work.
+- Cosmetics can be equipped.
+- XP and credits update.
+- Challenges progress.
+- Daily rewards work.
+- Profile data persists.
+- Friends and party controls work locally.
+- Mobile controls work.
+- No critical errors occur.
+
+## 29. FINAL DELIVERY INSTRUCTION
+
+Recreate SHOT ARENA as faithfully and completely as possible.
+
+The final result must be a premium, playable, futuristic 3D FPS game containing the entire feature set described above.
+
+**Do not respond with an explanation, plan, or partial implementation.**
+
+**Generate the complete, working, single-file HTML source code.**
+
+The final code must be ready to save as `SHOT ARENA.html` and open in a modern web browser.
