@@ -1,0 +1,268 @@
+PROJECT: ELITE GAMES – ULTIMATE GAMING UNIVERSE
+Act as a world-class UI/UX designer, senior frontend developer, gaming website architect, and professional web animation specialist.
+Your task is to build a complete, premium-quality, futuristic gaming website named ELITE GAMES – ULTIMATE GAMING UNIVERSE.
+I want a professional gaming platform where I can upload and showcase my 4 existing games. The website must look like a combination of a premium AAA gaming launcher, a modern gaming portal, and a futuristic cyberpunk interface.
+IMPORTANT: Do not create a basic gaming website, simple template, or ordinary game collection page. Build a visually impressive, polished, immersive, and fully functional gaming platform.
+1. MOST IMPORTANT REQUIREMENT – EXISTING GAMES
+I will provide 4 existing game files.
+You must:
+Integrate all 4 provided games into the website.
+Preserve each game's original gameplay, mechanics, controls, graphics, sounds, and functionality.
+Do not redesign, rewrite, simplify, or modify the actual game logic.
+Do not replace my games with demo games or sample games.
+Do not create fake game previews that do not lead to the actual games.
+Every Play Now button must launch its corresponding original game correctly.
+Make sure all 4 games work properly after integration.
+Create a dedicated game details page or game-launching experience for every game.
+If a game is provided as an HTML file, integrate it using a suitable isolated iframe or another reliable approach without breaking its original functionality.
+2. VISUAL DESIGN AND BRAND IDENTITY
+Website Name: ELITE GAMES
+Tagline: PLAY BEYOND LIMITS.
+Design direction:
+Premium AAA gaming launcher.
+Futuristic cyberpunk atmosphere.
+Modern glassmorphism.
+Cinematic gaming visuals.
+Professional dark interface.
+Smooth and immersive user experience.
+COLOR PALETTE:
+Primary Background: #080B16
+Secondary Background: #10172A
+Card Background: #151B32
+Electric Blue: #287BFF
+Neon Purple: #9B5CFF
+Cyber Cyan: #00E5FF
+Main Text: #FFFFFF
+Secondary Text: #A5B4CF
+Use these colors consistently.
+Avoid excessive glowing effects, unnecessary gradients, and cluttered layouts.
+3. NAVIGATION BAR
+Create a premium sticky navigation bar.
+Include:
+ELITE GAMES logo.
+Home.
+All Games.
+Categories.
+Leaderboard.
+Achievements.
+About Us.
+Search icon.
+User Profile icon.
+Requirements:
+Smooth hover animations.
+Active navigation indicators.
+Responsive mobile navigation.
+Transparent glass effect.
+Navigation should remain accessible while scrolling.
+4. CINEMATIC HERO SECTION
+Create an impressive full-width cinematic hero section.
+Requirements:
+Large gaming artwork background.
+Attractive headline: ENTER THE GAMING UNIVERSE.
+Short engaging description.
+Featured game title.
+PLAY NOW button.
+EXPLORE GAMES button.
+Animated background particles.
+Subtle parallax movement.
+Smooth transitions between featured games.
+Allow the featured game to rotate automatically, but provide manual navigation controls.
+Use high-quality gaming visuals and maintain excellent text readability.
+5. FEATURED GAMES SECTION
+Create an attractive featured games section.
+Display selected games using premium gaming cards.
+Every card must contain:
+High-quality game thumbnail.
+Game title.
+Game category.
+Short description.
+PLAY NOW button.
+Game details button.
+Hover animation.
+Subtle 3D tilt effect.
+Animated border highlights.
+When hovering over a card, slightly zoom the thumbnail and reveal additional game information.
+6. ALL GAMES LIBRARY – FOUR GAMES
+Create a dedicated All Games section where all 4 uploaded games are displayed.
+Include:
+Responsive game grid.
+Search functionality.
+Category filters.
+Sorting options.
+Game thumbnails.
+Game descriptions.
+Play Now buttons.
+Possible categories:
+Action.
+Adventure.
+Racing.
+Puzzle.
+Strategy.
+Arcade.
+Only display categories that are relevant to the uploaded games.
+The search and filter features must actually work.
+Do not add fake games just to fill empty spaces.
+7. INDIVIDUAL GAME DETAILS AND LAUNCHING
+Every game should have its own dedicated details experience.
+Include:
+Large game artwork.
+Game title.
+Game description.
+Category.
+Instructions and controls.
+PLAY NOW button.
+Back to Games button.
+When PLAY NOW is clicked:
+Launch the correct game.
+Preserve its original functionality.
+Provide a clean gaming experience.
+Include a fullscreen option wherever supported.
+Provide an easy way to return to the main website.
+Never allow one game's controls or scripts to interfere with another game.
+8. LEADERBOARD SYSTEM
+Create a professional leaderboard interface.
+Include:
+Top 3 players.
+Player ranking.
+Player names.
+Profile avatars.
+Total scores.
+Wins.
+Weekly rankings.
+All-time rankings.
+Important:
+Implement real score storage and retrieval wherever technically possible.
+If there is no backend, use localStorage for a clearly labelled local leaderboard.
+Do not display fabricated online player statistics or pretend that local scores are global rankings.
+Keep the architecture ready for future backend integration.
+9. ACHIEVEMENTS AND BADGES
+Create an achievement system.
+Include example achievements:
+First Victory.
+Gaming Beginner.
+High Scorer.
+Master Player.
+Perfect Run.
+Gaming Champion.
+Requirements:
+Achievement cards.
+Locked and unlocked states.
+Achievement descriptions.
+Progress indicators.
+Save progress locally.
+Achievements should be connected to actual game progress wherever integration permits. Do not award achievements randomly.
+10. GAMING STATISTICS
+Create an attractive gaming dashboard.
+Display:
+Total games available.
+Games played.
+Total playtime.
+Personal best scores.
+Achievements unlocked.
+Use actual locally available data.
+If a statistic cannot be calculated, show an appropriate empty state instead of inventing numbers.
+11. RECENTLY PLAYED
+Create a Recently Played section.
+Requirements:
+Remember recently opened games.
+Display the last played games.
+Show game thumbnails.
+Provide a Continue Playing button.
+Store recent game information using localStorage.
+Make sure this feature works after refreshing the page.
+12. SEARCH EXPERIENCE
+Create a modern search interface.
+Requirements:
+Search games by name.
+Search by category.
+Instant search suggestions.
+Keyboard-friendly navigation.
+Clear search option.
+Attractive no-results screen.
+13. ABOUT US AND FOOTER
+Create a professional About Us section.
+Introduce ELITE GAMES as a gaming platform designed to bring different gaming experiences together in one place.
+Footer should include:
+ELITE GAMES logo.
+Tagline: PLAY BEYOND LIMITS.
+Quick navigation links.
+Available games.
+About Us.
+Contact section.
+Copyright information.
+Do not invent social media profiles, contact details, or external links.
+14. ANIMATIONS AND INTERACTIONS
+The website must feel alive and interactive.
+Implement:
+Smooth page transitions.
+Scroll reveal animations.
+Premium loading animation.
+Animated hero backgrounds.
+Subtle particle effects.
+3D game card hover effects.
+Neon button interactions.
+Smooth scrolling.
+Animated counters.
+Micro-interactions.
+Elegant modal transitions.
+Animations must be optimized and should never make the website laggy.
+Respect reduced-motion accessibility settings.
+15. RESPONSIVE DESIGN
+The website must work perfectly on:
+Desktop computers.
+Laptops.
+Tablets.
+Android phones.
+iPhones.
+Requirements:
+Responsive navigation.
+Properly adjusted game cards.
+No horizontal overflow.
+Readable text.
+Proper button sizes.
+Mobile-friendly layouts.
+Touch-friendly interactions.
+Desktop and mobile experiences should both look professionally designed.
+16. PERFORMANCE AND TECHNICAL REQUIREMENTS
+Use clean, structured, maintainable code.
+Optimize images and assets.
+Avoid unnecessary external dependencies.
+Avoid unnecessary API calls.
+Keep animations lightweight.
+Ensure fast loading.
+Handle missing assets gracefully.
+Prevent JavaScript errors.
+Ensure all buttons and navigation links work.
+Avoid broken images and blank sections.
+Maintain proper browser compatibility.
+Do not require paid APIs or API keys for the core website functionality.
+17. FINAL QUALITY CHECK
+Before considering the project complete, thoroughly test:
+All 4 games launch correctly.
+All Play Now buttons work.
+Search functionality works.
+Category filters work.
+Navigation links work.
+Leaderboard behaves correctly.
+Achievements save correctly.
+Recently Played updates correctly.
+LocalStorage data persists after refresh.
+Mobile and desktop layouts work.
+No JavaScript errors.
+No broken images or missing assets.
+Fix all identified problems.
+18. FINAL INSTRUCTION
+I want the final result to look like a premium, professionally developed gaming platform, not an AI-generated template.
+Prioritize:
+Excellent UI/UX.
+High-quality visual design.
+Correct integration of my 4 original games.
+Functional navigation and interactions.
+Smooth performance.
+Responsive design.
+Maintainable architecture.
+Do not remove any requested feature to simplify development.
+If any feature requires a backend that is not available, implement the best honest local version and clearly separate it from future online functionality.
+Build the complete website, not just a design preview or static mockup.
+Make every important feature functional and verify the final result before completion.
+**i want the complete code of this website in one single html file **
