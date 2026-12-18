@@ -1,0 +1,1760 @@
+# MASTER PROMPT: RECREATE EREN SURVIVAL — COMPLETE 2D DARK FANTASY ACTION PLATFORMER
+
+## 1. YOUR ROLE
+
+Act as an elite 2D game developer, gameplay programmer, game-engine architect, animation designer, UI/UX designer, and professional game development studio.
+
+Your task is to recreate a complete, fully playable game named **EREN SURVIVAL**, based on the detailed game specifications below.
+
+This is a complete game recreation task, NOT a request to create a simple prototype, demo, or basic survival game.
+
+You must implement every gameplay system, feature, mechanic, level, enemy, boss, weapon, special power, character skin, upgrade, interface, progression system, and other feature described in this document.
+
+**MOST IMPORTANT: Do not omit, simplify, replace, or silently remove any of the specified features.**
+
+The final result must be a polished, complete, responsive, bug-free game.
+
+---
+
+# 2. CODE OUTPUT REQUIREMENTS — EXTREMELY IMPORTANT
+
+Deliver the entire game as:
+
+- ONE SINGLE HTML FILE.
+- HTML, CSS, and JavaScript must all be combined inside the same file.
+- Use a single HTML document with internal `<style>` and `<script>` sections.
+- Do not create separate CSS, JavaScript, TypeScript, React, or component files.
+- Do not require a separate backend or server.
+- Do not require API keys.
+- Do not require paid APIs.
+- Avoid external libraries and dependencies wherever possible.
+- Use HTML5 Canvas for the actual game rendering and JavaScript for the complete game engine.
+- Use localStorage for saving progress and settings.
+
+The generated HTML must work when downloaded and opened directly in a modern browser.
+
+It must also work when hosted on GitHub Pages or Netlify.
+
+Do not give pseudocode, incomplete code, sample snippets, or instructions to finish the project later.
+
+**OUTPUT THE COMPLETE RUNNABLE HTML SOURCE CODE.**
+
+---
+
+# 3. GAME IDENTITY AND CORE CONCEPT
+
+Game Name: EREN SURVIVAL
+
+Genre:
+- 2D Action Platformer
+- Dark Fantasy
+- Side-Scrolling Combat
+- Survival Shooter
+- Boss Battle
+- Character Progression
+
+Core gameplay:
+
+The player controls a mysterious warrior who must survive dangerous realms, defeat different types of enemies, collect coins, unlock weapons, improve abilities, defeat powerful bosses, and eventually conquer all ten realms.
+
+The gameplay should combine:
+
+- Fast-paced combat.
+- Platform jumping.
+- Shooting.
+- Special powers.
+- Enemy waves.
+- Boss encounters.
+- Environmental hazards.
+- Coin collection.
+- Weapon progression.
+- Character customization.
+- Difficulty selection.
+- Achievements and daily challenges.
+
+The game should feel challenging, rewarding, responsive, and progressively more difficult.
+
+---
+
+# 4. GAME VISUAL STYLE AND ART DIRECTION
+
+Maintain the original game's dark-fantasy pixel-art-inspired visual identity.
+
+Visual requirements:
+
+- Dark atmospheric environments.
+- Detailed pixel-style characters.
+- Glowing weapons and projectiles.
+- Distinct enemy appearances.
+- Large and intimidating bosses.
+- Atmospheric background gradients.
+- Parallax environmental silhouettes.
+- Animated ambient particles.
+- Glowing environmental objects.
+- Distinct visual themes for different biomes.
+
+Use a professional color palette:
+
+- Dark backgrounds: #090B10 and similar shades.
+- Amber/gold: #F59E0B.
+- Purple: #A855F7.
+- Cyan: #22D3EE.
+- Red: #F43F5E.
+- Green: #34D399.
+
+The game should maintain consistent visual quality across all ten levels.
+
+## Character animations
+
+Implement animated states for the player:
+
+1. Idle.
+2. Running.
+3. Jumping.
+4. Shooting.
+5. Sword attack.
+6. Taking damage.
+7. Dashing.
+8. Shield activation.
+9. Ultimate power activation.
+
+Characters must face the direction in which they are moving or attacking.
+
+Character skins must visibly change the actual player appearance, not just a menu icon.
+
+## Visual effects
+
+Include:
+
+- Glowing projectile effects.
+- Weapon firing effects.
+- Lightning strikes.
+- Fire explosions.
+- Shield aura.
+- Dash afterimages.
+- Damage numbers.
+- Coin collection effects.
+- Enemy death particles.
+- Boss hit effects.
+- Screen shake.
+- Hit-stop on powerful impacts.
+- Animated warning indicators.
+- Floating combat text.
+
+Particles and screen shake must be configurable through settings.
+
+---
+
+# 5. GAME WORLD AND CAMERA
+
+Use a 2D Canvas game world.
+
+Original world dimensions:
+
+- World width: 1000.
+- World height: 600.
+- Ground position: Y = 520.
+
+Create a responsive rendering system that scales the game correctly to different screen sizes while maintaining the original game proportions.
+
+Implement:
+
+- Player movement.
+- World boundaries.
+- Platform collision.
+- Ground collision.
+- Moving platforms.
+- Enemy spawning.
+- Projectile collision.
+- Environmental hazards.
+- Boss positioning.
+
+The player must not move outside the world boundaries.
+
+The environment must have depth through parallax silhouettes, ambient particles, and atmospheric backgrounds.
+
+---
+
+# 6. MAIN TITLE SCREEN
+
+Create a professional title screen.
+
+Display:
+
+**EREN SURVIVAL**
+
+Subtitle:
+
+10-Realm Dark Fantasy Action
+
+Show the player's current coin balance.
+
+Include these functional options:
+
+1. Play Level 1 / Continue.
+2. Levels (1–10).
+3. Armory & Upgrades.
+4. Challenges.
+5. Settings.
+
+The Play/Continue button should:
+
+- Start from Level 1 when no progress exists.
+- Continue from the saved checkpoint when progress exists.
+- Respect the unlocked-level progression system.
+
+Add a difficulty selector with three options:
+
+- Easy.
+- Normal.
+- Hard.
+
+Show the keyboard controls:
+
+Move: A/D or Arrow Keys  
+Jump: Space  
+Attack: F  
+Thunder: Q  
+Shield: E  
+Fire Blast: X  
+Dash: C  
+Ultimate: Z  
+Pause: Escape
+
+Use a dark, attractive, fantasy-themed interface.
+
+---
+
+# 7. PLAYER MOVEMENT AND CONTROLS
+
+Implement smooth and responsive platformer controls.
+
+## Movement
+
+- Move left.
+- Move right.
+- Jump.
+- Double jump when unlocked.
+- Shoot.
+- Use special powers.
+- Change equipped weapon.
+
+Movement specifications:
+
+- Base horizontal speed: 330.
+- Gravity: 1720.
+- Maximum falling speed: 980.
+- Normal jump velocity: -670.
+- Double-jump velocity: -610.
+- Dash horizontal velocity: 860.
+
+Include:
+
+- Coyote time.
+- Jump buffering.
+- Proper platform landing.
+- World boundary collision.
+- Ice platform sliding.
+- Moving platform support.
+- Ground detection.
+- Airborne movement.
+
+Coyote time and jump buffering should make jumping responsive and forgiving.
+
+## Keyboard controls
+
+- A / Left Arrow: Move left.
+- D / Right Arrow: Move right.
+- Space / Up Arrow / W: Jump.
+- F / J: Attack.
+- Q: Thunder.
+- E: Shield.
+- X: Fire Blast.
+- C: Dash.
+- Z: Ultimate.
+- 1: Basic Blaster.
+- 2: Laser Gun.
+- 3: Plasma Cannon.
+- 4: Energy Sword.
+- Escape: Pause.
+
+Only allow weapon selection when the weapon is unlocked.
+
+---
+
+# 8. WEAPON SYSTEM
+
+Implement four distinct weapons.
+
+### Weapon 1: Basic Blaster
+
+- Cost: 0 coins.
+- Damage: 24.
+- Cooldown: 0.16 seconds.
+- Projectile speed: 840.
+- Color: Cyan.
+- Standard projectile weapon.
+- Available from the beginning.
+
+### Weapon 2: Laser Gun
+
+- Cost: 120 coins.
+- Damage: 32.
+- Cooldown: 0.12 seconds.
+- Projectile speed: 1240.
+- Color: Yellow.
+- Piercing projectile.
+- Can hit multiple enemies.
+
+### Weapon 3: Plasma Cannon
+
+- Cost: 240 coins.
+- Damage: 62.
+- Cooldown: 0.34 seconds.
+- Projectile speed: 680.
+- Color: Purple.
+- Explosive projectile.
+- Splash radius: 72.
+- Causes area damage on impact.
+
+### Weapon 4: Energy Sword
+
+- Cost: 180 coins.
+- Damage: 78.
+- Cooldown: 0.22 seconds.
+- Close-range melee attack.
+- Green energy crescent effect.
+- Damages enemies and bosses.
+- Destroys incoming enemy projectiles within the slash area.
+- Can activate the rune switch in Level 8.
+
+All weapons must have:
+
+- Different appearances.
+- Different firing effects.
+- Different sound effects.
+- Different attack behavior.
+- Appropriate cooldowns.
+- Damage calculations.
+
+Implement a weapon selection system with keyboard shortcuts.
+
+---
+
+# 9. SPECIAL POWER SYSTEM
+
+Implement five special powers.
+
+### Q — Thunder
+
+- Base cooldown: 8 seconds.
+- Targets up to six nearest enemies within approximately 440 pixels.
+- Can also damage a nearby boss.
+- Deals 115 base damage to enemies.
+- Deals 130 base damage to bosses.
+- Stuns affected enemies.
+- If there are no eligible enemies, strike an area ahead of the player.
+- Display lightning effects and screen shake.
+
+### E — Shield
+
+- Base cooldown: 12 seconds.
+- Duration: 4 seconds.
+- Creates a protective shield around the player.
+- Blocks incoming damage during activation.
+- Show a glowing cyan shield effect.
+
+### X — Fire Blast
+
+- Base cooldown: 10 seconds.
+- Base damage: 125.
+- Projectile speed: 640.
+- Piercing projectile.
+- Splash radius: 120.
+- Creates fire and explosion effects.
+- Damages enemies in its path.
+
+### C — Dash
+
+- Base cooldown: 5 seconds.
+- Duration: 0.18 seconds.
+- Horizontal dash speed: 860.
+- Provides brief invincibility.
+- Creates purple dash afterimages.
+
+### Z — Ultimate
+
+Ultimate is controlled by an energy meter.
+
+- Maximum energy: 100.
+- Requires full energy.
+- Duration: 8 seconds.
+- Consumes all energy on activation.
+
+During Ultimate:
+
+- Movement speed increases by 25%.
+- Fire rate increases by 60%.
+- Weapon damage increases by 55%.
+- Projectiles become piercing.
+- Projectiles receive a golden visual effect.
+- Character eyes glow with the equipped skin's ultimate eye color.
+- Display an ultimate activation banner.
+- Play a special sound sequence.
+- Show a powerful visual activation effect.
+
+Energy is earned by defeating enemies.
+
+Normal enemies provide 15 energy, while giant enemies provide 24 energy.
+
+Show all special-power cooldowns in the HUD.
+
+---
+
+# 10. ENEMY SYSTEM
+
+Create eight enemy types with different appearances, movement patterns, health, and attack behavior.
+
+### 1. Basic Enemy
+
+- Size: 30 × 42.
+- HP: 38.
+- Speed: 95.
+- Damage: 22.
+- Moves toward the player.
+- Basic ground enemy.
+
+### 2. Speed Enemy
+
+- Size: 34 × 30.
+- HP: 28.
+- Speed: 185.
+- Damage: 18.
+- Moves quickly toward the player.
+
+### 3. Armoured Enemy
+
+- Size: 36 × 50.
+- HP: 110.
+- Speed: 68.
+- Damage: 30.
+- Reduces normal incoming weapon damage to approximately 65%.
+- Special attacks that bypass armour deal full damage.
+
+### 4. Flying Enemy
+
+- Size: 32 × 32.
+- HP: 46.
+- Speed: 115.
+- Damage: 20.
+- Flies above the ground.
+- Uses hovering movement.
+- Fires aimed projectiles at the player.
+- Changes vertical position with a smooth sine-wave animation.
+
+### 5. Giant Enemy
+
+- Size: 54 × 74.
+- HP: 230.
+- Speed: 58.
+- Damage: 42.
+- Large and powerful.
+- Provides increased score, energy, and coin rewards.
+
+### 6. Bomber Enemy
+
+- Size: 32 × 46.
+- HP: 34.
+- Speed: 155.
+- Damage: 38.
+- Rushes toward the player.
+- Explodes when defeated.
+- Explosion can damage nearby enemies.
+- Creates fire particles and screen shake.
+
+### 7. Necromancer
+
+- Size: 32 × 50.
+- HP: 64.
+- Speed: 78.
+- Damage: 24.
+- Hovers above the ground.
+- Maintains distance from the player.
+- Fires a three-projectile spread.
+- Can blink to another position after attacking.
+
+### 8. Mimic
+
+- Size: 34 × 36.
+- HP: 56.
+- Speed: 145.
+- Damage: 26.
+- Uses chaotic bouncing and pouncing movement.
+- Provides special coin rewards.
+
+## Enemy behavior
+
+Implement:
+
+- Enemy spawning from both sides.
+- AI movement.
+- Player tracking.
+- Enemy collision damage.
+- Enemy projectiles.
+- Hit animations.
+- Health handling.
+- Death animations.
+- Particle effects.
+- Coin drops.
+- Score rewards.
+- Combo progression.
+
+Enemies must spawn according to each level's configuration.
+
+Do not spawn all enemies simultaneously.
+
+Use the specified enemy pools and spawn intervals.
+
+---
+
+# 11. BOSS BATTLE SYSTEM
+
+Implement four unique bosses.
+
+Every boss must have:
+
+- A unique appearance.
+- A boss health bar.
+- Name and title.
+- Multiple combat phases.
+- Attack warning animations.
+- Projectile attacks.
+- Hit animations.
+- Defeat effects.
+- Boss-specific music.
+- Special rewards.
+
+### Boss 1: Shadow King
+
+Title: Sovereign of the Ash Crown
+
+- HP: 900.
+- Size: 112 × 136.
+- Primary color: Purple.
+- Secondary color: Amber.
+- Eye color: Red.
+- Coin reward: 180.
+- Score reward: 2500.
+
+### Boss 2: Ice Titan
+
+Title: Cryo-Core Colossus
+
+- HP: 1350.
+- Size: 126 × 148.
+- Primary color: Cyan.
+- Secondary color: Ice blue.
+- Eye color: Blue.
+- Coin reward: 260.
+- Score reward: 3800.
+
+### Boss 3: Cyber Beast
+
+Title: Abyssal Dread-Automaton
+
+- HP: 1750.
+- Size: 134 × 142.
+- Primary color: Slate.
+- Secondary color: Red.
+- Eye color: Pink.
+- Coin reward: 340.
+- Score reward: 5000.
+
+### Boss 4: Dark Lord
+
+Title: Harbinger of the Final War
+
+- HP: 2400.
+- Size: 140 × 162.
+- Primary color: Dark red.
+- Secondary color: Gold.
+- Eye color: Yellow.
+- Coin reward: 600.
+- Score reward: 10000.
+
+## Boss phase system
+
+For the first three bosses:
+
+- Phase 1: Above 50% health.
+- Phase 2: At or below 50% health.
+
+For the Dark Lord:
+
+- Phase 1: Above 66% health.
+- Phase 2: Between 33% and 66%.
+- Phase 3: At or below 33%.
+
+Phase transitions must trigger:
+
+- Boss warning sound.
+- Screen shake.
+- Phase announcement.
+- More aggressive attacks.
+
+## Boss attacks
+
+Implement the original attack patterns:
+
+1. Volley: Fires aimed projectiles toward the player. Higher phases fire additional projectiles.
+2. Frost Wave: Fires a spread of multiple projectiles.
+3. Void Pillars: The Dark Lord teleports across the arena after summoning the attack.
+
+Bosses should move toward a preferred combat distance, prepare attacks, display warning indicators, and execute attacks after the windup.
+
+Bosses must also damage the player through contact.
+
+---
+
+# 12. TEN LEVELS / TEN REALMS
+
+This is one of the most important parts of the game.
+
+Create all ten levels with their own biome, background, colors, enemy pools, spawn intervals, platforms, hazards, and rewards.
+
+Do not combine levels or remove any realm.
+
+### LEVEL 1 — ABANDONED VILLAGE
+
+Subtitle: Dusk Outskirts.
+
+- Biome: Village.
+- Enemies: 10.
+- Enemy pool: Basic.
+- Spawn interval: 1.25 seconds.
+- Coin reward: 40.
+- Two stone platforms.
+- Dark village background.
+- Introductory movement, jumping, and shooting experience.
+
+### LEVEL 2 — DARK FOREST
+
+Subtitle: Whispering Pines.
+
+- Biome: Forest.
+- Enemies: 14.
+- Enemy pool: Basic, Speed, Mimic.
+- Spawn interval: 1.05 seconds.
+- Coin reward: 55.
+- Three stone platforms.
+- Forest silhouettes and green atmospheric particles.
+
+### LEVEL 3 — LAVA CAVE
+
+Subtitle: Molten Rift.
+
+- Biome: Lava.
+- Enemies: 16.
+- Enemy pool: Basic, Speed, Armoured, Bomber.
+- Spawn interval: 1.0 second.
+- Coin reward: 70.
+- Two lava pits.
+- Three stone platforms.
+- Animated lava glow.
+- Lava collision and damage system.
+
+### LEVEL 4 — FROZEN MOUNTAINS
+
+Subtitle: Glacial Ridge.
+
+- Biome: Mountain.
+- Enemies: 18.
+- Enemy pool: Basic, Speed, Armoured, Flying, Mimic.
+- Spawn interval: 0.95 seconds.
+- Coin reward: 85.
+- Three ice platforms.
+- Snowy mountain background.
+- Slippery ice movement.
+- Frost-themed atmospheric particles.
+
+### LEVEL 5 — SHADOW BOSS
+
+Subtitle: Ashen Sanctum.
+
+- Biome: Shadow Throne.
+- Enemies: 6.
+- Enemy pool: Basic, Speed, Bomber.
+- Spawn interval: 1.1 seconds.
+- Boss: Shadow King.
+- Coin reward: 120.
+- Two stone platforms.
+- Dark purple throne environment.
+
+### LEVEL 6 — HAUNTED CASTLE
+
+Subtitle: Moonlit Battlements.
+
+- Biome: Castle.
+- Enemies: 20.
+- Enemy pool: Basic, Speed, Armoured, Flying, Necromancer, Mimic.
+- Spawn interval: 0.88 seconds.
+- Coin reward: 110.
+- Two moving platforms and one stone platform.
+- Gothic castle environment.
+- Moving platform mechanics.
+
+### LEVEL 7 — CYBER CITY
+
+Subtitle: Cryo Sector.
+
+- Biome: Cyber.
+- Enemies: 16.
+- Enemy pool: Speed, Armoured, Flying, Bomber.
+- Spawn interval: 0.85 seconds.
+- Boss: Ice Titan.
+- Coin reward: 140.
+- Two ice platforms.
+- Two timed laser traps.
+- Laser trap period: 3.6 seconds.
+- Active duration: 1.3 seconds.
+- Staggered phase offsets.
+- Warning animation before laser activation.
+
+### LEVEL 8 — ANCIENT TEMPLE
+
+Subtitle: Sunken Vault.
+
+- Biome: Temple.
+- Enemies: 22.
+- Enemy pool: Basic, Armoured, Flying, Giant, Necromancer, Mimic.
+- Spawn interval: 0.85 seconds.
+- Coin reward: 150.
+- Three platforms, including one moving platform.
+- Locked rune door.
+- Glowing rune switch.
+
+Special puzzle mechanic:
+
+The player must shoot the glowing Rune Seal to unlock the barrier.
+
+The sword attack must also be able to activate the switch.
+
+Enemies must not pass through the locked door.
+
+The player must not pass through the locked door.
+
+### LEVEL 9 — DEMON FORTRESS
+
+Subtitle: Obsidian Citadel.
+
+- Biome: Fortress.
+- Enemies: 18.
+- Enemy pool: Speed, Armoured, Flying, Giant, Bomber, Necromancer.
+- Spawn interval: 0.8 seconds.
+- Boss: Cyber Beast.
+- Coin reward: 190.
+- One lava pit.
+- Three stone platforms.
+- Dark red fortress environment.
+
+### LEVEL 10 — FINAL WAR
+
+Subtitle: Shattered Horizon.
+
+- Biome: Final War.
+- Enemies: 14.
+- Enemy pool: Speed, Armoured, Flying, Giant, Bomber, Necromancer, Mimic.
+- Spawn interval: 0.78 seconds.
+- Boss: Dark Lord.
+- Coin reward: 300.
+- Three platforms, including one moving platform.
+- Final dark-war environment.
+- Three-phase final boss encounter.
+
+After defeating the Dark Lord, display the final victory screen.
+
+The player must receive the title:
+
+**ALL-TIME WARRIOR**
+
+---
+
+# 13. ENVIRONMENTAL HAZARDS AND PLATFORM SYSTEM
+
+Implement all environmental features.
+
+### Lava pits
+
+Present in Levels 3 and 9.
+
+- Animated lava.
+- Glowing orange and yellow surfaces.
+- Collision detection.
+- Player damage: 28.
+- Rescue bounce after entering the pit.
+
+### Moving platforms
+
+Present in Levels 6, 8, and 10.
+
+- Horizontal movement.
+- Reversal at movement boundaries.
+- Player carries along with the platform when standing on it.
+
+### Ice platforms
+
+Present in Levels 4 and 7.
+
+- Slippery movement.
+- Different visual appearance.
+- Ice-blue glow.
+
+### Laser traps
+
+Present in Level 7.
+
+- Timed activation.
+- Warning period.
+- Red laser appearance.
+- Damage when the player touches an active laser.
+
+### Rune puzzle doors
+
+Present in Level 8.
+
+- Locked barrier.
+- Glowing rune switch.
+- Shooting activates switch.
+- Energy Sword can also activate switch.
+- Barrier disappears after activation.
+
+---
+
+# 14. PLAYER HEALTH AND COMBAT SYSTEM
+
+Starting player health: 100 HP.
+
+Implement:
+
+- Current health.
+- Maximum health.
+- Damage calculation.
+- Temporary invincibility after taking damage.
+- Shield protection.
+- Dash invincibility.
+- Player hurt animation.
+- Health bar.
+- Game-over state.
+
+When the player takes damage:
+
+- Reduce HP.
+- Display damage text.
+- Create red particles.
+- Play damage sound.
+- Trigger brief hit-stop.
+- Trigger screen shake.
+- Reset the active combo.
+
+When HP reaches zero, display the Game Over screen.
+
+---
+
+# 15. COIN AND REWARD SYSTEM
+
+Coins are the primary in-game currency.
+
+Coins are obtained by defeating enemies and collecting dropped coins.
+
+Enemy coin drops:
+
+- Basic: 1 coin worth 5.
+- Speed: 1 coin worth 5.
+- Armoured: 2 coins worth 5 each.
+- Flying: 1 coin worth 5.
+- Giant: 4 coins worth 8 each.
+- Bomber: 1 coin worth 5.
+- Necromancer: 2 coins worth 5 each.
+- Mimic: 3 coins worth 8 each.
+
+Implement:
+
+- Coin spawning.
+- Coin physics.
+- Coin bouncing.
+- Floating movement.
+- Automatic attraction when the player comes within 130 pixels.
+- Collection when within 28 pixels.
+- Coin sound.
+- Floating +coin text.
+- Coin balance update.
+- Level coin rewards.
+
+The player must be able to spend coins in the Armory.
+
+---
+
+# 16. COMBO AND SCORE SYSTEM
+
+Create a combo-based scoring system.
+
+Every enemy elimination increases the combo.
+
+- Combo timer: 3.2 seconds.
+- Combo resets when the timer expires.
+- Combo also resets when the player takes damage.
+
+Base enemy score:
+
+- Giant: 220.
+- Armoured: 125.
+- Necromancer: 125.
+- Mimic: 140.
+- Other enemies: 75.
+
+Apply combo multiplier:
+
+1 + min(2, combo × 0.1)
+
+Apply the selected difficulty score multiplier.
+
+Display:
+
+- Current score.
+- Current combo.
+- High score.
+- Enemy elimination progress.
+
+Store the highest achieved score permanently.
+
+---
+
+# 17. ARMORY AND UPGRADE SHOP
+
+Create a fully functional Armory & Upgrades interface.
+
+The Armory must contain three tabs:
+
+1. Weapons.
+2. Upgrades.
+3. Skins.
+
+Show the current coin balance.
+
+## Weapon shop
+
+Display all four weapons with:
+
+- Name.
+- Description.
+- Damage.
+- Cost.
+- Weapon characteristics.
+- Locked/owned/equipped status.
+- Purchase button.
+- Equip button.
+
+## Upgrade shop
+
+Implement five upgrade categories.
+
+### Vitality Core
+
+- Maximum rank: 5.
+- +40 maximum HP per rank.
+- Base cost: 50.
+- Additional cost per rank: 45.
+
+### Quick Trigger
+
+- Maximum rank: 5.
+- +12% attack speed per rank.
+- Base cost: 60.
+- Additional cost per rank: 50.
+
+### Runed Ammunition
+
+- Maximum rank: 5.
+- +18% weapon damage per rank.
+- Base cost: 70.
+- Additional cost per rank: 55.
+
+### Wind Stride
+
+- Maximum rank: 5.
+- +8% movement speed per rank.
+- Base cost: 45.
+- Additional cost per rank: 40.
+
+### Arcane Conduit
+
+- Maximum rank: 5.
+- -10% special power cooldown per rank.
+- Base cost: 65.
+- Additional cost per rank: 55.
+
+All upgrades must work in actual gameplay.
+
+Show upgrade rank, maximum rank, description, price, and purchase status.
+
+Do not allow purchases beyond maximum rank or when the player has insufficient coins.
+
+## Double Jump upgrade
+
+- Cost: 150 coins.
+- Unlocks double jump.
+- Allows the player to jump again while airborne.
+- Must affect the actual player physics.
+
+## Skin shop
+
+Implement eight character skins.
+
+1. Shadow Ranger — Free.
+2. Neon Cyber Ronin — Free.
+3. Pumpkin Reaver — 90 coins.
+4. Mecha Dragonoid — 150 coins.
+5. Void Phantom — 200 coins.
+6. Obsidian Knight — 140 coins.
+7. Ember Warden — 220 coins.
+8. Frost Sentinel — 260 coins.
+
+Every skin must have:
+
+- A unique character design.
+- Unique cloak colors.
+- Unique armor colors.
+- Unique scarf colors.
+- Unique eye colors.
+- Unique ultimate eye colors.
+- Different head styles.
+
+Head styles include:
+
+- Hood.
+- Helmet.
+- Samurai.
+- Pumpkin.
+- Dragon.
+- Phantom.
+
+Allow players to purchase and equip skins.
+
+The selected skin must appear in the actual game.
+
+The two free skins must be unlocked by default.
+
+---
+
+# 18. DAILY CHALLENGES
+
+Create a Daily Challenges interface.
+
+Implement these four challenges.
+
+### Frontier Sweep
+
+Eliminate 35 enemies today.
+
+Reward: 75 coins.
+
+### Arcane Surge
+
+Activate special powers 10 times.
+
+Reward: 60 coins.
+
+### Relentless Pace
+
+Reach an 8x combo streak.
+
+Reward: 70 coins.
+
+### Treasure Seeker
+
+Collect 120 coins in combat.
+
+Reward: 85 coins.
+
+Each challenge must display:
+
+- Title.
+- Description.
+- Target.
+- Current progress.
+- Progress bar.
+- Coin reward.
+- Claim button.
+- Claimed status.
+
+Challenges must reset when the calendar date changes.
+
+Prevent players from claiming the same reward multiple times.
+
+Save daily progress.
+
+---
+
+# 19. ACHIEVEMENTS SYSTEM
+
+Implement seven achievements.
+
+1. First Reckoning:
+   Defeat your first 10 enemies.
+   Reward: 35 coins.
+
+2. Storm Caller:
+   Use special powers 15 times.
+   Reward: 50 coins.
+
+3. Unbroken Blade:
+   Reach a 10x elimination combo.
+   Reward: 65 coins.
+
+4. Ash Slayer:
+   Defeat the Shadow King in Level 5.
+   Reward: 100 coins.
+
+5. Frost Breaker:
+   Defeat the Ice Titan in Level 7.
+   Reward: 130 coins.
+
+6. Circuit Breaker:
+   Defeat the Cyber Beast in Level 9.
+   Reward: 160 coins.
+
+7. All-Time Warrior:
+   Complete Level 10 and defeat the Dark Lord.
+   Reward: 300 coins.
+
+Show:
+
+- Achievement title.
+- Description.
+- Reward.
+- Locked/unlocked state.
+- Achievement progress count.
+
+Give rewards only once.
+
+---
+
+# 20. LEVEL SELECT SYSTEM
+
+Create a Level Select interface showing all ten realms.
+
+Every level card must display:
+
+- Level number.
+- Level name.
+- Subtitle.
+- Boss name, if applicable.
+- Locked or unlocked status.
+
+Only unlocked levels can be selected.
+
+The player's unlocked level must increase after clearing the previous realm.
+
+Automatically save checkpoints after completing levels.
+
+Show the message that checkpoints are saved after every cleared realm.
+
+Allow the player to replay previously unlocked levels.
+
+---
+
+# 21. GAME HUD — HEADS-UP DISPLAY
+
+Create a clean and informative gameplay HUD.
+
+Display:
+
+### Health
+
+- Current HP.
+- Maximum HP.
+- Visual health bar.
+
+### Energy
+
+- Current ultimate energy.
+- Maximum energy of 100.
+- Ultimate activation status.
+- Remaining ultimate duration.
+
+### Score and coins
+
+- Current score.
+- Current coin balance.
+
+### Combat information
+
+- Current combo.
+- Combo timer.
+- Enemies remaining.
+- Total enemies.
+- Level number.
+- Level name.
+
+### Weapons
+
+Show the equipped weapon.
+
+Show available weapon switching options.
+
+### Special powers
+
+Show:
+
+- Thunder.
+- Shield.
+- Fire Blast.
+- Dash.
+- Ultimate.
+
+Display keyboard key labels and cooldown indicators.
+
+### Boss HUD
+
+When a boss appears, display:
+
+- Boss name.
+- Boss title.
+- Boss health bar.
+- Current phase.
+- Attack warning text.
+
+### Minimap
+
+Implement a minimap showing:
+
+- Player position.
+- Enemy positions.
+- Boss position.
+- Flying enemy indicators.
+
+### Other indicators
+
+- Level banners.
+- Boss approach warnings.
+- Gate sealed message.
+- Rune door locked status.
+- Ultimate activation banner.
+
+---
+
+# 22. TOUCH CONTROLS AND MOBILE SUPPORT
+
+The game must also work on mobile devices.
+
+Implement touch controls:
+
+- Left movement button.
+- Right movement button.
+- Jump button.
+- Attack button.
+- Special power controls.
+
+Support holding movement and attack buttons.
+
+Use touch-friendly button sizes.
+
+Provide touch-control visibility settings:
+
+- Auto.
+- On.
+- Off.
+
+Auto should show touch controls on devices that are likely to use touch input.
+
+Do not allow touch controls to interfere with the actual gameplay canvas.
+
+---
+
+# 23. PAUSE MENU
+
+Pressing Escape must pause the game.
+
+Create a Pause Menu with:
+
+1. Resume.
+2. Restart Level.
+3. Armory & Upgrades.
+4. Settings.
+5. Return to Title.
+
+Show:
+
+- Current level.
+- Level name.
+
+Resume must continue the game.
+
+Restart Level must reset the current level.
+
+Armory must open the shop.
+
+Settings must open settings.
+
+Return to Title must return to the title screen.
+
+When paused, the game simulation must stop.
+
+---
+
+# 24. SETTINGS SYSTEM
+
+Create a functional Settings menu.
+
+Include:
+
+### SFX Volume
+
+Adjust sound effect volume from 0% to 100%.
+
+### Music Volume
+
+Adjust background music volume from 0% to 100%.
+
+### Difficulty
+
+- Easy.
+- Normal.
+- Hard.
+
+### Touch Controls
+
+- Auto.
+- On.
+- Off.
+
+### Screen Shake
+
+- Enabled.
+- Disabled.
+
+### Combat Particles
+
+- Enabled.
+- Disabled.
+
+### Reset Save Progress
+
+Provide a reset option that clears saved progress.
+
+Ask for confirmation before deleting save data.
+
+### Done
+
+Close the settings interface.
+
+All settings must be saved and restored when the game is reopened.
+
+---
+
+# 25. DIFFICULTY SYSTEM
+
+Implement three difficulty levels.
+
+### Easy
+
+- Enemy HP multiplier: 0.78.
+- Enemy damage multiplier: 0.70.
+- Enemy speed multiplier: 0.88.
+- Score multiplier: 0.85.
+
+### Normal / Balanced
+
+- Enemy HP multiplier: 1.00.
+- Enemy damage multiplier: 1.00.
+- Enemy speed multiplier: 1.00.
+- Score multiplier: 1.00.
+
+### Hard
+
+- Enemy HP multiplier: 1.35.
+- Enemy damage multiplier: 1.35.
+- Enemy speed multiplier: 1.15.
+- Score multiplier: 1.35.
+
+Apply difficulty modifiers consistently to enemy and boss health, damage, movement speed, and score calculations.
+
+---
+
+# 26. AUDIO SYSTEM
+
+Create a complete sound system using browser-compatible audio generation.
+
+Do not depend on copyrighted music files.
+
+Use the Web Audio API to generate original sound effects and atmospheric music.
+
+Implement sound effects for:
+
+- Basic shooting.
+- Laser shooting.
+- Plasma shooting.
+- Sword attack.
+- Normal jump.
+- Double jump.
+- Enemy hit.
+- Armoured enemy hit.
+- Player damage.
+- Enemy death.
+- Coin collection.
+- Thunder.
+- Shield.
+- Fire Blast.
+- Dash.
+- Ultimate activation.
+- Boss warning.
+- Victory.
+
+## Background music
+
+Create biome-specific procedural background music.
+
+Differentiate:
+
+- Village.
+- Forest.
+- Lava.
+- Mountain.
+- Shadow Throne.
+- Castle.
+- Cyber City.
+- Temple.
+- Fortress.
+- Final War.
+
+Boss music must sound more intense than normal exploration/combat music.
+
+Music should change when a boss battle begins.
+
+Support independent SFX and music volume settings.
+
+Implement mute support.
+
+Make audio work after the player interacts with the game, respecting browser audio restrictions.
+
+---
+
+# 27. GAME OVER, LEVEL VICTORY AND FINAL VICTORY
+
+Create three different outcome screens.
+
+## Game Over
+
+Display:
+
+Fallen in Battle
+
+Show:
+
+- Current level.
+- Level name.
+- Score.
+- Coins earned.
+
+Provide suitable restart and return options.
+
+## Level Victory
+
+Display:
+
+Level X Cleared
+
+Show:
+
+- Level name.
+- Boss defeated, when applicable.
+- Score earned.
+- Coins earned.
+- Checkpoint saved message.
+
+Provide options to continue to the next level, open the shop, or return to the title.
+
+## Final Victory
+
+Display:
+
+Ultimate Victory
+
+Message:
+
+All 10 realms conquered. You are the All-Time Warrior!
+
+Show final score and rewards.
+
+Celebrate the defeat of the Dark Lord with a special visual effect and victory sound.
+
+---
+
+# 28. SAVE AND PROGRESSION SYSTEM
+
+Use localStorage.
+
+Save data must include:
+
+- Unlocked level.
+- Checkpoint level.
+- Coins.
+- High score.
+- Unlocked weapons.
+- Equipped weapon.
+- Unlocked skins.
+- Equipped skin.
+- Upgrade levels.
+- Double Jump status.
+- Unlocked achievements.
+- Daily challenge date.
+- Daily challenge progress.
+- Claimed daily rewards.
+- Total kills.
+- Total powers used.
+- Sound settings.
+- Difficulty.
+- Touch-control settings.
+- Screen shake preference.
+- Particle preference.
+
+Use a persistent save key.
+
+The default game state must include:
+
+- Unlocked level: 1.
+- Checkpoint level: 1.
+- Coins: 0.
+- High score: 0.
+- Basic Blaster unlocked and equipped.
+- Shadow Ranger unlocked and equipped.
+- Neon Cyber Ronin unlocked.
+- All upgrade ranks at zero.
+- No achievements unlocked.
+- Normal difficulty.
+- SFX volume: 65%.
+- Music volume: 35%.
+- Screen shake enabled.
+- Combat particles enabled.
+- Touch controls: Auto.
+
+Save automatically after purchases, equipment changes, rewards, level completion, and settings changes.
+
+Implement safe loading with fallback defaults if stored data is invalid.
+
+Daily challenge progress must reset on a new calendar date without destroying permanent progress.
+
+---
+
+# 29. GAME ENGINE ARCHITECTURE
+
+Organize the internal JavaScript cleanly even though everything must remain inside one HTML file.
+
+Use logical classes or modules inside the same script.
+
+Recommended internal systems:
+
+1. GameEngine.
+2. PlayerController.
+3. EnemyManager.
+4. BossManager.
+5. WeaponSystem.
+6. PowerSystem.
+7. CollisionSystem.
+8. LevelManager.
+9. ProgressionManager.
+10. AudioManager.
+11. ParticleSystem.
+12. SaveManager.
+13. UIManager.
+
+Use requestAnimationFrame for the game loop.
+
+Use delta-time-based physics so gameplay does not depend on the device's frame rate.
+
+Separate:
+
+- Game updating.
+- Physics.
+- Collision detection.
+- Enemy AI.
+- Rendering.
+- Audio.
+- Save management.
+- Interface updates.
+
+Implement proper event handling.
+
+Clean up keyboard, mouse, and touch listeners when necessary.
+
+Ensure the game does not continue running in the background while paused or after being destroyed.
+
+---
+
+# 30. IMPORTANT GAMEPLAY RULES
+
+These rules must be followed:
+
+1. The game must contain exactly ten main realms as specified.
+2. All eight enemy types must be implemented.
+3. All four bosses must be implemented.
+4. All four weapons must be functional.
+5. All five special powers must be functional.
+6. All eight character skins must be available.
+7. All upgrade categories must work.
+8. Double Jump must actually change the physics.
+9. All environmental hazards must work.
+10. The Level 8 rune puzzle must work.
+11. Daily challenges must track actual gameplay.
+12. Achievements must unlock through actual gameplay.
+13. Boss phases must change according to health.
+14. The HUD must display real gameplay data.
+15. Level progression must work correctly.
+16. All rewards must be calculated and saved.
+17. The player must be able to replay unlocked levels.
+18. Locked content must not be accessible.
+19. All shop purchases must validate the coin balance.
+20. No button should be decorative or nonfunctional.
+
+Do not implement fake features that only appear in the interface.
+
+Every feature must be connected to the actual game engine.
+
+---
+
+# 31. UI/UX QUALITY REQUIREMENTS
+
+Create a premium-quality game interface.
+
+Design direction:
+
+- Dark fantasy.
+- Professional game menu.
+- Amber and gold accents.
+- Dark slate panels.
+- Elegant typography.
+- Clean borders.
+- Smooth transitions.
+- Subtle hover effects.
+- Responsive layouts.
+- Clear information hierarchy.
+
+Use a display font style similar to Cinzel for headings and a modern sans-serif style for normal text.
+
+The title screen, pause menu, settings, shop, level selection, achievements, and victory screens must all feel like parts of the same game.
+
+Avoid:
+
+- Plain default HTML buttons.
+- Boring layouts.
+- Unnecessary empty spaces.
+- Excessive interface clutter.
+- Unreadable text.
+- Inconsistent colors.
+- Broken layouts on mobile.
+
+---
+
+# 32. FINAL TESTING AND QUALITY ASSURANCE
+
+Before providing the final code, internally test the complete implementation.
+
+Check all of the following:
+
+### Starting and navigation
+
+- Game opens correctly.
+- Title screen appears.
+- New game works.
+- Continue works.
+- Level selection works.
+- Pause and resume work.
+- Return to title works.
+
+### Gameplay
+
+- Player movement works.
+- Jump works.
+- Double jump works after purchase.
+- Shooting works.
+- All four weapons work.
+- All five special powers work.
+- Enemy spawning works.
+- Enemy AI works.
+- Bosses spawn correctly.
+- Boss phases work.
+- Player damage and health work.
+- Game Over works.
+
+### Levels
+
+- All ten levels load correctly.
+- All correct enemy pools are used.
+- Platforms work.
+- Lava works.
+- Ice movement works.
+- Moving platforms work.
+- Laser traps work.
+- Rune puzzle works.
+- All boss encounters work.
+
+### Progression
+
+- Coins are collected.
+- Score increases.
+- Combo works.
+- Rewards work.
+- Weapons can be purchased.
+- Skins can be purchased and equipped.
+- Upgrades work.
+- Achievements unlock.
+- Daily challenges track progress.
+- Level checkpoints save.
+- High score saves.
+
+### Interface and settings
+
+- HUD updates correctly.
+- Boss health bar works.
+- Minimap works.
+- Settings work.
+- Audio volume works.
+- Touch controls work.
+- Mobile layout works.
+- Reset save works with confirmation.
+
+### Technical testing
+
+- No JavaScript syntax errors.
+- No missing variables.
+- No undefined function calls.
+- No broken buttons.
+- No stuck keyboard inputs.
+- No accidental double event listeners.
+- No game simulation continuing while paused.
+- No progression-breaking bugs.
+- No save-data corruption.
+
+Optimize the game for smooth performance on normal desktop and mobile browsers.
+
+---
+
+# 33. FINAL DELIVERY INSTRUCTION
+
+Now build the complete EREN SURVIVAL game.
+
+Do not stop after designing the title screen.
+
+Do not create a static mockup.
+
+Do not replace gameplay systems with placeholder buttons.
+
+Do not omit any of the ten levels, eight enemies, four bosses, four weapons, five special powers, eight skins, upgrades, challenges, achievements, or save features.
+
+Preserve the original game's dark-fantasy identity, combat mechanics, level structure, progression, and overall gameplay concept.
+
+You may improve code quality, responsiveness, visual polish, and performance, but do not remove or change the specified core mechanics.
+
+**FINAL OUTPUT: One complete, polished, fully playable, self-contained HTML file with HTML, CSS, and JavaScript combined.**
+
+The game must be ready to download, run, and publish without requiring additional source files or API keys.
