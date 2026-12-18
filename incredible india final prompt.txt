@@ -1,0 +1,1577 @@
+# ROLE: ELITE GAME DEVELOPMENT STUDIO, SENIOR PYTHON ENGINEER, FRONTEND ARCHITECT & GAME DESIGNER
+
+You are an elite professional game development studio. Your task is to develop a complete, fully functional, polished educational adventure game called:
+
+# INCREDIBLE INDIA JOURNEY
+### Explore. Discover. Experience.
+
+Build this game from scratch as a complete recreation of the game specification below.
+
+This is NOT a basic educational website, a simple quiz application, or a static collection of cards.
+
+It must be a complete interactive adventure game with a connected progression system, cultural exploration, mini-games, missions, collectibles, achievements, character customization, rewards, and persistent player progress.
+
+**MOST IMPORTANT REQUIREMENT: FEATURE COMPLETENESS**
+
+Every screen, feature, game mechanic, activity, progression system, reward system, and interaction described in this prompt must be implemented.
+
+Do not remove features to simplify development. Do not replace complex features with placeholders. Do not create buttons that do nothing.
+
+Preserve the original game's identity, gameplay concept, content structure, and technical delivery format.
+
+---
+
+# PART 1 — TECHNICAL ARCHITECTURE AND CODE DELIVERY
+
+## 1.1 Required output format
+
+Deliver the entire game in:
+
+**ONE SINGLE, COMPLETE, SELF-CONTAINED HTML FILE.**
+
+The file must contain:
+
+- Complete HTML structure.
+- Complete CSS styling.
+- Complete JavaScript frontend and interaction logic.
+- Complete Python game engine.
+- All game data and content.
+- All game mechanics and progression logic.
+- All UI components, screens, menus, dialogs and animations.
+
+Use the following architecture:
+
+1. HTML for the complete interface.
+2. CSS for the complete visual design.
+3. JavaScript for rendering, UI interactions, animations, audio and frontend communication.
+4. Python for the actual game engine, game state, scoring, missions, progression, rewards, quizzes, mini-game logic and data management.
+
+Use Pyodide to execute Python directly inside the browser.
+
+Use a Python script block with type="text/python" and initialize Pyodide through its browser CDN.
+
+Use the Pyodide 0.27.2 runtime.
+
+JavaScript must communicate with Python through a centralized bridge that supports calling Python functions and receiving structured JSON responses.
+
+Python must be responsible for the core game logic. JavaScript must handle visual rendering, browser events, canvas rendering, keyboard and touch input, and audio.
+
+Do not create separate Python, CSS or JavaScript files.
+
+Do not require a Python server, Node.js server, database installation, or complicated setup.
+
+The game should run by opening the generated HTML file in a compatible browser, with an internet connection required for initial Pyodide and font loading.
+
+## 1.2 Reliability requirements
+
+- Initialize the Python engine properly.
+- Display an attractive loading screen.
+- Show actual initialization progress.
+- Include a retry option if initialization fails.
+- Do not show the main game before the engine is ready.
+- Handle invalid data and storage errors gracefully.
+- Prevent duplicate rewards.
+- Prevent duplicate mission completion.
+- Prevent double-click reward exploits.
+- Clean up timers, event listeners and animation loops when leaving a game.
+- Avoid memory leaks.
+- Make every navigation button work.
+- Maintain synchronization between Python game state and JavaScript UI.
+- Save progress automatically.
+- Ensure saved data survives page reloads.
+
+The game must not depend on paid APIs or API keys.
+
+Avoid unnecessary external libraries. Use native browser functionality wherever possible.
+
+---
+
+# PART 2 — COMPLETE VISUAL IDENTITY
+
+Create a visually impressive Indian heritage adventure game.
+
+The design must feel like a premium adventure game rather than an ordinary educational dashboard.
+
+## 2.1 Original color palette
+
+Use the original Indian heritage-inspired color system:
+
+- Saffron: #ff9a3c
+- Deep saffron: #e07622
+- Dark ink: #0f1226
+- Secondary ink: #171a35
+- Dark surface: #22264a
+- Cream: #f7ecd2
+- Light cream: #e9d9b0
+- Gold: #f2c14e
+- Deep gold: #b78a2e
+- Green: #2f8f5d
+- Deep green: #1e6a44
+- Rose: #e05b7b
+- Sky blue: #5db7de
+- Violet: #8a6cf0
+
+Use dark backgrounds with subtle radial gradients, heritage-inspired golden borders, colorful state cards, premium gradients and soft shadows.
+
+## 2.2 Typography
+
+Use:
+
+- Fraunces for major headings.
+- Space Grotesk for interface text.
+- Kalam for selected decorative elements.
+
+## 2.3 Design requirements
+
+Implement:
+
+- Beautiful animated loading screen.
+- Smooth screen transitions.
+- Animated title gradients.
+- Hover effects on cards.
+- Interactive map animations.
+- Glowing progress indicators.
+- Attractive mission cards.
+- Animated rewards.
+- Achievement celebration animations.
+- Toast notifications.
+- Modal dialogs.
+- Confetti celebrations.
+- Responsive layouts.
+- Touch-friendly controls.
+- Custom scrollbars.
+- Keyboard focus indicators.
+
+Animations should be polished but not excessive.
+
+Respect the browser's reduced-motion preference.
+
+---
+
+# PART 3 — START SCREEN AND EXPLORER CREATION
+
+## 3.1 Welcome screen
+
+Game title: INCREDIBLE INDIA JOURNEY.
+
+Subtitle: EXPLORE · DISCOVER · EXPERIENCE.
+
+Welcome message:
+
+"Welcome, young explorer. The Indian Heritage Explorer Society invites you across all 36 States and Union Territories."
+
+Explain that players will:
+
+- Explore Indian monuments.
+- Discover regional foods.
+- Celebrate festivals.
+- Learn about traditional sports.
+- Complete treasure hunts.
+- Observe wildlife.
+- Master mini-games.
+- Collect cultural treasures.
+- Build their Cultural Encyclopedia.
+
+Include two main buttons:
+
+1. Begin New Journey.
+2. Continue Journey.
+
+Continue Journey must appear only when a saved game exists.
+
+Support Enter and Space as start shortcuts.
+
+## 3.2 Character selection
+
+Create a dedicated explorer creation screen.
+
+Two selectable characters:
+
+**Aarav**
+- Boy explorer.
+- Curious young traveller.
+- Unique illustrated avatar.
+
+**Anaya**
+- Girl explorer.
+- Brave explorer.
+- Unique illustrated avatar.
+
+Requirements:
+
+- Beautiful SVG character previews.
+- Selected character highlighting.
+- Custom explorer name input.
+- Maximum 20 characters.
+- Default selection: Aarav.
+- Back button.
+- Set Off button.
+
+The selected character and name must appear throughout the game.
+
+Create reusable avatar rendering so that equipped clothing and accessories update the character everywhere.
+
+---
+
+# PART 4 — MAIN INDIA EXPLORATION MAP
+
+This is one of the most important parts of the game.
+
+Create a complete interactive map screen containing all 36 States and Union Territories.
+
+## 4.1 Map header
+
+Title: The Great Map of Incredible India.
+
+Subtitle: Explore all 36 States & Union Territories or launch a Cultural Adventure.
+
+Show:
+
+- Total explored destinations.
+- Exploration percentage.
+- Completed destination count.
+- Animated progress bar.
+
+## 4.2 Interactive Indian map
+
+Create an attractive SVG-based interactive map.
+
+Requirements:
+
+- Accurate recognizable Indian map silhouette.
+- Interactive state and UT nodes.
+- Every destination must be selectable.
+- Clicking a node must open its information in the map inspector.
+- Use different visual indicators for unexplored, visited, completed and newly unlocked destinations.
+- Add hover highlighting.
+- Add glowing pulse animations for newly unlocked destinations.
+- Show a map legend.
+
+## 4.3 Region filters
+
+Include exactly these region filters:
+
+1. All
+2. North
+3. South
+4. East
+5. West
+6. Central
+7. Northeast
+8. Union Territory
+
+Filtering must update both map nodes and state cards.
+
+## 4.4 Two viewing modes
+
+**Interactive Map View**
+- SVG India map.
+- Clickable nodes.
+- Map inspector.
+
+**State Cards View**
+- Attractive state cards.
+- State emoji.
+- State name.
+- Capital.
+- Visited status.
+- Completion status.
+- Individual progress.
+- Stars earned.
+
+Clicking a card opens its state screen.
+
+## 4.5 Map inspector
+
+When selecting a destination, display:
+
+- State/UT name.
+- Capital.
+- Region.
+- Tagline.
+- Visited/completed status.
+- Individual progress.
+- Recent travel trail.
+- Enter State button.
+
+## 4.6 Shortcut tiles
+
+Create quick-access tiles for the major cultural adventures:
+
+- Journey Chapters.
+- India Festival Experience.
+- Mystery Treasure Hunts.
+- Wildlife & Nature Safari.
+- Missions & Quest Board.
+- Cultural Encyclopedia.
+- Explorer's Bazaar.
+- Explorer Profile.
+
+All shortcuts must navigate to their correct screens.
+
+---
+
+# PART 5 — ALL 36 STATES AND UNION TERRITORIES
+
+Implement the following complete destination dataset:
+
+1. Punjab
+2. Haryana
+3. Himachal Pradesh
+4. Uttarakhand
+5. Uttar Pradesh
+6. Delhi
+7. Rajasthan
+8. Jammu & Kashmir
+9. Gujarat
+10. Maharashtra
+11. Goa
+12. Madhya Pradesh
+13. Chhattisgarh
+14. West Bengal
+15. Odisha
+16. Bihar
+17. Jharkhand
+18. Tamil Nadu
+19. Kerala
+20. Karnataka
+21. Andhra Pradesh
+22. Telangana
+23. Assam
+24. Sikkim
+25. Arunachal Pradesh
+26. Nagaland
+27. Manipur
+28. Mizoram
+29. Tripura
+30. Meghalaya
+31. Andaman and Nicobar Islands
+32. Chandigarh
+33. Dadra and Nagar Haveli and Daman and Diu
+34. Ladakh
+35. Lakshadweep
+36. Puducherry
+
+Each destination must have its own independent data record.
+
+Every destination must include:
+
+- State code.
+- Full name.
+- Capital.
+- Region.
+- Emoji.
+- Individual card colors.
+- Tagline.
+- Five monuments.
+- Five regional foods.
+- Festivals.
+- Traditional dances.
+- Languages.
+- Rivers.
+- Wildlife/animals.
+- Famous personalities.
+- Famous sports.
+- Two traditional arts and crafts.
+- Assigned mini-game.
+
+Preserve the destination-specific cultural data and relationships.
+
+Do not populate all destinations with identical generic information.
+
+Ensure all 36 destinations are represented in the map, state cards, encyclopedia, progress calculations and game progression.
+
+---
+
+# PART 6 — INDIVIDUAL STATE EXPERIENCE
+
+Every state must open its own dedicated screen.
+
+Display a colorful state header containing:
+
+- State name.
+- Capital.
+- Region.
+- Tagline.
+- State-specific emoji and colors.
+- Exploration status.
+
+Implement six tabs.
+
+## TAB 1: MISSIONS
+
+Each destination has its own mission list.
+
+Mission types:
+
+1. Monument Visit.
+2. Taste Regional Food.
+3. Celebrate a Festival.
+4. Learn a Traditional Dance.
+5. State Quiz.
+6. Monument Discovery.
+7. Mini-Game.
+
+Mission cards must include:
+
+- Icon.
+- Mission title.
+- Short description.
+- Completion status.
+- Reward information.
+- Locked/unlocked status.
+
+Clicking a story mission opens an appropriate dialog describing the cultural activity.
+
+Completing the activity must:
+
+- Mark the mission completed.
+- Unlock its associated encyclopedia item.
+- Give the appropriate stars and coins.
+- Update progression.
+- Trigger a notification.
+- Save progress.
+
+Never grant rewards twice.
+
+### Mini-game unlock requirement
+
+A state mini-game remains locked until the player scores 5/5 in that state's quiz.
+
+Show an appropriate lock indicator and explanation.
+
+## TAB 2: MONUMENT DISCOVERY
+
+Create an interactive illustrated monument scene.
+
+Requirements:
+
+- Unique scene for each state.
+- SVG-based visual illustration.
+- Three numbered interactive hotspots.
+- Three clues to discover.
+- Found/not-found clue indicators.
+- Clickable hotspot buttons.
+- Monument information.
+- Riddle-solving functionality.
+
+The player must find all three clues and solve the monument riddle to complete the activity.
+
+Completing the discovery awards its configured rewards and updates state progression.
+
+## TAB 3: ABOUT
+
+Show state-specific cultural information using attractive information cards.
+
+Include:
+
+- Capital.
+- Region.
+- Tagline.
+- Famous monuments.
+- Traditional foods.
+- Festivals.
+- Dances.
+- Languages.
+- Rivers.
+- Animals.
+- Famous personalities.
+- Arts and crafts.
+
+## TAB 4: FAMOUS SPORTS
+
+Display sports in attractive individual cards.
+
+Every sport card includes:
+
+- Sport name.
+- Sport category/type.
+- Emoji or icon.
+- Detailed description.
+- Cultural connection with that state.
+
+Include traditional and popular sports, preserving the individual sport information.
+
+## TAB 5: STATE QUIZ
+
+Create the quiz system described in Part 7.
+
+## TAB 6: MINI-GAME
+
+Show the destination's assigned mini-game.
+
+Display:
+
+- Game name.
+- Game description.
+- Four levels.
+- Level goals.
+- Previous best scores.
+- Unlock status.
+- Start button.
+
+---
+
+# PART 7 — QUIZ SYSTEM
+
+Implement a fully working quiz engine using Python.
+
+## 7.1 Single-player quiz
+
+Each state quiz contains five questions.
+
+Difficulty progression:
+
+1. Easy.
+2. Easy.
+3. Medium.
+4. Hard.
+5. Expert.
+
+Questions should cover:
+
+- Monuments.
+- Food.
+- Festivals.
+- Dances.
+- Culture.
+- Geography.
+- Wildlife.
+- Famous personalities.
+- Traditional and popular sports.
+
+Include sports questions in the quiz.
+
+Every question must contain:
+
+- Question text.
+- Four answer choices.
+- Correct answer.
+- Explanation.
+- Difficulty label.
+
+## 7.2 Quiz interface
+
+Display:
+
+- Current question number.
+- Total questions.
+- Progress bar.
+- Timer.
+- Current score.
+- Difficulty badge.
+- Four answer buttons.
+- Feedback after answering.
+- Next button.
+- Exit Quiz button.
+
+Use a 15-second question timer.
+
+Show correct and incorrect answer states clearly.
+
+After answering, disable the options to prevent repeated submissions.
+
+Display an explanation for the correct answer.
+
+## 7.3 Quiz results
+
+Show:
+
+- Final score.
+- Correct answers.
+- Performance feedback.
+- Stars and coins earned.
+- Perfect score status.
+- Replay option.
+- Return to state button.
+
+Update the state quiz best score.
+
+A score of 5/5 unlocks the state mini-game.
+
+## 7.4 Local two-player quiz
+
+This feature is essential.
+
+Implement a local two-player quiz mode.
+
+Requirements:
+
+- Player 1 custom name.
+- Player 2 custom name.
+- Separate scores.
+- Alternating turns.
+- Active-player highlighting.
+- Ten questions per match.
+- Clear turn indicators.
+- Final winner announcement.
+- Draw handling.
+- Match statistics.
+
+Include sports-related questions in the two-player question pool.
+
+Track completed two-player matches for quest progression.
+
+This is local two-player gameplay, not online multiplayer.
+
+---
+
+# PART 8 — NINE COMPLETE MINI-GAMES
+
+Implement all nine mini-games using HTML Canvas and Python game logic.
+
+Every mini-game must contain:
+
+- Four playable levels.
+- Different level names.
+- Different targets and difficulty.
+- Individual timers.
+- Scoring.
+- Combo system where appropriate.
+- Win and loss detection.
+- Pause and resume.
+- Restart.
+- Exit.
+- Keyboard controls.
+- Mouse/touch controls where applicable.
+- Level progression.
+- Rewards.
+- Best-level records.
+
+Use an 800 × 500 logical game canvas with responsive scaling.
+
+Show:
+
+- Current state name.
+- Mini-game title.
+- Level selector.
+- Score.
+- Goal.
+- Timer.
+- Game instructions.
+
+## GAME 1: RHYTHM BEATS
+
+Theme: Indian folk music.
+
+Gameplay:
+
+- Four lanes.
+- Falling colored beats.
+- Golden hit line.
+- Hit beats at the correct time.
+- Use A, S, D and F.
+- Click or tap corresponding lanes.
+
+Four levels:
+
+1. Folk Warmup.
+2. Dhol Tempo.
+3. Bhangra Finale.
+4. Ustad Encore.
+
+Goals: 24, 36, 48 and 62.
+
+Difficulty increases through speed and spawn frequency.
+
+Include combo bonuses.
+
+## GAME 2: DESERT CROSSING
+
+Theme: Rajasthan desert adventure.
+
+Gameplay:
+
+- Control a camel.
+- Move up and down.
+- Collect coins.
+- Avoid rocks.
+- Increasing obstacle density.
+
+Controls: Up/Down or touch controls.
+
+Four levels:
+
+1. Dune Breeze.
+2. Pushkar Caravan.
+3. Jaisalmer Gale.
+4. Mirage Dash.
+
+Goals: 22, 34, 46 and 58.
+
+## GAME 3: BACKWATER BOAT RACE
+
+Theme: Kerala backwaters.
+
+Gameplay:
+
+- Control a boat.
+- Move left and right.
+- Collect coins.
+- Avoid lotus obstacles.
+- Navigate increasingly difficult water channels.
+
+Controls: Left/Right or touch.
+
+Four levels:
+
+1. Calm Lagoon.
+2. Vembanad Sprint.
+3. Vallam Kali Heat.
+4. Nehru Trophy Final.
+
+Goals: 22, 34, 46 and 60.
+
+## GAME 4: KITE BATTLE
+
+Theme: Gujarat Uttarayan festival.
+
+Gameplay:
+
+- Control the player's kite.
+- Move through the sky using mouse or touch.
+- Find and slice rival kites.
+- Increasing rival speed and difficulty.
+
+Four levels:
+
+1. Morning Breeze.
+2. Rooftop Duel.
+3. Ahmedabad Skies.
+4. Uttarayan Crown.
+
+Goals: 25, 40, 55 and 70.
+
+## GAME 5: HERITAGE PUZZLE
+
+Theme: Indian monuments and heritage.
+
+Gameplay:
+
+- Flip cards.
+- Match identical heritage symbols.
+- Track moves and time.
+- Complete all pairs before time runs out.
+
+Four levels:
+
+1. Courtyard Tiles — 4×3.
+2. Mandapa Mosaic — 4×4.
+3. Palace Fresco — 5×4.
+4. Royal Archive — 6×4.
+
+Use culturally relevant symbols such as temples, monuments, lotus flowers, elephants, peacocks, diyas and other heritage elements.
+
+## GAME 6: TEA GARDEN
+
+Theme: Assam tea plantations.
+
+Gameplay:
+
+- Green tea leaves appear.
+- Collect fresh leaves.
+- Avoid wilted red leaves.
+- Golden bud bonuses.
+- Increasing spawn speed.
+
+Four levels:
+
+1. Morning Mist.
+2. Brahmaputra Slope.
+3. Monsoon Flush.
+4. First Flush Master.
+
+## GAME 7: BEACH CLEANUP
+
+Theme: Indian coastal conservation.
+
+Gameplay:
+
+- Collect coastal litter.
+- Avoid missing trash.
+- Rising tide mechanic.
+- Increasing spawn frequency.
+- Time-based challenges.
+
+Four levels:
+
+1. Calm Morning Shore.
+2. Afternoon Surf.
+3. High Tide Guard.
+4. Blue Flag Guardian.
+
+## GAME 8: MOUNTAIN TREK
+
+Theme: Himalayan adventure.
+
+Gameplay:
+
+- Control a trekking character.
+- Jump over rocks.
+- Collect prayer flags.
+- Increasing speed.
+- Double-jump challenge in advanced levels.
+
+Controls: Space, Up or touch.
+
+Four levels:
+
+1. Foothill Trail.
+2. Pine Ridge.
+3. Glacier Pass.
+4. High Summit.
+
+## GAME 9: PANDAL DECORATION
+
+Theme: Indian festive decoration.
+
+Gameplay:
+
+- Select decorations from a tool bar.
+- Place flowers, diyas, marigolds and lanterns.
+- Match decorations with the correct positions.
+- Complete all slots before time runs out.
+
+Four levels:
+
+1. Courtyard Toran — 4×2.
+2. Temple Mandap — 4×3.
+3. Durga Pandal — 5×3.
+4. Grand Utsav Stage — 6×3.
+
+## Common mini-game mechanics
+
+Implement:
+
+- Pause with P.
+- Resume.
+- Restart.
+- Exit.
+- Level completion overlays.
+- Next level button.
+- Play Again button.
+- Back to State button.
+- Score and goal comparison.
+- Best combo.
+- Rewards on successful completion.
+- Confetti on victories.
+
+Persist the highest completed level and best scores for each state.
+
+---
+
+# PART 9 — JOURNEY CHAPTERS
+
+Create a separate Journey Chapters section.
+
+Implement exactly seven curated journey chapters.
+
+The chapter system must:
+
+- Organize destinations into a meaningful travel progression.
+- Display chapter titles and descriptions.
+- Show associated destinations.
+- Track completion requirements.
+- Display chapter progress.
+- Provide milestone rewards.
+- Unlock chapter badges.
+- Support reward claiming.
+
+Each chapter should have an individual attractive card.
+
+Use locked, in-progress and completed visual states.
+
+Rewards must be claimable only once.
+
+---
+
+# PART 10 — INDIA FESTIVAL EXPERIENCE
+
+Create a dedicated festival experience section.
+
+Implement ten iconic Indian festival experiences.
+
+Each experience must have:
+
+- Festival name.
+- Region.
+- Festival emoji.
+- Cultural introduction.
+- Detailed information.
+- Interactive challenge.
+- Festival quiz.
+- Multi-step progress.
+- Collectible item.
+- Stars and coins.
+
+The player must actively complete the festival challenge rather than simply clicking a completion button.
+
+Show completed and incomplete festivals.
+
+Include progress indicators and collectible rewards.
+
+Preserve individual festival challenges, quiz questions, rewards and cultural information.
+
+---
+
+# PART 11 — MYSTERY TREASURE HUNTS
+
+Implement six multi-stage treasure expeditions.
+
+Each expedition must have:
+
+- Unique title.
+- Region.
+- Emoji.
+- Collectible treasure.
+- Three stages.
+- Individual riddles.
+- Hints.
+- Multiple-choice answers.
+- Correct-answer validation.
+- Hidden symbol spotting.
+- Stage progression.
+- Final reward.
+
+The six expeditions must cover:
+
+1. Regional heritage and cultural treasures.
+2. Chola Coast and South Indian heritage.
+3. Himalayan high passes.
+4. Ancient eastern learning and heritage.
+5. Deccan and Sahyadri heritage.
+6. Northeast India and living-root traditions.
+
+Use the following original expedition identities:
+
+- Treasure expedition with its regional heritage and hidden-symbol challenge.
+- Bronze Compass of the Chola Coast.
+- Scroll of the High Passes.
+- Manuscript of the Eastern Rivers.
+- Vault of the Deccan & Sahyadris.
+- Living Roots & Bamboo Trail.
+
+Every stage must contain its own riddle and hidden symbol.
+
+Wrong answers must provide useful hints without incorrectly advancing progress.
+
+Completing all three stages awards the collectible and configured rewards.
+
+---
+
+# PART 12 — WILDLIFE & NATURE SAFARI
+
+Implement five safari environments.
+
+1. Tropical Forests & Grasslands.
+2. Thar Desert & Salt Rann.
+3. Wetlands, Lakes & River Deltas.
+4. Himalayan & High-Altitude Peaks.
+5. Coral Atolls & Coastal Shores.
+
+Each safari must contain:
+
+- Habitat description.
+- Unique background colors.
+- Wildlife species.
+- Species names and emojis.
+- Habitat/park information.
+- Interesting animal facts.
+- Two conservation-related questions.
+- Collectible badge/token.
+- Stars and coins.
+
+Each safari contains three wildlife species.
+
+Players must respectfully observe all species and complete the conservation quiz to finish the safari.
+
+Observation must update the encyclopedia and wildlife collection.
+
+Include educational messages about conservation, habitat protection and respectful wildlife observation.
+
+---
+
+# PART 13 — MISSIONS & QUEST BOARD
+
+Create a complete quest board with nine categories:
+
+1. Daily Goals.
+2. Weekly Challenge.
+3. State Exploration.
+4. Monument Discovery.
+5. Festival Spirit.
+6. Treasure & Riddles.
+7. Wildlife Guardian.
+8. Sports & Quizzes.
+9. Mini-Game Mastery.
+
+## Daily goals
+
+Include four daily quest templates:
+
+- Daily Discovery.
+- Daily Brainwave.
+- Daily Celebration.
+- Daily Arcade Sprint.
+
+Track completion by the player's local calendar date.
+
+## Weekly challenge
+
+Implement:
+
+Weekly Explorer Sprint.
+
+Requirements:
+
+- Complete three quizzes.
+- Complete two monument discoveries.
+- Win two mini-game levels.
+
+Track the seven activities across the week.
+
+## Multi-stage quests
+
+Implement all 15 quest records.
+
+Include:
+
+- First Footprints.
+- Subcontinent Roamer.
+- Bharat Ambassador.
+- Lens on the Past.
+- Heritage Architect.
+- Light the Lamp.
+- Year of Celebrations.
+- Riddle Apprentice.
+- Master Relic Hunter.
+- Watchtower Binoculars.
+- Biosphere Protector.
+- State Scholar.
+- Two-Player Spirit.
+- Arcade Challenger.
+- Level 2 Specialist.
+
+Use the correct individual completion metrics, targets and rewards.
+
+Each quest card must show:
+
+- Category.
+- Title.
+- Description.
+- Current progress.
+- Target.
+- Progress bar.
+- Reward.
+- Claim button.
+
+Claiming must be possible only after completion and only once.
+
+Daily and weekly quest resets must be handled correctly.
+
+---
+
+# PART 14 — CULTURAL ENCYCLOPEDIA & COLLECTIBLE CARDS
+
+Create a full Cultural Encyclopedia.
+
+This is the player's collection book containing discoveries from all Indian states and UTs.
+
+Implement ten categories:
+
+1. Monuments.
+2. Foods.
+3. Festivals.
+4. Dances.
+5. Arts & Crafts.
+6. Famous Sports.
+7. Languages.
+8. Rivers.
+9. Wildlife.
+10. People.
+
+Use a card grid with:
+
+- Cultural item emoji.
+- Item name.
+- Associated state.
+- Region.
+- Rarity.
+- Description.
+- Interesting fact.
+- Discovery status.
+
+Undiscovered items must appear locked, with hidden names and question-mark symbols.
+
+Unlocked items should open a detailed information dialog.
+
+## Rarity system
+
+Use:
+
+- Common.
+- Rare.
+- Heritage.
+- Legendary.
+
+Preserve individual item rarity and descriptions.
+
+## Collection milestones
+
+Implement exactly five milestones:
+
+1. Curious Chronicler — 10%.
+2. Quarter Heritage Keeper — 25%.
+3. Halfway Curator — 50%.
+4. Grand Archivist — 75%.
+5. Master of Bharat Lore — 100%.
+
+Each milestone must have its configured star and coin reward.
+
+Show:
+
+- Total discovered items.
+- Total available items.
+- Collection percentage.
+- Category tabs.
+- Milestone progress.
+- Claimable rewards.
+
+---
+
+# PART 15 — EXPLORER'S BAZAAR / SHOP
+
+Create a working in-game shop with 19 customization items.
+
+Include four categories:
+
+1. Dresses.
+2. Caps.
+3. Backpacks.
+4. Shoes.
+
+Each item must have:
+
+- Name.
+- Emoji.
+- Price.
+- Ownership status.
+- Equipped status.
+- Buy or Equip button.
+
+The player starts with 20 coins and the default starter equipment.
+
+Implement:
+
+- Purchase validation.
+- Coin deduction.
+- Ownership tracking.
+- Equip and unequip logic.
+- Insufficient balance notifications.
+- Owned indicators.
+- Equipped indicators.
+
+The player's actual SVG avatar must change according to the selected clothing and accessories.
+
+All purchases and equipment must persist after reload.
+
+---
+
+# PART 16 — PLAYER PROFILE AND ACHIEVEMENTS
+
+Create a complete Explorer Profile.
+
+## Profile header
+
+Display:
+
+- Character avatar.
+- Explorer name.
+- Current rank.
+- Equipped items.
+
+## Five ranks
+
+1. Beginner — 0.
+2. Traveller — 20.
+3. Explorer — 60.
+4. Heritage Master — 140.
+5. India's Greatest — 260.
+
+Use the correct rank thresholds and corresponding emojis.
+
+## Journey statistics
+
+Display relevant statistics including:
+
+- States visited.
+- States completed.
+- Stars.
+- Coins.
+- Quizzes completed.
+- Perfect quizzes.
+- Mini-games won.
+- Monuments discovered.
+- Festivals completed.
+- Treasures collected.
+- Wildlife observed.
+- Encyclopedia completion.
+
+## Badges
+
+Implement all 18 original achievement badges.
+
+Each badge must have:
+
+- Unique emoji.
+- Name.
+- Description.
+- Unlock requirement.
+- Earned/locked status.
+
+Use grayscale styling for locked badges and colorful styling for earned badges.
+
+Automatically check achievements when relevant progress changes.
+
+## Reset Journey
+
+Provide a Reset Journey button.
+
+Require confirmation before resetting all progress.
+
+---
+
+# PART 17 — SETTINGS, AUDIO AND ACCESSIBILITY
+
+Create a separate settings screen.
+
+## Audio
+
+Implement:
+
+- Background Raga Music toggle.
+- Music volume slider.
+- Sound Effects toggle.
+- SFX volume slider.
+
+Use browser audio functionality to generate appropriate original background soundscapes and sound effects.
+
+Do not require external paid music APIs.
+
+## Visual settings
+
+Implement:
+
+- Full animation mode.
+- Subtle animation mode.
+- Reduced Motion toggle.
+- Large Reading Text toggle.
+
+These settings must actually affect the interface and animations.
+
+## Save data backup
+
+Provide:
+
+- Automatic local save.
+- Download Save Backup button.
+- Export JSON.
+- Load Current JSON button.
+- JSON text area.
+- Import Save JSON button.
+- Validation of imported data.
+
+The exported file should be a downloadable JSON backup.
+
+Validate imported JSON and protect against invalid or incompatible data.
+
+---
+
+# PART 18 — GAME HUD AND NAVIGATION
+
+After starting the journey, display a persistent game HUD.
+
+Include:
+
+- Current rank.
+- Stars.
+- Coins.
+- Encyclopedia completion percentage.
+
+Navigation buttons:
+
+- Map.
+- Chapters.
+- Festivals.
+- Treasure.
+- Safari.
+- Quests.
+- Book.
+- Shop.
+- Me.
+- Settings.
+
+On smaller screens, use a collapsible navigation menu.
+
+Update the HUD immediately whenever the player earns rewards or makes progress.
+
+Keep navigation consistent across every game screen.
+
+---
+
+# PART 19 — COMPLETE PROGRESSION AND REWARD ENGINE
+
+Build a centralized Python game-state system.
+
+Use structured state records and separate functions for each activity.
+
+Maintain:
+
+- Explorer information.
+- Selected character.
+- Stars.
+- Coins.
+- Current rank.
+- Destination progress.
+- Mission completion.
+- Monument clue progress.
+- Quiz best scores.
+- Mini-game records.
+- Festival progress.
+- Treasure progress.
+- Safari observations.
+- Chapter completion.
+- Quest progress.
+- Encyclopedia collections.
+- Owned items.
+- Equipped items.
+- Achievement badges.
+- Daily counters.
+- Weekly counters.
+- Audio settings.
+- Accessibility settings.
+
+Use a centralized reward function.
+
+Ensure every reward is:
+
+- Correctly calculated.
+- Granted only once.
+- Reflected in the HUD.
+- Included in saved data.
+- Included in profile statistics.
+
+The player must be able to leave a screen, visit another activity, and return without losing progress.
+
+---
+
+# PART 20 — LOCAL STORAGE AND SAVE SYSTEM
+
+Use a versioned localStorage save system.
+
+Suggested save key:
+
+iij_save_v1
+
+Requirements:
+
+1. Automatically save important game-state changes.
+2. Load saved data on startup.
+3. Display Continue Journey if a save exists.
+4. Support new journey creation.
+5. Support continuing an existing journey.
+6. Support JSON export.
+7. Support JSON import.
+8. Support complete reset.
+9. Validate data structures.
+10. Handle missing or corrupted saves gracefully.
+
+Persist the player's progress across browser sessions.
+
+---
+
+# PART 21 — RESPONSIVE DESIGN AND CONTROLS
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+The layout must adapt to smaller displays.
+
+Mobile requirements:
+
+- Collapsible navigation.
+- Single-column state cards when necessary.
+- Touch-friendly buttons.
+- Responsive canvas.
+- Touch-based mini-game controls.
+- Scrollable tabs.
+- Properly scaled text.
+- No accidental horizontal overflow.
+
+Desktop requirements:
+
+- Wider content layouts.
+- Side-by-side map and inspector.
+- Attractive card grids.
+- Keyboard support.
+
+---
+
+# PART 22 — FINAL TESTING AND QUALITY ASSURANCE
+
+Before considering the project complete, verify every major system.
+
+## Startup tests
+
+- Loader appears.
+- Pyodide initializes.
+- Retry works.
+- New Journey works.
+- Continue Journey works.
+- Character selection works.
+
+## Exploration tests
+
+- All 36 destinations appear.
+- Region filters work.
+- Map and card views work.
+- State inspector works.
+- State screens load correct information.
+
+## State tests
+
+- All six tabs work.
+- Missions can be completed.
+- Monument hotspots work.
+- Riddles work.
+- Sports cards render.
+- State quizzes work.
+- Mini-game unlock condition works.
+
+## Quiz tests
+
+- Five-question single-player mode works.
+- Difficulty progression works.
+- Timer works.
+- Answer feedback works.
+- Rewards work.
+- Local two-player mode works.
+- Turn switching works.
+- Winner calculation works.
+
+## Mini-game tests
+
+- All nine mini-games start.
+- All four levels are playable.
+- Controls work.
+- Scoring works.
+- Timers work.
+- Pause and resume work.
+- Restart works.
+- Win and loss screens work.
+- Rewards are granted correctly.
+
+## Adventure tests
+
+- Seven chapters render.
+- Ten festival experiences work.
+- Six treasure hunts work.
+- Five wildlife safaris work.
+- All quest categories work.
+- All 15 multi-stage quests work.
+
+## Collection and profile tests
+
+- All ten encyclopedia categories work.
+- Collection progress updates.
+- Milestone claims work.
+- Shop purchases work.
+- Equipment changes the avatar.
+- All 18 badges are tracked.
+- Five ranks update correctly.
+
+## Save tests
+
+- Reload preserves progress.
+- JSON export works.
+- JSON import works.
+- Reset confirmation works.
+- No duplicate rewards occur.
+
+---
+
+# PART 23 — STRICT FINAL DELIVERY RULES
+
+These rules are mandatory.
+
+1. Rebuild the complete Incredible India Journey game, not a simplified version.
+
+2. Do not omit any screen, feature, activity, game mode, reward, collectible, progression mechanic or setting specified above.
+
+3. Do not replace playable mini-games with screenshots or decorative cards.
+
+4. Do not replace the interactive India map with a static image.
+
+5. Do not replace the local two-player quiz with a single-player quiz.
+
+6. Do not create fake buttons or incomplete interactions.
+
+7. Do not leave placeholder sections.
+
+8. Do not use hardcoded fake completion states.
+
+9. Every game activity must communicate correctly with the Python game engine.
+
+10. Every screen must be connected to the main navigation.
+
+11. Preserve all destination-specific cultural data. Do not fill the states with repetitive generic information.
+
+12. Keep the original Indian heritage theme and dark saffron-gold-green visual identity.
+
+13. Maintain the single HTML file delivery format.
+
+14. Do not output separate files.
+
+15. Do not stop after generating the initial interface.
+
+16. Complete the Python engine, frontend, data structures and gameplay.
+
+17. Ensure that the generated HTML is runnable and that every important button has a working action.
+
+18. If the implementation is too large for one generation response, continue generating the remaining code in clearly marked sequential parts without omitting any section. Ultimately combine everything into one complete HTML file. Never present incomplete fragments as the finished product.
+
+# FINAL OBJECTIVE
+
+Deliver a complete, polished, fully playable Incredible India Journey game.
+
+The final result should feel like a premium Indian cultural adventure game combining:
+
+- Exploration.
+- Education.
+- Adventure.
+- Mini-games.
+- Quizzes.
+- Cultural discovery.
+- Wildlife conservation.
+- Treasure hunting.
+- Character customization.
+- Achievements.
+- Long-term progression.
+
+**The priority order is:**
+
+1. 100% feature completeness.
+2. Correct and functional gameplay.
+3. Correct Python and JavaScript integration.
+4. Complete destination-specific content.
+5. Reliable saving and progression.
+6. Premium visual design and animations.
+7. Responsive performance.
+
+Do not sacrifice functionality for appearance.
+
+Create the complete game now and provide the final single-file HTML code.
