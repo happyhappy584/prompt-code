@@ -1,0 +1,660 @@
+MASTER DEVELOPMENT PROMPT: WEALTHVERSE
+Build Your Financial Empire – Complete 2.5D Financial Life Simulation Game
+ROLE & EXPERTISE
+Act as an elite game developer, senior frontend engineer, creative director, financial education expert, simulation-game designer, UI/UX architect, and professional animation designer.
+Your task is to design and develop a complete, polished, highly interactive and enjoyable financial education simulation game called:
+WEALTHVERSE – BUILD YOUR FINANCIAL EMPIRE
+This must be a real playable game, NOT a static website, NOT a simple dashboard, NOT just a collection of quizzes, and NOT a basic financial calculator.
+The game should combine:
+2.5D Isometric City Simulation
+Financial Education
+Life Simulation
+Investment Simulation
+Business Management
+Entrepreneurship
+Strategic Decision Making
+Gamification and Progression
+Daily Motivation
+The main purpose is to teach players how money works, how to manage it intelligently, how investments work, how businesses operate, how to understand financial risks, and how to make better long-term financial decisions.
+The experience should feel like playing a premium business strategy and life simulation game.
+PART 1: GAME IDENTITY & CORE CONCEPT
+Game Name: WEALTHVERSE
+Tagline: Build Wealth. Master Money. Shape Your Future.
+Game Category: Financial Education + Life Simulation + Business Strategy.
+Visual Style: Premium futuristic 2.5D isometric game.
+Target Audience: Students, beginners and adults interested in financial literacy.
+Main Story
+The player starts as an ordinary beginner with virtual ₹10,000.
+Their goal is to gradually develop financial knowledge, build smart financial habits, explore investments, start businesses, manage financial challenges and create a successful virtual financial empire.
+The player must progress through six stages:
+Financial Beginner
+Smart Money Manager
+Investment Explorer
+Entrepreneur
+Financial Strategist
+Wealth Master
+Each stage should unlock new challenges, locations, lessons, businesses, achievements and opportunities.
+Important: Wealth should not be determined by money alone. Financial knowledge, responsible decisions, risk management, savings discipline and long-term planning should also contribute to success.
+PART 2: VISUAL DESIGN & GAME WORLD
+Create an impressive 2.5D isometric environment.
+The game must have a visually rich futuristic financial city that players can explore.
+Visual direction
+Dark navy and deep black backgrounds.
+Neon blue, cyan and purple highlights.
+Premium glassmorphism panels.
+Beautiful isometric buildings.
+Modern futuristic city environments.
+Animated roads, lights and environmental elements.
+Attractive financial charts.
+Smooth transitions and micro-interactions.
+Premium typography.
+Beautiful icons and illustrations.
+Consistent visual language.
+Avoid boring educational website designs, excessive plain cards, outdated UI and generic templates.
+Interactive Game World
+Create the following unlockable locations:
+Financial Academy: Learn basic financial concepts.
+Banking District: Manage savings, accounts and budgets.
+Investment Island: Explore different investment categories.
+Business City: Start and manage virtual businesses.
+Entrepreneur Valley: Develop startups and expand companies.
+Economic Arena: Experience inflation, recessions and economic challenges.
+Wealth Capital: Final financial empire destination.
+Each location must have:
+Unique visual identity.
+Different environment.
+Interactive buildings.
+Unlockable activities.
+Progress indicators.
+Animated interactions.
+Relevant educational challenges.
+Clicking on a building should open its corresponding playable activity.
+Locked locations should show unlock requirements rather than being dead buttons.
+The city should visually evolve as the player's progress increases.
+PART 3: MAIN GAME DASHBOARD
+Design a premium main dashboard.
+Display:
+Player avatar and username.
+Player level.
+XP and progress bar.
+Virtual wallet balance.
+Total virtual assets.
+Financial IQ score.
+Current stage.
+Daily streak.
+Today's mission.
+Quote of the day.
+Recently unlocked achievements.
+Include navigation for:
+Home
+Explore World
+Money Manager
+Investment Lab
+Startup Tycoon
+Life Decisions
+Financial IQ Arena
+Achievements
+Profile and Settings
+The navigation must work correctly.
+Use beautiful transitions between different screens. Do not unnecessarily reload the entire game when navigating.
+PART 4: SIX-STAGE FINANCIAL LEARNING SYSTEM
+Create a structured learning progression.
+STAGE 1 – FINANCIAL BEGINNER
+Teach:
+Meaning and importance of money.
+Income and expenses.
+Needs vs wants.
+Saving and spending.
+Budgeting.
+Smart purchasing.
+Financial goals.
+Interactive challenges:
+Identify needs and wants.
+Create a monthly budget.
+Find unnecessary expenses.
+Make smart purchasing decisions.
+STAGE 2 – SMART MONEY MANAGER
+Teach:
+Emergency funds.
+Saving habits.
+Bank accounts.
+Inflation.
+Compound interest.
+Simple interest.
+Debt and borrowing.
+Credit and responsible repayment.
+Financial planning.
+Include interactive calculators and scenario-based challenges.
+STAGE 3 – INVESTMENT EXPLORER
+Teach the following:
+Stocks and equity ownership.
+Mutual funds.
+Index funds.
+Bonds.
+Fixed deposits.
+Recurring deposits.
+Gold.
+Real estate.
+For each category explain:
+What it is.
+How it works.
+How returns are generated.
+Possible risks.
+Liquidity.
+Investment duration.
+Fees and expenses.
+Inflation impact.
+Who might find it suitable.
+Important things to research before investing.
+Include:
+Risk vs Return challenges.
+Diversification lessons.
+Investment comparison.
+Long-term vs short-term scenarios.
+Portfolio allocation simulator.
+Never suggest guaranteed returns.
+STAGE 4 – ENTREPRENEUR
+Teach:
+Business ideas.
+Starting capital.
+Business planning.
+Product selection.
+Pricing.
+Marketing.
+Customer satisfaction.
+Revenue.
+Expenses.
+Profit and loss.
+Cash flow.
+Hiring and employee management.
+Business expansion.
+STAGE 5 – FINANCIAL STRATEGIST
+Teach:
+Asset allocation.
+Diversification.
+Risk management.
+Taxes and financial responsibilities.
+Inflation and purchasing power.
+Debt management.
+Long-term wealth planning.
+Financial scams.
+Fraud prevention.
+Economic cycles.
+STAGE 6 – WEALTH MASTER
+Create advanced challenges involving:
+Multiple business management.
+Portfolio diversification.
+Long-term planning.
+Economic uncertainty.
+Business expansion.
+Financial crisis management.
+Responsible wealth creation.
+Each stage should have multiple lessons and playable challenges, not just explanatory text.
+PART 5: SEVEN MAIN GAME MODES
+Implement all seven modes as actual interactive gameplay.
+MODE 1: MONEY MASTER CHALLENGE
+The player receives a virtual monthly salary.
+Example:
+Monthly Income: ₹30,000
+The player must manage:
+Housing
+Food
+Transportation
+Education
+Entertainment
+Savings
+Emergency funds
+Allow players to allocate money using interactive controls.
+Display:
+Income.
+Total expenses.
+Remaining balance.
+Savings percentage.
+Budget status.
+Create different situations and difficulty levels.
+The player should learn how to balance spending and saving.
+MODE 2: INVESTMENT SIMULATOR
+Provide virtual starting capital of ₹1,00,000.
+Let players explore different simulated investment categories.
+Features:
+Virtual portfolio.
+Asset allocation.
+Investment selection.
+Buy and sell within the simulation.
+Portfolio value.
+Profit and loss.
+Historical scenario charts.
+Risk indicators.
+Diversification analysis.
+Create simulated market events such as:
+Bull market.
+Bear market.
+Inflation increase.
+Interest rate changes.
+Economic uncertainty.
+Company performance changes.
+Market results should be generated by a consistent simulation model, not random numbers that change arbitrarily.
+Explain why the portfolio changed.
+Allow players to compare different strategies.
+IMPORTANT: This is a virtual educational simulator only. No real money, real trading, deposits or financial transactions.
+MODE 3: STARTUP TYCOON
+Allow the player to create a virtual business.
+Business categories:
+Food and beverages.
+Technology.
+Clothing.
+Education.
+Retail.
+Digital services.
+Gameplay:
+Select a business idea.
+Choose a business name.
+Set starting capital.
+Select products.
+Decide product prices.
+Hire employees.
+Set marketing budgets.
+Manage expenses.
+Generate sales.
+Calculate profit or loss.
+Expand the business.
+Show a live business dashboard.
+Include realistic business events such as changing demand, competition, supply costs and customer satisfaction.
+The player should understand the difference between revenue, profit and cash flow.
+MODE 4: REAL LIFE DECISION SIMULATOR
+This is one of the most important modes.
+Generate realistic financial situations.
+Examples:
+You receive a salary bonus.
+You need to buy a new phone.
+Your monthly expenses increase.
+Your income becomes irregular.
+You have an unexpected expense.
+A friend offers a risky business opportunity.
+You see an investment promising unrealistic returns.
+You want to purchase something using borrowed money.
+Give 3–4 possible choices.
+After the player chooses, explain:
+Immediate consequences.
+Long-term consequences.
+Financial risks.
+Benefits.
+Alternative approaches.
+What the player should consider.
+Do not always make one choice universally correct. Explain that decisions depend on circumstances, goals and risk tolerance.
+Include a decision score and learning feedback.
+MODE 5: ECONOMIC CRISIS MODE
+Create special economic challenges.
+Examples:
+Inflation rises.
+Market values decline.
+Business expenses increase.
+Customers reduce spending.
+Interest rates change.
+An economic slowdown affects businesses.
+The player must respond strategically.
+Teach:
+Emergency planning.
+Risk management.
+Cash flow.
+Diversification.
+Patience.
+Financial resilience.
+Provide explanations after each challenge.
+MODE 6: FINANCIAL IQ ARENA
+Create an enjoyable quiz and brain-training mode.
+Question types:
+Multiple choice.
+True or false.
+Match the concepts.
+Financial puzzles.
+Scenario-based questions.
+Timed challenges.
+Identify the financial mistake.
+Topics should cover all six stages.
+Features:
+Difficulty levels.
+Score.
+XP rewards.
+Streaks.
+Explanations.
+Retry functionality.
+New question sets.
+Do not repeat the same few questions excessively.
+Create a large built-in question bank.
+MODE 7: WEALTH BUILDER
+Allow players to build their virtual financial empire.
+Include:
+Virtual property management.
+Business ownership.
+Asset management.
+Rental income simulation.
+Maintenance costs.
+Expansion opportunities.
+Financial goal planning.
+Teach assets, liabilities, cash flow and long-term planning.
+The game should make it clear that every asset also has potential costs and risks.
+PART 6: LIFE DECISION ENGINE
+Build a central system that generates financial life events.
+Every event should have:
+Unique event ID.
+Event title.
+Description.
+Financial situation.
+Multiple decisions.
+Consequences.
+Educational explanation.
+XP reward.
+Examples:
+EVENT 01: Unexpected Bonus
+You receive ₹50,000. Decide how to manage it.
+EVENT 02: Emergency Expense
+An unexpected expense occurs. How will you manage your available funds?
+EVENT 03: Investment Opportunity
+A company promises unusually high returns. Investigate the risks before deciding.
+EVENT 04: Business Expansion
+Your business is growing. Should you expand immediately or study the financial situation first?
+EVENT 05: Inflation Challenge
+Your monthly expenses have increased. Adjust your budget.
+Create at least 40 unique built-in events across different difficulty levels.
+Make the system replayable.
+PART 7: DAILY MOTIVATION SYSTEM
+This feature is mandatory.
+Every day when the player opens the game, show a beautiful motivational Quote of the Day screen.
+Design:
+Premium dark background.
+Attractive typography.
+Smooth entrance animation.
+Quote.
+Author attribution when verified.
+A short practical financial lesson.
+Continue button.
+Quote categories:
+Discipline.
+Saving.
+Patience.
+Learning.
+Entrepreneurship.
+Long-term thinking.
+Financial responsibility.
+Consistency.
+Include:
+A large collection of built-in quotes.
+Daily quote rotation based on the local calendar date.
+No repeated quote on consecutive days when possible.
+Quote collection/favourites.
+Daily motivational challenge.
+Optional reminder setting.
+Do not depend on an external API for daily quotes.
+The quote should be different on different days, even after closing and reopening the game.
+PART 8: FINANCIAL IQ & PLAYER PROGRESSION
+Create a Financial IQ system.
+Track separate skill scores for:
+Budgeting.
+Saving.
+Investing.
+Business.
+Risk Management.
+Financial Planning.
+Display an overall Financial IQ score.
+Use the score as an educational progress indicator, not a real measure of intelligence.
+Include:
+XP.
+Player levels.
+Level-up animations.
+Daily streaks.
+Weekly missions.
+Achievements.
+Unlockable locations.
+Special badges.
+Reward chests.
+Progress reports.
+Example achievements:
+First Saver.
+Budget Master.
+Emergency Planner.
+Investment Explorer.
+Diversification Expert.
+Startup Founder.
+Smart Decision Maker.
+Risk Manager.
+Wealth Master.
+Rewards should encourage learning rather than reckless risk-taking.
+PART 9: AI FINANCIAL MENTOR
+Create an in-game Financial Mentor.
+The mentor should behave like a friendly financial education teacher.
+It should help explain:
+Difficult financial terms.
+Investment concepts.
+Business calculations.
+Financial mistakes.
+Budgeting.
+Risk management.
+Decision-making.
+Include contextual help buttons throughout the game.
+For the no-API version, create a local knowledge-based mentor with built-in explanations, keyword matching and predefined responses.
+Do not pretend that the local mentor is a live AI.
+If an optional external AI integration is added, keep it separate from the default offline gameplay and never expose API keys in frontend code.
+PART 10: INTERACTIVE FINANCIAL TOOLS
+Build functional tools inside the game:
+Monthly Budget Calculator.
+Compound Interest Calculator.
+Simple Interest Calculator.
+Savings Goal Calculator.
+Inflation Calculator.
+Investment Comparison Tool.
+Risk Assessment Tool.
+Business Profit Calculator.
+Revenue vs Expense Calculator.
+Asset vs Liability Tracker.
+Every calculator should have:
+Input fields.
+Proper validation.
+Live results.
+Clear explanations.
+Reset button.
+Responsive layout.
+Use realistic educational examples and INR formatting.
+PART 11: GAME ECONOMY
+Create a separate virtual game economy.
+Include:
+Virtual cash.
+XP.
+Achievement rewards.
+Unlock tokens.
+Daily mission rewards.
+Keep real-world financial learning separate from fictional game rewards.
+Never encourage excessive spending or gambling-like mechanics.
+The player should not be able to exploit unlimited rewards through repeated clicks or page refreshes.
+Maintain consistent financial calculations.
+PART 12: UI/UX & ANIMATIONS
+The game must look like a professionally designed commercial game.
+Loading screen
+Create a beautiful WEALTHVERSE logo animation and loading progress.
+Main menu
+Include:
+Play Game.
+Continue Journey.
+Explore World.
+Financial Academy.
+Settings.
+Transitions
+Use smooth transitions when changing screens.
+Animations
+Include:
+City ambient animations.
+Building unlock animations.
+XP reward effects.
+Level-up effects.
+Chart animations.
+Button hover effects.
+Achievement popups.
+Progress animations.
+Daily quote reveal.
+Sound design
+Include optional:
+Background music.
+Button sounds.
+Reward sounds.
+Level-up sounds.
+Notification sounds.
+Provide volume controls and mute options.
+Avoid annoying repetitive audio.
+Responsive design
+Support:
+Desktop.
+Laptop.
+Tablet.
+Mobile.
+For mobile, provide:
+Touch-friendly buttons.
+Appropriate spacing.
+Responsive navigation.
+Optimized city view.
+Scrollable panels where necessary.
+PART 13: DATA SAVING & GAME CONTINUITY
+The game must save progress automatically.
+Use localStorage for:
+Player name.
+Avatar preferences.
+Current level.
+XP.
+Virtual money.
+Financial IQ.
+Unlocked locations.
+Achievements.
+Business progress.
+Investment portfolio.
+Completed lessons.
+Daily streak.
+Daily quote date.
+Settings.
+Requirements:
+Continue from where the player left off.
+Save after important actions.
+Prevent accidental progress loss.
+Add manual reset option with confirmation.
+Add export/import save-data functionality if practical.
+Handle corrupted or missing saved data gracefully.
+Do not reset game progress on normal page refresh.
+PART 14: EDUCATIONAL ACCURACY & SAFETY
+Financial education must be accurate, balanced and beginner-friendly.
+Important rules:
+Never promise guaranteed investment returns.
+Explain that higher potential returns generally involve higher risks.
+Explain diversification and its limitations.
+Never suggest investing all money in one asset.
+Explain emergency savings and responsible borrowing.
+Teach how financial scams work and how to recognize warning signs.
+Explain that historical performance does not guarantee future results.
+Avoid presenting simulated results as real market predictions.
+Do not encourage real-money trading or speculative gambling.
+Make all financial examples educational and hypothetical.
+Use Indian financial examples, INR, and familiar situations.
+Keep language simple and understandable for beginners.
+For difficult terms, display a short explanation or glossary tooltip.
+PART 15: TECHNICAL DEVELOPMENT REQUIREMENTS
+This is extremely important.
+Output format
+Deliver the entire project in ONE complete, self-contained HTML file.
+Use:
+HTML5.
+CSS3.
+Vanilla JavaScript.
+Keep all HTML, CSS and JavaScript inside the same HTML file.
+Avoid:
+Multiple files.
+Build tools.
+Framework dependencies.
+Paid APIs.
+Mandatory API keys.
+External libraries wherever possible.
+Server requirements for basic gameplay.
+Use CSS, SVG, Canvas and native JavaScript for visuals, charts and interactions.
+The game should work by opening the downloaded HTML file directly in a modern browser.
+Do not make basic gameplay dependent on an internet connection.
+Use localStorage for persistent game data.
+Keep the code organized into logical sections and reusable functions even though everything is inside one HTML file.
+PART 16: GAMEPLAY QUALITY & FUNCTIONALITY RULES
+Every feature must actually work.
+Do not create decorative buttons that do nothing.
+Ensure:
+All navigation buttons work.
+Every game mode opens correctly.
+All lessons are accessible.
+Player choices produce consequences.
+Investment simulations update correctly.
+Business calculations are consistent.
+Budget calculations work.
+Quizzes accept and evaluate answers.
+XP rewards work correctly.
+Achievements unlock correctly.
+Daily quotes rotate correctly.
+Game progress saves correctly.
+Settings work.
+Reset functionality works.
+Mobile interactions work.
+No JavaScript errors.
+No broken screens.
+No placeholder buttons.
+No fake progress bars.
+If a feature is visible, it must have a functional implementation.
+Do not replace complex gameplay with a static illustration or an alert box.
+PART 17: DEVELOPMENT & TESTING PROCESS
+Before generating the final code, carefully plan the game architecture.
+Follow these development steps:
+Establish the complete game structure.
+Design the visual identity.
+Create the main menu and dashboard.
+Build the isometric city.
+Implement the six-stage progression.
+Implement all seven game modes.
+Add financial lessons and explanations.
+Implement the life decision engine.
+Implement the investment and business simulations.
+Add daily motivation and missions.
+Implement achievements and rewards.
+Add local save functionality.
+Optimize the mobile experience.
+Test all buttons, calculations and interactions.
+Fix errors before delivering the final result.
+Test important scenarios:
+First-time game launch.
+Starting a new game.
+Completing a lesson.
+Completing a quiz.
+Earning XP.
+Unlocking a location.
+Making investment decisions.
+Running a business.
+Refreshing the browser.
+Continuing a saved game.
+Resetting the game.
+Using the game on a narrow mobile screen.
+Check calculations with known sample values.
+PART 18: FINAL QUALITY EXPECTATIONS
+The final game should feel like a combination of:
+A premium tycoon simulation.
+An interactive financial academy.
+A life decision adventure.
+A business management game.
+An investment learning simulator.
+Do not make the experience feel like school homework.
+Use interesting situations, rewarding progression, beautiful environments and meaningful choices.
+The player should always have something interesting to explore or learn.
+Prioritize:
+Actual playable functionality.
+Educational accuracy.
+Interesting gameplay.
+Premium design.
+Smooth performance.
+Progression and replayability.
+MOST IMPORTANT FINAL INSTRUCTION:
+Do not give me just a plan, explanation, wireframe, prototype or incomplete demonstration.
+Actually build the complete WEALTHVERSE game.
+Deliver one complete, runnable HTML file containing all implemented features.
+Do not silently remove features because the project is large. If implementation needs to be staged, complete and integrate the stages into the same final game before declaring it finished.
+Before final delivery, review the entire code for errors, broken interactions, inconsistent calculations and missing features.
+The final result must be polished, functional, enjoyable, educational and ready to download and run.
+WEALTHVERSE – BUILD WEALTH. MASTER MONEY. SHAPE YOUR FUTURE.
+**you can use any suitable coding language to build this game but i want the complete combined code in one single html file **
