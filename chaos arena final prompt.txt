@@ -1,0 +1,1657 @@
+# MASTER PROMPT: RECREATE CHAOS ARENA — THE ARENA HAS A MIND
+
+## 1. PROJECT OVERVIEW AND CORE OBJECTIVE
+
+Create a complete, polished, fully playable recreation of my existing game **CHAOS ARENA — THE ARENA HAS A MIND**.
+
+Game genre:
+- Futuristic 2D top-down shooter.
+- Action and survival.
+- Adaptive AI enemy combat.
+- Wave-based combat.
+- Boss battles.
+- Solo and real-time multiplayer.
+- Player progression and customization.
+
+The central concept is that the arena itself behaves like an intelligent opponent. It observes the player's movement, weapon preferences, aggression, exploration, and combat habits, then adapts its enemy behaviour and arena events accordingly.
+
+This must be a complete game, not a prototype, demo, static UI, or simplified remake.
+
+**MOST IMPORTANT INSTRUCTION: Recreate the existing game and its complete feature set. Do not remove, replace, simplify, or overlook any original gameplay mechanic, screen, system, visual element, or interaction.**
+
+---
+
+# 2. MANDATORY CODE DELIVERY FORMAT
+
+This requirement is extremely important.
+
+Deliver the entire game in:
+
+**ONE SINGLE, COMPLETE, SELF-CONTAINED HTML FILE.**
+
+The final code must contain:
+
+1. HTML structure.
+2. CSS styling.
+3. JavaScript logic.
+4. React-based frontend and UI components.
+5. Python-based game engine and backend logic.
+6. Canvas rendering system.
+7. Game physics and collision handling.
+8. AI intelligence and behavioural analysis.
+9. Multiplayer networking integration.
+10. Audio system.
+11. Animations and visual effects.
+12. Save and progression system.
+
+### Required technical architecture
+
+- HTML5 for the main document.
+- CSS for all visual styling.
+- JavaScript for frontend interaction, rendering coordination, networking, and UI state.
+- React for the component-based interface.
+- Python executed through Pyodide for the core game simulation and backend.
+- HTML Canvas 2D for the actual game world.
+- PeerJS for peer-to-peer multiplayer networking.
+- Optional WebSocket relay and configurable custom PeerJS server support.
+
+Use the same general architecture as the original project.
+
+The Python game engine must be embedded directly inside the HTML file and initialized through Pyodide. Do not create a separate Python file.
+
+Do not output:
+- Separate CSS files.
+- Separate JavaScript files.
+- Separate Python files.
+- Multiple HTML files.
+- ZIP archives.
+- Incomplete code snippets.
+
+All code must be combined into one downloadable and runnable `.html` file.
+
+Use external CDN dependencies only where necessary and load them reliably. The game should work when hosted on a suitable web server such as Netlify or GitHub Pages.
+
+---
+
+# 3. GAME VISUAL IDENTITY AND DESIGN LANGUAGE
+
+Preserve the original CHAOS ARENA futuristic cyberpunk visual identity.
+
+### Colour palette
+
+Use a dark futuristic interface with:
+- Deep navy backgrounds.
+- Dark blue panels.
+- Electric cyan.
+- Neon sky blue.
+- Purple.
+- Magenta.
+- Red and orange for danger.
+- Emerald green for success.
+- Amber for rewards and coins.
+
+### Typography
+
+Use the following font families:
+- Chakra Petch: futuristic headings.
+- JetBrains Mono: statistics, numbers, and technical information.
+- Plus Jakarta Sans: general UI text.
+
+### UI design
+
+Recreate the original design language:
+- Dark glass-like panels.
+- Neon borders.
+- Glowing elements.
+- Subtle gradients.
+- Rounded cards.
+- Clean typography.
+- Animated buttons.
+- Hover transitions.
+- Smooth modal transitions.
+- Futuristic status indicators.
+- Colour-coded game information.
+
+Avoid a generic or boring shooter interface.
+
+The game should feel like an advanced futuristic combat simulation.
+
+### Main visual environment
+
+The actual game must use a 2D top-down perspective.
+
+Include:
+- Detailed arena floors.
+- Grid-based floor patterns.
+- Neon lighting.
+- Animated environmental elements.
+- Walls and obstacles.
+- Glowing player characters.
+- Different enemy silhouettes.
+- Projectiles and weapon trails.
+- Explosions and particles.
+- Dynamic camera movement.
+- Screen shake and impact feedback.
+
+The game world should be rendered using Canvas 2D.
+
+---
+
+# 4. MAIN MENU AND HOME SCREEN
+
+Create the complete CHAOS ARENA home screen.
+
+Display:
+
+**CHAOS ARENA**
+*THE ARENA HAS A MIND*
+
+Include:
+- Futuristic game logo and title.
+- Animated background.
+- Live-looking arena environment.
+- Ambient enemy bots.
+- Player character presentation.
+- Main Play button.
+- Multiplayer button.
+- Character customization.
+- Weapon upgrades.
+- AI Intelligence dashboard.
+- Player Profile.
+- Achievements.
+- Settings.
+- How to Play.
+
+Also display relevant player progression information:
+- Current level.
+- XP progress.
+- Coins.
+- Selected character skin.
+- Selected game mode.
+- Selected arena.
+
+The home screen must be functional. Every button must open its correct screen or perform its intended action.
+
+The original desktop controls summary should also be visible:
+
+WASD Move · Mouse Aim & Shoot · Space Dash · Q Special · E Interact · 1–4 Weapons · Esc Pause.
+
+Include the original tagline:
+
+"The Arena watches. The Arena learns. The Arena adapts."
+
+---
+
+# 5. FOUR GAME MODES
+
+Implement all four original game modes with their individual rules.
+
+## MODE 1: SURVIVAL
+
+Name: Survival
+
+Tagline: Endless Escalating Waves.
+
+Gameplay:
+- Player fights increasingly difficult waves of enemy combat bots.
+- Enemy difficulty increases as waves progress.
+- New enemy combinations appear.
+- Player collects coins and pickups.
+- Player manages health and energy.
+- Arena hazards create additional challenges.
+- The game continues until the player is defeated.
+
+Special rule:
+- Wave 6 and beyond introduce Overlord anomalies.
+- In the original progression, Overlord boss encounters also occur at every fifth wave.
+
+The objective is to survive as many waves as possible.
+
+## MODE 2: AI CHALLENGE
+
+Name: AI Challenge
+
+Tagline: Rapid Neural Adaptation.
+
+Gameplay:
+- The arena AI operates at increased learning intensity.
+- AI observes player behaviour.
+- AI counters preferred movement lanes.
+- AI analyses weapon usage.
+- AI reacts to aggressive and repetitive combat patterns.
+- Enemies become more strategically challenging.
+
+Special rules:
+- AI intensity multiplier: 1.35.
+- Faster AI evaluation.
+- More frequent dynamic arena events.
+- Clear six adaptive waves to achieve Neural Override Victory.
+
+## MODE 3: TIME ATTACK
+
+Name: Time Attack
+
+Tagline: 120-Second High-Intensity Blitz.
+
+Gameplay:
+- The player has 120 seconds.
+- Eliminate high-value enemies.
+- Collect rewards.
+- Hack Data Cores.
+- Survive escalating combat pressure.
+- Manage the countdown carefully.
+
+Victory target:
+Reach 1,800 points or successfully survive and clear the required waves within the 120-second limit.
+
+Display a highly visible countdown timer.
+
+## MODE 4: BOSS BATTLE
+
+Name: Boss Battle
+
+Tagline: Confront The Overlord.
+
+Gameplay:
+- Direct confrontation against THE OVERLORD.
+- No ordinary wave progression required before the initial boss encounter.
+- The boss has three combat phases.
+- Boss attacks adapt to the player's combat habits.
+- Boss health and phase information must be displayed.
+- Each phase should have increasingly challenging behaviour.
+
+Victory condition:
+Defeat all three phases of THE OVERLORD.
+
+---
+
+# 6. PLAYER CHARACTER SYSTEM
+
+Create the original player character system.
+
+The player must:
+- Move freely in all directions.
+- Aim using the mouse.
+- Fire the selected weapon.
+- Dash to evade enemy attacks.
+- Use the special Kinetic Nova ability.
+- Interact with Data Cores.
+- Collect pickups.
+- Take damage.
+- Recover health.
+- Manage energy.
+
+Implement:
+- Player health.
+- Maximum health.
+- Energy.
+- Maximum energy.
+- Movement speed.
+- Dash cooldown.
+- Special ability cooldown.
+- Temporary invulnerability.
+- Hit reactions.
+- Knockback.
+- Death state.
+- Respawn logic in multiplayer.
+
+The player should have a visible futuristic mechanical design with neon lighting.
+
+---
+
+# 7. CHARACTER SKINS AND CUSTOMIZATION
+
+Recreate all four original character skins.
+
+### 1. Vanguard Mk-IV
+
+Subtitle: Balanced Cyber-Striker.
+
+- Primary colour: Sky blue.
+- Balanced statistics.
+- Unlock cost: Free.
+- Standard movement and energy output.
+
+### 2. Phantom Recon
+
+Subtitle: High-Agility Infiltrator.
+
+- Primary colour: Cyan.
+- Unlock cost: 100 coins.
+- +10% movement speed.
+- +3 energy regeneration per second.
+
+### 3. Crimson Reaper
+
+Subtitle: Overclocked Assault Unit.
+
+- Primary colour: Crimson red.
+- Unlock cost: 180 coins.
+- +15 maximum HP.
+- +5% movement speed.
+
+### 4. Aegis Sentinel
+
+Subtitle: Armored Bastion Frame.
+
+- Primary colour: Purple.
+- Unlock cost: 260 coins.
+- +35 maximum HP.
+- +4 energy regeneration per second.
+- Slightly reduced movement speed.
+
+### Character selection screen
+
+Display:
+- Character name.
+- Character subtitle.
+- Visual preview.
+- Primary colour.
+- Ability/statistical bonuses.
+- Unlock price.
+- Locked/unlocked status.
+- Select button.
+- Unlock button.
+
+The selected skin must actually affect the player's appearance and applicable statistics.
+
+Save unlocked skins and selected skin permanently.
+
+---
+
+# 8. FOUR-WEAPON ARSENAL
+
+Implement all four original weapons.
+
+### Weapon 1: Plasma Blaster
+
+Role: Balanced Auto.
+
+- Key: 1.
+- Damage: 22.
+- Fire cooldown: 0.16 seconds.
+- Projectile speed: 760.
+- Range: 720.
+- Spread: 0.04.
+- One projectile.
+- No energy cost.
+- Cyan/blue projectiles.
+
+### Weapon 2: Energy Shotgun
+
+Role: Close Burst.
+
+- Key: 2.
+- Damage: 15 per projectile.
+- Fire cooldown: 0.44 seconds.
+- Projectile speed: 680.
+- Range: 380.
+- Spread: 0.34.
+- Six pellets.
+- Energy cost: 6.
+- Orange projectiles.
+
+### Weapon 3: Laser Rifle
+
+Role: Precision Pierce.
+
+- Key: 3.
+- Damage: 54.
+- Fire cooldown: 0.38 seconds.
+- Projectile speed: 1250.
+- Range: 1150.
+- Spread: 0.005.
+- One projectile.
+- Energy cost: 8.
+- Piercing projectiles.
+- Purple laser effects.
+
+### Weapon 4: Electric Cannon
+
+Role: Chain Surge.
+
+- Key: 4.
+- Damage: 36.
+- Fire cooldown: 0.34 seconds.
+- Projectile speed: 620.
+- Range: 640.
+- Spread: 0.03.
+- One projectile.
+- Energy cost: 11.
+- Chain radius: 150.
+- Cyan electric effects.
+
+### Weapon mechanics
+
+Every weapon must:
+- Have its own shooting behaviour.
+- Have its own projectile appearance.
+- Use individual damage values.
+- Respect fire cooldowns.
+- Respect energy requirements.
+- Have separate upgrade levels.
+- Be switchable through keyboard and mouse wheel.
+
+Include:
+- Weapon selection.
+- Active weapon indicator.
+- Weapon cooldown.
+- Energy management.
+- Weapon upgrade system.
+- Weapon level indicators.
+
+### Weapon upgrades
+
+- Maximum level: 5.
+- Individual upgrade costs.
+- Weapon damage must increase according to its upgrade level.
+- Display damage by level.
+- Show upgrade costs.
+- Show whether the player can afford an upgrade.
+- Deduct coins correctly.
+- Save upgraded weapon levels.
+
+Preserve the original upgrade-cost formula:
+
+`60 + (current level - 1) × 55`
+
+---
+
+# 9. ENEMY AI SYSTEM
+
+Implement all six original enemy types.
+
+### 1. Hunter Bot
+
+Role:
+Relentless close-range pursuer that flanks corners.
+
+- Health: 58.
+- Speed: 195.
+- Radius: 17.
+- Red appearance.
+- Aggressive chasing and flanking behaviour.
+
+### 2. Sniper Bot
+
+Role:
+Maintains optimal distance and telegraphs precision beams.
+
+- Health: 50.
+- Speed: 135.
+- Radius: 16.
+- Purple appearance.
+- Ranged attacks.
+- Distance management.
+- Telegraph attacks before firing.
+
+### 3. Tank Bot
+
+Role:
+Heavy-armour juggernaut.
+
+- Health: 165.
+- Speed: 88.
+- Radius: 26.
+- Orange appearance.
+- Shockwave slam.
+- Cannon fire.
+- Heavy combat behaviour.
+
+### 4. Shield Bot
+
+Role:
+Directional energy barrier.
+
+- Health: 95.
+- Speed: 122.
+- Radius: 20.
+- Blue appearance.
+- Blocks frontal attacks.
+- Counters the player's favourite weapon.
+- Uses protective screens.
+
+### 5. Hacker Bot
+
+Role:
+Area denial and electronic disruption.
+
+- Health: 68.
+- Speed: 148.
+- Radius: 17.
+- Cyan appearance.
+- Deploys laser zones.
+- Deploys EMP zones.
+- Disrupts safe camping routes.
+
+### 6. THE OVERLORD
+
+Role:
+Adaptive three-phase Arena Sovereign.
+
+- Health: 1350.
+- Speed: 105.
+- Radius: 44.
+- Crimson and purple appearance.
+- Three boss phases.
+- Adaptive attacks.
+- Weapon-countering resistance.
+- Unique boss health bar.
+- Phase transitions.
+- Boss-specific visual effects.
+
+Every enemy must have unique visual identity, attack patterns, movement behaviour, health, and combat logic.
+
+Enemies must not behave like identical objects with different colours.
+
+---
+
+# 10. THE ADAPTIVE AI INTELLIGENCE SYSTEM
+
+THIS IS THE MOST IMPORTANT FEATURE OF CHAOS ARENA.
+
+Do not replace it with basic random enemy difficulty.
+
+Implement an actual telemetry-based behavioural analysis system.
+
+### A. Behaviour tracking
+
+Continuously observe the player's:
+
+1. Movement direction.
+2. Movement speed.
+3. Movement repetition.
+4. Preferred movement lanes.
+5. Aggression.
+6. Risk-taking.
+7. Exploration.
+8. Weapon usage.
+9. Combat efficiency.
+10. Survival performance.
+11. Enemy proximity.
+12. HP management.
+13. Nearby enemy count.
+14. Interaction and pickup behaviour.
+
+Collect movement and combat samples throughout the game.
+
+### B. Player behavioural profile
+
+Calculate and display:
+
+- Aggression Score.
+- Exploration Score.
+- Risk-Taking Score.
+- Survival Performance.
+- Combat Efficiency.
+- Movement Predictability.
+
+Also determine:
+- Movement Preference.
+- Directional Bias.
+- Weapon Preference.
+- Weapon Usage Share.
+- Rounds Analyzed.
+
+Use a proper telemetry aggregation and profile-computation system.
+
+The AI should combine current-run observations with saved historical player behaviour.
+
+### C. AI countermeasures
+
+The AI must react to player habits.
+
+**Aggressive Play**
+
+If the player is highly aggressive:
+- Snipers maintain greater distance.
+- Shield Bots deploy protective screens.
+- Enemy pressure changes accordingly.
+
+**Repetitive Movement**
+
+If the player repeatedly uses the same movement lanes:
+- The arena can generate temporary barriers.
+- Predictable routes become less safe.
+- Movement strategies must change.
+
+**Single-Weapon Dependency**
+
+If the player repeatedly uses one weapon:
+- Shield Bots adapt.
+- The Overlord calibrates resistance.
+- Adapted armour can reduce damage from the dominant weapon by 40%.
+
+**Exploration**
+
+Recognize exploration behaviour and provide additional opportunities, including Data Cores.
+
+### D. AI evaluation
+
+Preserve the original evaluation intervals:
+- Normal modes: approximately every 5 seconds.
+- AI Challenge: approximately every 3.5 seconds.
+
+AI dynamic events:
+- Normal modes: approximately every 8 seconds.
+- AI Challenge: approximately every 5.5 seconds.
+
+The AI should issue visible alert messages when new countermeasures activate.
+
+### E. AI Intelligence Dashboard
+
+Create a dedicated screen named:
+
+**THE ARENA'S INTELLIGENCE**
+
+Include:
+- Behaviour metrics.
+- Animated percentage bars.
+- Radar/spider chart.
+- Movement Preference.
+- Directional Bias.
+- Weapon Preference.
+- Weapon Usage Share.
+- AI Status.
+- Active Countermeasures.
+- AI Status Messages.
+- Recent AI Log History.
+- Rounds Analyzed.
+
+The dashboard should update as the game progresses.
+
+### F. Persistent AI memory
+
+The AI should remember previous runs.
+
+Store:
+- Player behavioural profile.
+- Previous run analysis.
+- Weapon preferences.
+- Movement habits.
+- AI log history.
+- Number of rounds analysed.
+- Cumulative sector visits.
+
+When a new game starts, load the saved AI profile.
+
+Also provide a Reset AI Memory function inside Settings.
+
+---
+
+# 11. FOUR ORIGINAL ARENAS
+
+Recreate all four environments.
+
+### 1. Neon City
+
+- Subtitle: Urban Sector · Laser Grids.
+- Dark blue floor.
+- Blue grid.
+- Blue and purple accents.
+- Laser hazards.
+- Free unlock.
+
+### 2. Cyber Lab
+
+- Subtitle: Containment Wing · Energy Fields.
+- Dark cyan floor.
+- Cyan grid.
+- Cyan and blue accents.
+- Energy hazards.
+- Free unlock.
+
+### 3. Volcanic Core
+
+- Subtitle: Thermal Reactor · Plasma Vents.
+- Dark volcanic floor.
+- Orange grid.
+- Orange and red accents.
+- Lava hazards.
+- Unlock cost: 120 coins.
+
+### 4. Shadow Base
+
+- Subtitle: Black Ops Vault · EMP Zones.
+- Dark purple floor.
+- Purple and pink accents.
+- EMP hazards.
+- Unlock cost: 220 coins.
+
+### Arena requirements
+
+Each arena must have:
+- Different floor colours.
+- Different grid colours.
+- Different environmental details.
+- Unique obstacle arrangements.
+- Appropriate hazard mechanics.
+- Different visual atmosphere.
+
+Preserve the original arena world dimensions:
+
+1800 × 1200.
+
+Implement:
+- Walls and obstacles.
+- Static obstacles.
+- Moving obstacles.
+- Collision detection.
+- Arena boundaries.
+- Camera tracking.
+- Minimap representation.
+
+---
+
+# 12. ARENA HAZARDS AND DYNAMIC EVENTS
+
+The game must include active environmental threats.
+
+Implement:
+- Laser hazards.
+- Energy hazards.
+- Lava hazards.
+- EMP hazards.
+- Temporary hazard zones.
+- Circular hazard zones.
+- Rectangular hazard zones.
+- Warning/warm-up periods.
+- Hazard activation.
+- Damage over time.
+- Hazard expiration.
+
+The AI should dynamically create arena events.
+
+Examples:
+- Temporary movement-lane barriers.
+- New Data Core appearances.
+- Additional hazard zones.
+- Changes in safe movement areas.
+
+Hazards must have visible warning indicators before becoming dangerous.
+
+---
+
+# 13. PICKUPS AND DATA CORES
+
+Implement all original pickup types.
+
+### Health Pickup
+- Restores player health.
+- Cannot exceed maximum health.
+
+### Energy Pickup
+- Restores energy.
+- Cannot exceed maximum energy.
+
+### Coin Pickup
+- Adds coins.
+- Gives 20 score points.
+
+### Data Core
+- Requires player interaction.
+- Press E to hack.
+- Adds 22 coins.
+- Adds 140 score.
+- Restores 20 HP.
+- Restores 35 energy.
+- Displays a hacking notification.
+- Creates cyan particle effects.
+
+Pickups should:
+- Have unique colours.
+- Have glowing appearances.
+- Animate and pulse.
+- Expire after their lifetime.
+- Display collection feedback.
+
+---
+
+# 14. PLAYER COMBAT AND GAMEPLAY MECHANICS
+
+Implement the original combat mechanics:
+
+### Movement
+- WASD movement.
+- Smooth directional movement.
+- Diagonal movement.
+- Collision with obstacles.
+- Arena boundary restrictions.
+
+### Mouse aiming
+- Player faces the mouse direction.
+- Weapon aims accurately.
+- Mouse left-click fires.
+
+### Tactical Dash
+- Spacebar.
+- Dash movement.
+- Temporary invulnerability.
+- Cooldown system.
+- Dash visual trail.
+
+### Kinetic Nova
+- Q key.
+- Energy-dependent special ability.
+- Area-of-effect combat ability.
+- Cooldown.
+- Visual burst and particle effects.
+
+### Interaction
+- E key.
+- Hack Data Cores.
+- Display interaction prompts.
+
+### Weapon switching
+- Keys 1–4.
+- Mouse wheel.
+- Visual weapon selection indicator.
+
+### Combat feedback
+- Damage numbers.
+- Floating text.
+- Hit effects.
+- Enemy death animations.
+- Explosions.
+- Knockback.
+- Combo system.
+- Screen shake.
+- Hit-stop effects.
+
+---
+
+# 15. WAVE AND ENEMY SPAWNING SYSTEM
+
+Implement the complete wave progression.
+
+Requirements:
+- Wave number.
+- Wave clear detection.
+- Wave transition delay.
+- Enemy spawning.
+- Increasing enemy difficulty.
+- Different enemy combinations.
+- Special boss waves.
+- Wave notifications.
+- Enemy count tracking.
+
+In Survival mode:
+- Introduce an Overlord encounter at every fifth wave.
+- Continue escalating after boss encounters.
+
+In AI Challenge:
+- Six waves must be completed for victory.
+
+The player should clearly understand:
+- Current wave.
+- Remaining enemies.
+- Whether a wave is cleared.
+- Whether a new wave is starting.
+
+---
+
+# 16. PLAYER HUD
+
+Create a complete futuristic combat HUD.
+
+Display:
+
+### Player statistics
+- HP.
+- Maximum HP.
+- Energy.
+- Maximum energy.
+- Score.
+- Combo.
+- Current wave.
+- Coins collected during the run.
+
+### Combat information
+- Active weapon.
+- Weapon switching information.
+- Dash cooldown.
+- Special ability cooldown.
+- Enemy count.
+- AI alerts.
+
+### Boss information
+- Boss name.
+- Boss HP.
+- Maximum boss HP.
+- Current boss phase.
+
+### Time Attack
+- Remaining time.
+- Prominent countdown display.
+
+### Minimap
+
+Display:
+- Player position.
+- Multiplayer player positions.
+- Enemy positions.
+- Pickups.
+- Obstacles.
+- Hazards.
+
+Keep the HUD readable and responsive.
+
+---
+
+# 17. MULTIPLAYER SYSTEM — REAL-TIME PvP + AI
+
+Recreate the multiplayer functionality already present in the source project.
+
+IMPORTANT: The supplied source code uses a maximum of FOUR players per room. Preserve that original limit in this recreation rather than silently changing the original game rules.
+
+### Multiplayer features
+
+- Create private room.
+- Join private room.
+- Automatically generate a six-character room code.
+- Join using room code.
+- Copy room code.
+- Copy invitation link.
+- Player callsign.
+- Multiplayer lobby.
+- Player connection status.
+- Host identification.
+- Player slot identification.
+- Player colours.
+- Character skin synchronization.
+- Weapon level synchronization.
+- Real-time player movement.
+- Real-time combat.
+- PvP combat.
+- AI enemy combat.
+- Player score tracking.
+- Player kills.
+- PvP kills.
+- Death tracking.
+- Respawn.
+- Multiplayer leaderboard.
+
+### Four player slots
+
+1. Player 1 — Room Host — Blue.
+2. Player 2 — Friend 1 — Green.
+3. Player 3 — Friend 2 — Amber.
+4. Player 4 — Friend 3 — Pink.
+
+### Multiplayer gameplay
+
+All players fight:
+- Other human players.
+- AI-controlled enemy bots.
+- The same arena threats.
+
+This is PvP + AI combat, not a simple cooperative lobby.
+
+### Multiplayer room flow
+
+**Host:**
+1. Enter callsign.
+2. Click Create Room.
+3. Generate room code.
+4. Wait for players.
+5. Share room code or invitation link.
+6. Configure match.
+7. Start match.
+
+**Joining player:**
+1. Enter callsign.
+2. Enter six-character room code.
+3. Click Join Room.
+4. Connect to host.
+5. Enter lobby.
+6. Wait for host to start.
+
+### Multiplayer network architecture
+
+Use:
+- PeerJS peer-to-peer connections.
+- Reliable data connections.
+- Room heartbeat.
+- Connection timeout.
+- Disconnection detection.
+- Host disconnection handling.
+- Room cleanup.
+- Error messages.
+- Optional WebSocket relay.
+- Custom PeerJS server configuration.
+
+Provide networking configuration options:
+- Transport selection.
+- Custom Peer host.
+- Custom Peer port.
+- Custom Peer path.
+- WebSocket relay URL.
+
+### Important networking requirement
+
+Do not make multiplayer work only inside the AI Studio preview.
+
+It must also work in the downloaded single HTML file after deployment.
+
+Use genuine network connections, not fake local multiplayer simulations.
+
+Keep the host authoritative over shared match state and validate incoming player inputs.
+
+---
+
+# 18. PLAYER PROFILE AND PROGRESSION
+
+Create a persistent player progression system.
+
+Store:
+- Player level.
+- Current XP.
+- XP required for next level.
+- Total coins.
+- Total runs.
+- Best score.
+- Total enemy kills.
+- Weapon levels.
+- Unlocked skins.
+- Unlocked arenas.
+- Selected skin.
+- Selected arena.
+- Selected game mode.
+- Achievement progress.
+- Daily challenge progress.
+- AI memory.
+
+### XP and level progression
+
+- Award XP after runs.
+- Increase player level when XP requirements are reached.
+- Show progress towards the next level.
+- Display rewards and level-up feedback.
+
+### Player titles
+
+Calculate a player title using performance statistics.
+
+Show the earned title in the player profile and end-run report.
+
+### Player Profile Screen
+
+Include:
+- Player level.
+- XP progress.
+- Coins.
+- Total runs.
+- Best score.
+- Total kills.
+- Player title.
+- Performance statistics.
+- Daily challenges.
+- Claim Daily Reward action.
+
+---
+
+# 19. DAILY CHALLENGES AND REWARDS
+
+Implement the original daily challenge system.
+
+Requirements:
+- Daily challenge generation.
+- Date-based challenge reset.
+- Challenge progress tracking.
+- Reward information.
+- Claim reward button.
+- Persistent claim status.
+- Prevention of duplicate claims.
+
+Display daily challenges in the Player Profile.
+
+Use the original game backend's challenge generation and reward logic rather than inventing unrelated challenge content.
+
+---
+
+# 20. ACHIEVEMENTS SYSTEM
+
+Implement all six original achievements.
+
+### 1. System Initiated
+Complete the first run.
+
+Reward:
+- 40 coins.
+- 80 XP.
+
+### 2. Scrap Collector
+Destroy 50 enemy bots across all runs.
+
+Reward:
+- 75 coins.
+- 150 XP.
+
+### 3. Mind Breaker
+Defeat The Overlord in Boss Battle mode.
+
+Reward:
+- 150 coins.
+- 300 XP.
+
+### 4. Arsenal Tactician
+Finish a run with balanced weapon usage, with no weapon exceeding 45% concentration.
+
+Reward:
+- 90 coins.
+- 160 XP.
+
+### 5. Arena Cartographer
+Reach an Exploration Score of at least 75% in one run.
+
+Reward:
+- 80 coins.
+- 140 XP.
+
+### 6. Neon Legend
+Score 2,500 or more points in one run.
+
+Reward:
+- 120 coins.
+- 220 XP.
+
+### Achievement screen
+
+Display:
+- Achievement name.
+- Description.
+- Progress.
+- Reward.
+- Locked/unlocked state.
+- Completion notification.
+
+Rewards must be granted only once per achievement.
+
+---
+
+# 21. GAME PAUSE SYSTEM
+
+Create the original Pause Menu.
+
+When the player presses ESC or P:
+
+Display:
+- Resume.
+- Restart Run.
+- View AI Intelligence.
+- Settings.
+- Main Menu.
+
+In multiplayer:
+- Display MATCH MENU.
+- Multiplayer match continues in real time.
+- Restart Match is available to the host.
+- Allow players to leave the match and room.
+
+Ensure solo pause actually suspends the simulation.
+
+---
+
+# 22. GAME OVER AND VICTORY REPORT
+
+After a run ends, display a detailed results screen.
+
+### Main information
+- Victory or defeat.
+- Player title.
+- Final score.
+- Best score.
+- Wave reached.
+- Total kills.
+- Duration.
+- XP earned.
+- Coins earned.
+
+### Behaviour analysis
+
+Display:
+- Aggression.
+- Exploration.
+- Risk-taking.
+- Combat efficiency.
+
+### AI Analysis
+
+Show a written analysis of the player's performance and how the arena responded.
+
+### Multiplayer results
+
+When the run is multiplayer, display:
+- Match standings.
+- Player positions.
+- Player scores.
+- PvP kills.
+- AI kills.
+- Deaths.
+- Player names.
+- Player colours.
+
+### Actions
+
+Include:
+- Play Again / Try Again.
+- AI Intelligence.
+- Main Menu.
+- Return to Lobby for the host.
+- Waiting for Host status for joining players.
+
+---
+
+# 23. SETTINGS SYSTEM
+
+Create a fully functional settings screen.
+
+### Audio
+- Master mute toggle.
+- Music volume slider.
+- Sound effects volume slider.
+
+### Mobile controls
+Three options:
+- Auto.
+- Always.
+- Off.
+
+### AI Memory
+- Reset AI Memory.
+- Confirmation before resetting.
+- Feedback after reset.
+
+Persist settings.
+
+---
+
+# 24. HOW TO PLAY SCREEN
+
+Create a proper instructional screen.
+
+### Desktop controls
+
+| Input | Action |
+|---|---|
+| W / A / S / D | Move Character |
+| Mouse Move | Aim Weapon |
+| Left Click | Fire Active Weapon |
+| Space | Tactical Dash |
+| Q | Kinetic Nova Special |
+| E | Hack Data Cores |
+| 1–4 / Wheel | Switch Weapons |
+| Esc / P | Pause / Menu |
+
+### AI explanation
+
+Explain:
+- Aggressive play countermeasures.
+- Repetitive movement detection.
+- Weapon preference detection.
+- Adaptive enemy strategies.
+- AI memory across runs.
+
+### Arsenal guide
+
+Display all four weapons with their:
+- Names.
+- Key bindings.
+- Roles.
+- Colours.
+
+### Hostile unit guide
+
+Display all six enemy types with:
+- Name.
+- Visual identity.
+- Combat role.
+- Special behaviour.
+
+---
+
+# 25. MOBILE SUPPORT AND TOUCH CONTROLS
+
+The original game includes mobile touch-control support. Recreate it.
+
+Requirements:
+- Responsive screen layout.
+- Mobile-friendly menus.
+- Touch movement controls.
+- Touch aiming and firing.
+- Touch dash.
+- Touch special ability.
+- Touch interaction.
+- Touch weapon switching.
+- Appropriate control positioning.
+- Prevent unwanted browser scrolling while playing.
+- Handle different screen sizes.
+
+Implement automatic touch-control visibility when the setting is Auto.
+
+Mobile gameplay must remain playable, not just display a scaled desktop interface.
+
+---
+
+# 26. AUDIO SYSTEM
+
+Create an integrated audio system.
+
+Include:
+- Background music.
+- Menu music.
+- Weapon firing sounds.
+- Enemy damage sounds.
+- Enemy destruction sounds.
+- Pickup sounds.
+- Dash sounds.
+- Special ability sounds.
+- UI click sounds.
+- Victory and defeat sounds.
+- Boss encounter sounds.
+
+Provide:
+- Music volume.
+- SFX volume.
+- Mute toggle.
+
+Audio must respect the user's settings.
+
+If browser autoplay is blocked, initialize audio after the first user interaction.
+
+---
+
+# 27. VISUAL EFFECTS AND ANIMATIONS
+
+Recreate the original visual feedback system.
+
+Include:
+- Player glow.
+- Enemy glow.
+- Projectile trails.
+- Muzzle flashes.
+- Dash ghost effects.
+- Explosions.
+- Particle bursts.
+- Electric chain effects.
+- Laser beams.
+- Shield effects.
+- Boss attack effects.
+- Floating damage numbers.
+- Coin pickup effects.
+- Data Core hacking effects.
+- Screen shake.
+- Hit-stop.
+- Death animations.
+- Wave transition notifications.
+- AI alert notifications.
+
+Use efficient animation and particle handling.
+
+The original project uses a particle pool, so implement pooled particles instead of constantly creating unlimited new objects.
+
+---
+
+# 28. SAVE SYSTEM AND PERSISTENT DATA
+
+Use browser localStorage to preserve player progression.
+
+Save:
+- Player level.
+- XP.
+- Coins.
+- Best score.
+- Total runs.
+- Total kills.
+- Selected skin.
+- Selected arena.
+- Selected mode.
+- Unlocked skins.
+- Unlocked arenas.
+- Weapon upgrades.
+- Achievements.
+- Daily challenges.
+- Player settings.
+- AI behavioural profile.
+- AI history.
+- Sector visit history.
+
+Requirements:
+- Load save data on startup.
+- Handle missing or invalid save data.
+- Preserve progression after refreshing.
+- Save important changes immediately.
+- Provide a safe reset mechanism where applicable.
+
+Do not reset player progression when starting a new run.
+
+---
+
+# 29. GAME ENGINE AND TECHNICAL IMPLEMENTATION
+
+Implement the game engine with a proper separation of responsibilities.
+
+### Python backend
+
+The embedded Python backend must handle:
+- Player state.
+- Player movement.
+- Game physics.
+- Collision detection.
+- Weapon mechanics.
+- Projectile simulation.
+- Enemy AI.
+- Boss behaviour.
+- Wave progression.
+- Hazard simulation.
+- Pickup collection.
+- Damage calculation.
+- Score and combos.
+- Player telemetry.
+- AI profile calculation.
+- Adaptive directives.
+- Save progression.
+- Achievement evaluation.
+- Run reports.
+- Multiplayer game simulation.
+
+### JavaScript frontend
+
+JavaScript and React must handle:
+- Menus.
+- Modal screens.
+- HUD.
+- Player input.
+- Canvas rendering.
+- Camera coordination.
+- Audio.
+- Multiplayer connections.
+- Save integration.
+- UI state.
+- Responsive layout.
+
+### Canvas rendering
+
+Use an efficient render loop with:
+- Delta-time-based updates.
+- Camera tracking.
+- World-to-screen coordinates.
+- Interpolated multiplayer snapshots.
+- Entity rendering.
+- Obstacle rendering.
+- Projectile rendering.
+- Hazard rendering.
+- Particle rendering.
+- HUD overlays.
+
+Use object pooling for high-frequency visual effects.
+
+### Game state management
+
+Support:
+- Title.
+- Playing.
+- Paused.
+- Victory.
+- Defeat.
+- Multiplayer lobby.
+- Multiplayer match.
+
+Avoid conflicting game states and duplicate animation loops.
+
+---
+
+# 30. ORIGINAL GAME FEATURES THAT MUST NOT BE FORGOTTEN
+
+Treat this as the final implementation checklist.
+
+- [ ] CHAOS ARENA branding and tagline.
+- [ ] Futuristic home screen.
+- [ ] Four original game modes.
+- [ ] Four original arenas.
+- [ ] Four character skins.
+- [ ] Four weapons.
+- [ ] Weapon upgrade system.
+- [ ] Six enemy types.
+- [ ] Three-phase Overlord.
+- [ ] Adaptive AI telemetry.
+- [ ] Persistent AI memory.
+- [ ] AI countermeasures.
+- [ ] AI Intelligence Dashboard.
+- [ ] Movement prediction.
+- [ ] Weapon preference detection.
+- [ ] Dynamic arena events.
+- [ ] Arena hazards.
+- [ ] Moving obstacles.
+- [ ] Pickups.
+- [ ] Hackable Data Cores.
+- [ ] Player health and energy.
+- [ ] Tactical Dash.
+- [ ] Kinetic Nova.
+- [ ] Wave progression.
+- [ ] Score and combo system.
+- [ ] Time Attack countdown.
+- [ ] Minimap.
+- [ ] Complete combat HUD.
+- [ ] Four-player real-time multiplayer.
+- [ ] Private room creation.
+- [ ] Room-code joining.
+- [ ] Invitation links.
+- [ ] PeerJS networking.
+- [ ] Optional WebSocket relay.
+- [ ] Multiplayer PvP + AI combat.
+- [ ] Multiplayer leaderboard.
+- [ ] Player Profile.
+- [ ] XP and levelling.
+- [ ] Daily challenges.
+- [ ] Achievements.
+- [ ] Pause Menu.
+- [ ] Victory and Defeat reports.
+- [ ] Settings.
+- [ ] How to Play.
+- [ ] Mobile touch controls.
+- [ ] Music and sound effects.
+- [ ] Visual effects and animations.
+- [ ] Local save system.
+- [ ] Persistent player progression.
+
+---
+
+# 31. STRICT QUALITY AND TESTING REQUIREMENTS
+
+Do not just generate the interface and leave the game mechanics incomplete.
+
+Test the actual implementation.
+
+### Gameplay testing
+- Player movement must work.
+- Mouse aiming must work.
+- All four weapons must fire correctly.
+- Weapon switching must work.
+- Dash must work.
+- Special ability must work.
+- Interactions must work.
+- Enemies must move and attack.
+- Enemies must take damage.
+- Enemies must be destroyed.
+- Waves must progress.
+- Boss phases must work.
+- Hazards must damage the player.
+- Pickups must work.
+- Victory and defeat must work.
+
+### UI testing
+- Every button must work.
+- Every modal must open and close correctly.
+- Weapon upgrades must update correctly.
+- Skins must unlock and apply.
+- Arenas must unlock and change.
+- Settings must persist.
+- Achievements must unlock.
+- Daily rewards must not be claimed repeatedly.
+
+### AI testing
+- Telemetry must collect actual gameplay data.
+- Player behaviour must change the AI profile.
+- AI directives must influence enemy behaviour.
+- AI alerts must appear.
+- AI memory must persist across runs.
+
+### Multiplayer testing
+- Create Room must work.
+- Join Room must work.
+- Room codes must be valid.
+- Players must synchronize.
+- Player disconnections must be handled.
+- Multiplayer combat must function.
+- Match standings must be correct.
+- Downloaded and deployed HTML must use the same real networking logic.
+
+### Performance testing
+- Avoid unnecessary re-renders.
+- Avoid memory leaks.
+- Avoid duplicate game loops.
+- Optimize Canvas rendering.
+- Reuse particles.
+- Keep gameplay smooth.
+- Handle window resizing.
+- Handle browser focus changes.
+
+---
+
+# 32. FINAL OUTPUT INSTRUCTIONS
+
+I want the final result to be the complete recreation of CHAOS ARENA.
+
+Do not return a game description instead of code.
+
+Do not return a tutorial.
+
+Do not return partial source code.
+
+Do not omit the Python backend.
+
+Do not replace the adaptive AI with ordinary enemy spawning.
+
+Do not remove multiplayer.
+
+Do not create separate project files.
+
+**FINAL DELIVERY: ONE COMPLETE, FULLY FUNCTIONAL, COMBINED HTML FILE.**
+
+The file must be ready to download, run in a browser, and deploy on Netlify or GitHub Pages.
+
+Before delivering, verify that the HTML is complete, the Python backend initializes, the game starts, all important systems work, and there are no critical JavaScript or Python errors.
+
+If the implementation is too large for one response, use an appropriate continuation strategy without omitting or simplifying features. Ultimately, provide the entire source as one HTML file.
+
+**Priority order:**
+1. Functional gameplay.
+2. Faithful recreation of original features.
+3. Adaptive AI intelligence.
+4. Real multiplayer networking.
+5. Complete UI/UX.
+6. Visual polish and animations.
+7. Performance and reliability.
+
+Build CHAOS ARENA as a complete, professional-quality futuristic action-survival game.
